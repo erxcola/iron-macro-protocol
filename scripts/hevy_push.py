@@ -36,25 +36,18 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import db
+import profile
+
 HEVY_BASE = "https://api.hevyapp.com/v1"
-DATA_DIR = Path.home() / ".nutri-personal"
-KEY_FILE = DATA_DIR / "hevy.key"
-CACHE_FILE = DATA_DIR / "hevy_templates.json"
 
 
-def _load_key() -> str:
-    key = os.environ.get("HEVY_API_KEY")
-    if key:
-        return key.strip()
-    if KEY_FILE.exists():
-        text = KEY_FILE.read_text(encoding="utf-8").strip()
-        if text:
-            return text
-    raise SystemExit(
-        f"erro: chave Hevy não encontrada. Defina HEVY_API_KEY ou crie {KEY_FILE}."
-    )
+def _load_key(perfil: str | None = None) -> str:
+    return profile.load_api_key("hevy", perfil=perfil, env_var="HEVY_API_KEY", required=True)
 
 
 def _request(method: str, path: str, api_key: str, body: dict | None = None) -> dict:
@@ -77,9 +70,11 @@ def _request(method: str, path: str, api_key: str, body: dict | None = None) -> 
         raise SystemExit(f"erro HTTP {e.code} em {method} {path}: {msg}")
 
 
-def fetch_templates(api_key: str, refresh: bool = False) -> list[dict]:
-    if CACHE_FILE.exists() and not refresh:
-        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+def fetch_templates(api_key: str, refresh: bool = False, perfil: str | None = None) -> list[dict]:
+    data_dir = profile.resolve_root(perfil)
+    cache_file = data_dir / "hevy_templates.json"
+    if cache_file.exists() and not refresh:
+        return json.loads(cache_file.read_text(encoding="utf-8"))
 
     templates: list[dict] = []
     page = 1
@@ -94,8 +89,8 @@ def fetch_templates(api_key: str, refresh: bool = False) -> list[dict]:
             break
         page += 1
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    CACHE_FILE.write_text(json.dumps(templates, ensure_ascii=False, indent=2), encoding="utf-8")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps(templates, ensure_ascii=False, indent=2), encoding="utf-8")
     return templates
 
 
@@ -111,6 +106,58 @@ def resolve_template_id(name: str, templates: list[dict]) -> tuple[str, str]:
         return t["id"], t["title"]
 
     raise SystemExit(f"Template não encontrado no Hevy para '{name}'. Use --search para listar.")
+
+
+CARDIO_ALIASES = {
+    "run": "Running",
+    "running": "Running",
+    "virtualrun": "Running",
+    "trailrun": "Running",
+    "corrida": "Running",
+    "esteira": "Treadmill",
+    "treadmill": "Treadmill",
+    "caminhada": "Walking",
+    "walk": "Walking",
+    "walking": "Walking",
+    "ride": "Cycling",
+    "virtualride": "Cycling",
+    "cycling": "Cycling",
+    "bike": "Cycling",
+    "bicicleta": "Cycling",
+    "ciclismo": "Cycling",
+    "spinning": "Spinning",
+    "air bike": "Air Bike",
+    "elliptical": "Elliptical Trainer",
+    "eliptico": "Elliptical Trainer",
+    "elíptico": "Elliptical Trainer",
+    "row": "Rowing Machine",
+    "rowing": "Rowing Machine",
+    "remo": "Rowing Machine",
+    "swim": "Swimming",
+    "swimming": "Swimming",
+    "natacao": "Swimming",
+    "natação": "Swimming",
+    "hike": "Hiking",
+    "hiking": "Hiking",
+    "trilha": "Hiking",
+    "hiit": "HIIT",
+    "jump rope": "Jump Rope",
+    "corda": "Jump Rope",
+    "stair": "Stair Machine (Floors)",
+    "escada": "Stair Machine (Floors)",
+    "cardio": "Aerobics",
+}
+
+
+def resolve_cardio_template(modalidade: str, templates: list[dict]) -> tuple[str, str]:
+    key = modalidade.strip().lower()
+    for alias, target in CARDIO_ALIASES.items():
+        if alias == key or alias in key:
+            return resolve_template_id(target, templates)
+    try:
+        return resolve_template_id(modalidade, templates)
+    except SystemExit:
+        return resolve_template_id("Aerobics", templates)
 
 
 def build_payload(spec: dict, templates: list[dict]) -> dict:
@@ -133,6 +180,10 @@ def build_payload(spec: dict, templates: list[dict]) -> dict:
                 set_obj["reps"] = s["reps"]
             if s.get("rep_range") is not None:
                 set_obj["rep_range"] = s["rep_range"]
+            if s.get("distance_meters") is not None:
+                set_obj["distance_meters"] = int(s["distance_meters"])
+            if s.get("duration_seconds") is not None:
+                set_obj["duration_seconds"] = int(s["duration_seconds"])
             sets_out.append(set_obj)
 
         exercises_out.append({
@@ -153,16 +204,140 @@ def build_payload(spec: dict, templates: list[dict]) -> dict:
     }
 
 
+def build_cardio_workout_payload(row: dict, templates: list[dict]) -> dict:
+    """Constrói payload POST /v1/workouts para uma sessão de cardio_executado."""
+    modalidade = row.get("modalidade") or "Cardio"
+    tid, matched_name = resolve_cardio_template(modalidade, templates)
+
+    dur_min = float(row.get("duracao_min") or 30.0)
+    dur_sec = max(60, int(round(dur_min * 60)))
+    dist_km = row.get("distancia_km")
+    dist_m = int(round(float(dist_km) * 1000)) if dist_km is not None else None
+
+    start_dt = datetime.strptime(f"{row['data']}T08:00:00", "%Y-%m-%dT%H:%M:%S")
+    end_dt = start_dt + timedelta(seconds=dur_sec)
+
+    details = []
+    if row.get("zona"):
+        details.append(f"Zona: {row['zona']}")
+    if row.get("fc_media_bpm"):
+        details.append(f"FC média: {row['fc_media_bpm']} bpm")
+    if row.get("fc_max_bpm"):
+        details.append(f"FC máx: {row['fc_max_bpm']} bpm")
+    if row.get("potencia_w"):
+        details.append(f"Potência: {row['potencia_w']} W")
+    if row.get("rpe") is not None:
+        details.append(f"RPE: {row['rpe']}")
+    if row.get("fonte"):
+        details.append(f"Fonte: {row['fonte']}")
+    if row.get("notas"):
+        details.append(str(row["notas"]))
+
+    set_obj: dict = {
+        "type": "normal",
+        "duration_seconds": dur_sec,
+    }
+    if dist_m is not None and dist_m > 0:
+        set_obj["distance_meters"] = dist_m
+    # Hevy API v1 aceita rpe em [6, 7, 7.5, 8, 8.5, 9, 9.5, 10]
+    rpe_val = row.get("rpe")
+    if rpe_val is not None and float(rpe_val) >= 6.0:
+        valid = [6.0, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0]
+        set_obj["rpe"] = min(valid, key=lambda v: abs(v - float(rpe_val)))
+
+    title_parts = [f"Cardio — {matched_name}"]
+    if row.get("zona"):
+        title_parts.append(f"({row['zona']})")
+
+    return {
+        "workout": {
+            "title": " ".join(title_parts),
+            "description": " | ".join(details) if details else "",
+            "start_time": start_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "end_time": end_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "is_private": False,
+            "exercises": [
+                {
+                    "exercise_template_id": tid,
+                    "superset_id": None,
+                    "notes": " | ".join(details) if details else "",
+                    "sets": [set_obj],
+                }
+            ],
+        }
+    }
+
+
+def push_cardio_from_db(
+    perfil: str | None = None,
+    desde: str | None = None,
+    dry_run: bool = False,
+    refresh_templates: bool = False,
+) -> tuple[int, int]:
+    """Envia sessões de cardio_executado (não vindas do Hevy e ainda não enviadas) para POST /v1/workouts."""
+    api_key = _load_key(perfil)
+    templates = fetch_templates(api_key, refresh=refresh_templates, perfil=perfil)
+    conn = db.connect(profile.db_path_for(perfil))
+    db.ensure_schema(conn)
+
+    query = """
+        SELECT * FROM cardio_executado
+        WHERE (fonte IS NULL OR fonte != 'hevy')
+          AND (hevy_workout_id IS NULL OR hevy_workout_id = '')
+    """
+    params: list = []
+    if desde:
+        query += " AND data >= ?"
+        params.append(desde)
+    query += " ORDER BY data ASC, id ASC"
+
+    rows = [dict(r) for r in conn.execute(query, params).fetchall()]
+    enviados, erros = 0, 0
+
+    for row in rows:
+        payload = build_cardio_workout_payload(row, templates)
+        if dry_run:
+            print(f"[dry-hevy-cardio] id={row['id']} {row['data']} -> {payload['workout']['title']}")
+            enviados += 1
+            continue
+        resp = _request("POST", "/workouts", api_key, payload)
+        wk_id = (resp.get("workout") or resp).get("id") or "pushed"
+        conn.execute(
+            "UPDATE cardio_executado SET hevy_workout_id = ? WHERE id = ?",
+            (str(wk_id), row["id"]),
+        )
+        conn.commit()
+        enviados += 1
+
+    conn.close()
+    return enviados, erros
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Push de rotinas para o Hevy Pro")
+    p.add_argument("--perfil", type=str, default=None, help="Nome do perfil (padrão: default)")
     p.add_argument("--file", type=Path, help="Arquivo JSON com a rotina")
+    p.add_argument("--routine-id", type=str, help="Atualiza rotina existente via PUT /v1/routines/{id} em vez de criar nova")
     p.add_argument("--search", type=str, help="Busca exercise_template_id no Hevy por nome")
+    p.add_argument("--push-cardio", action="store_true", help="Envia sessões de cardio_executado pendentes para o Hevy (POST /v1/workouts)")
+    p.add_argument("--desde", type=str, help="Filtra cardio a partir de YYYY-MM-DD (com --push-cardio)")
     p.add_argument("--refresh-templates", action="store_true", help="Atualiza cache de templates do Hevy")
     p.add_argument("--dry-run", action="store_true", help="Mostra payload sem enviar para a API")
     args = p.parse_args()
 
-    api_key = _load_key()
-    templates = fetch_templates(api_key, refresh=args.refresh_templates)
+    if args.push_cardio:
+        enviados, _ = push_cardio_from_db(
+            perfil=args.perfil,
+            desde=args.desde,
+            dry_run=args.dry_run,
+            refresh_templates=args.refresh_templates,
+        )
+        acao = "simularia enviar" if args.dry_run else "enviados para o Hevy"
+        print(f"Cardio {acao}: {enviados} treinos")
+        return 0
+
+    api_key = _load_key(args.perfil)
+    templates = fetch_templates(api_key, refresh=args.refresh_templates, perfil=args.perfil)
 
     if args.search:
         q = args.search.lower()
@@ -182,7 +357,11 @@ def main() -> int:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
 
-    resp = _request("POST", "/routines", api_key, payload)
+    if args.routine_id:
+        put_payload = {"routine": {k: v for k, v in payload["routine"].items() if k != "folder_id" or v is not None}}
+        resp = _request("PUT", f"/routines/{args.routine_id}", api_key, put_payload)
+    else:
+        resp = _request("POST", "/routines", api_key, payload)
     print(json.dumps(resp, indent=2, ensure_ascii=False))
     return 0
 

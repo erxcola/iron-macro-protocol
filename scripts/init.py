@@ -13,18 +13,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import db
+import profile
 
-BASE_ROOT = Path.home() / ".nutri-personal"
-SUBDIRS = ("planos", "fotos", "receitas")
+BASE_ROOT = profile.BASE_ROOT
+SUBDIRS = ("planos", "fotos", "receitas", "keys")
 
 
 def resolve_root(perfil: str | None) -> Path:
-    if not perfil or perfil == "default":
-        return BASE_ROOT
-    safe = "".join(c for c in perfil.strip() if c.isalnum() or c in ("-", "_"))
-    if not safe:
-        raise SystemExit("Nome de perfil inválido.")
-    return BASE_ROOT / "profiles" / safe
+    return profile.resolve_root(perfil)
 
 
 def main() -> int:
@@ -86,6 +82,14 @@ PERFIL_SKELETON = {
         "minutos_por_sessao": None,
         "equipamento": None,
     },
+    "cardio": {
+        "modalidade_preferida": None,
+        "dias_por_semana": None,
+        "minutos_semanais_alvo": None,
+        "fc_repouso_bpm": None,
+        "fc_max_bpm": None,
+        "tem_frequencimetro": None,
+    },
     "saude": {
         "lesoes": [],
         "cirurgias": [],
@@ -106,6 +110,18 @@ PERFIL_SKELETON = {
     "analise_inicial": None,
     "integracoes": {
         "hevy": {
+            "ativo": False,
+            "ultimo_sync": None,
+        },
+        "intervals_icu": {
+            "ativo": False,
+            "ultimo_sync": None,
+        },
+        "strava": {
+            "ativo": False,
+            "ultimo_sync": None,
+        },
+        "custom": {
             "ativo": False,
             "ultimo_sync": None,
         },

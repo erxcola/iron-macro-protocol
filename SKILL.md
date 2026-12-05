@@ -1,6 +1,6 @@
 ---
 name: nutri-personal
-description: Use when the user asks for body analysis from photos, personalized workout plans, nutrition protocols with strict gram-level meal plans, grocery lists, or wants to track physique/training progress over time. Triggers on "analisa meu corpo", "monta treino", "dieta", "cardápio", "lista de mercado", "fotos de progresso", "quantas calorias", "quanto de proteína", "corrige minha postura", or any request that combines body composition / training / nutrition for a single person with a saved profile.
+description: Use when the user asks for body analysis from photos, personalized workout or cardio plans, nutrition protocols with strict gram-level meal plans, grocery lists, multi-profile fitness API sync (Hevy, Intervals.icu, Strava, custom), or wants to track physique/training/cardio progress over time. Triggers on "analisa meu corpo", "monta treino", "protocolo de cardio", "cardio", "dieta", "cardápio", "lista de mercado", "fotos de progresso", "quantas calorias", "quanto de proteína", "corrige minha postura", "sincroniza hevy/strava/intervals", or any request that combines body composition / training / cardio / nutrition for a profile.
 ---
 
 # Nutri-Personal
@@ -13,7 +13,9 @@ Invoke this skill whenever the user asks anything that touches body composition,
 
 ## Owner & Multi-Profile model
 
-By default, the owner's profile lives at `~/.nutri-personal/perfil.json` and `~/.nutri-personal/progress.sqlite`. To generate and manage **additional profiles** (e.g., for another person or goal), pass `--perfil <nome>` to `scripts/init.py` (which creates `~/.nutri-personal/profiles/<nome>/perfil.json` and `progress.sqlite`) or `--listar` to list existing profiles.
+By default, the owner's profile lives at `~/.nutri-personal/perfil.json` and `~/.nutri-personal/progress.sqlite`. To generate and manage **additional profiles** (e.g., for another person or goal), pass `--perfil <nome>` to `scripts/init.py` (which creates `~/.nutri-personal/profiles/<nome>/perfil.json`, `progress.sqlite`, and isolated `keys/`), or `--listar` to list existing profiles.
+
+Every script (`db.py`, `sync.py`, `api_config.py`, `hevy_sync.py`, `hevy_push.py`) accepts `--perfil <nome>`, keeping data and API credentials completely isolated per profile. Different profiles can connect to **different APIs** (`hevy`, `intervals_icu`, `strava`, `custom`) via `scripts/api_config.py --perfil <nome> set --provider <...> --key <...>` and sync via `scripts/sync.py --perfil <nome>`.
 
 Never assume values you don't have. If `perfil.json` is missing a field needed for the request, ask once, write it, continue.
 
@@ -25,6 +27,7 @@ Never assume values you don't have. If `perfil.json` is missing a field needed f
    - Objetivo: hipertrofia, emagrecimento, recomp, força, estética, saúde geral.
    - Nível: iniciante (<1 ano), intermediário (1–3 anos), avançado (>3 anos).
    - Dias/semana disponíveis, minutos por sessão, equipamento (casa, academia completa, academia limitada).
+   - Cardio: modalidade preferida (bike, esteira/corrida, elíptico, remo, natação), dias/min disponíveis, FC de repouso/máxima (se souber) ou uso de frequencímetro.
    - Lesões atuais e passadas, cirurgias, condições (hipertensão, diabetes, tireoide, etc.).
    - Alergias e restrições alimentares, aversões, orçamento semanal de mercado em R$.
    - Rotina de sono, trabalho (sentado/em pé/físico), nível de estresse.
@@ -85,11 +88,21 @@ Para cada dia da semana que treina:
 
 Referências: `references/treinos/*.md`, `references/biomecanica-comum.md`.
 
-### 3. Nutrição (gramagem rígida)
+### 2.1 Cardio (Protocolo Cardiovascular)
+Sempre prescrever cardio alinhado ao objetivo (hipertrofia, emagrecimento, longevidade/VO₂máx ou híbrido) seguindo `references/treinos/cardio.md`:
+- **Frequência, duração e modalidade:** ex: "3×/sem — 35 min Bike Ergométrica em Z2" + meta de passos/dia (NEAT).
+- **Calibração de zona:** % $\text{FC}_{\text{máx}}$ (Tanaka ou medida), Karvonen (se $\text{FC}_{\text{repouso}}$ disponível) e **Talk Test / RPE** para quem treina sem relógio.
+- **Timing anti-interferência (Schumann et al., 2022):** separar ≥4–6h de treinos pesados de perna (ou dias alternados); quando na mesma sessão, força primeiro e Z2 baixo impacto depois.
+- **Progressão e guardrails:** iniciantes 4 semanas só Z1–Z2; modelo polarizado 80/20 (Seiler, 2010) + Norueguês 4×4 (Helgerud et al., 2007) quando foco for VO₂máx/longevidade.
+
+Referência: `references/treinos/cardio.md`.
+
+### 3. Nutrição (gramagem de alimento pronto/cozido)
 - TDEE calculado, calorias alvo, split de macros (P/C/G em g e kcal).
 - Cardápio de 7 dias OU 1 dia base + 6 variações, cada refeição com:
   - Horário aproximado.
-  - Ingredientes em gramas CRUS (ex: "Arroz branco 80g cru, frango peito 180g cru").
+  - Ingredientes em gramas **PRONTOS / COZIDOS** para facilitar na balança (ex: "Arroz branco 200g cozido, frango peito 135g grelhado").
+  - **3 opções completas de substituição por refeição** (refeições/lanches inteiros equivalentes em macros, respeitando restrições e aversões do perfil).
   - Modo de preparo em 1–2 linhas.
   - Macros da refeição (P/C/G/kcal).
 - Hidratação alvo em litros/dia.
@@ -110,7 +123,8 @@ Gerada por `scripts/lista_mercado.py` a partir das receitas da semana:
 
 ## Princípios inegociáveis
 
-- **Gramagem crua, sempre.** "80g de arroz" = cru, não cozido. Sempre explicitar.
+- **Gramagem pronta/cozida, sempre explicitar.** Por preferência do usuário (mais prático na balança), prescrever carnes grelhadas/cozidas e grãos já cozidos (ex: "200g de arroz cozido, 135g de frango grelhado"). Sempre explicitar o estado do alimento.
+- **3 opções completas por refeição (padrão).** Toda dieta deve trazer 3 opções completas de substituição para cada refeição (não apenas ingredientes soltos), respeitando intolerâncias e aversões.
 - **Honestidade sobre o que foto não mostra.** Nunca cravar %BF sem margem.
 - **Progressão registrada.** Cargas e repetições do plano anterior são lidas do DB antes de montar o próximo.
 - **Nada de dieta da moda.** Macros vêm de Mifflin-St Jeor + ajuste conhecido, não de "método X".
@@ -124,7 +138,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/avaliacao-inicial.md` — questionário completo e como pontuar.
 - `references/analise-corporal.md` — protocolo detalhado, exemplos de desvios, limites.
 - `references/biomecanica-comum.md` — mapa desvio → músculo encurtado/fraco → correção.
-- `references/treinos/{hipertrofia,emagrecimento,forca,mobilidade-corretivo}.md` — templates por objetivo.
+- `references/treinos/{hipertrofia,emagrecimento,forca,mobilidade-corretivo,cardio}.md` — templates por objetivo e protocolo cardiovascular.
 - `references/treinos/progressao.md` — regras de progressão de carga (double progression, RPE, deload).
 - `references/nutricao/calculo-macros.md` — Mifflin-St Jeor, fatores de atividade, ajustes.
 - `references/nutricao/estrategias.md` — cutting/bulking/recomp, quando trocar.
@@ -134,13 +148,16 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/mercado/template-semanal.md` — formato da lista.
 - `references/mercado/substituicoes.md` — trocas por preço/disponibilidade.
 
-## Scripts (criados em sessões futuras)
+## Scripts
 
-- `scripts/init.py` — cria `~/.nutri-personal/`, schema SQLite, perfil.json vazio.
+- `scripts/init.py` — cria workspace do perfil (`default` ou `--perfil <nome>`), schema SQLite, `perfil.json` vazio e pasta `keys/`.
+- `scripts/profile.py` — resolução de diretórios, `integrations.json` e chaves isoladas por perfil.
+- `scripts/api_config.py` — gerencia credenciais e APIs por perfil (`hevy`, `intervals_icu`, `strava`, `custom`).
+- `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio) para o SQLite local.
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
-- `scripts/db.py` — read/write no SQLite (medidas, cargas, fotos indexadas).
-- `scripts/hevy_sync.py` — puxa treinos executados do Hevy Pro (`GET /v1/workouts`) para o SQLite local.
-- `scripts/hevy_push.py` — envia rotinas geradas direto para o app Hevy (`POST /v1/routines`) resolvendo `exercise_template_id`.
+- `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `fotos`, `planos`.
+- `scripts/hevy_sync.py` — puxa treinos executados (força + sets de cardio) do Hevy Pro (`GET /v1/workouts`) para o SQLite do perfil.
+- `scripts/hevy_push.py` — envia rotinas (`POST /v1/routines` ou `PUT /v1/routines/{id}` via `--routine-id`) e sessões de cardio (`--push-cardio` → `POST /v1/workouts`) para o Hevy usando a chave do perfil.
 - `scripts/lista_mercado.py` — consolida receitas de um plano em lista agrupada.
 
 Schema SQLite proposto:
@@ -168,6 +185,23 @@ CREATE TABLE treinos_executados (
   reps INTEGER,
   carga_kg REAL,
   rpe REAL,
+  notas TEXT
+);
+
+CREATE TABLE cardio_executado (
+  id INTEGER PRIMARY KEY,
+  data DATE NOT NULL,
+  modalidade TEXT NOT NULL,
+  zona TEXT,
+  duracao_min REAL,
+  distancia_km REAL,
+  fc_media_bpm INTEGER,
+  fc_max_bpm INTEGER,
+  potencia_w REAL,
+  rpe REAL,
+  calorias_kcal INTEGER,
+  fonte TEXT,
+  external_id TEXT,
   notas TEXT
 );
 

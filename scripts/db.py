@@ -22,6 +22,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import profile
+
 ROOT = Path.home() / ".nutri-personal"
 DB_PATH = ROOT / "progress.sqlite"
 
@@ -72,14 +75,35 @@ CREATE TABLE IF NOT EXISTS planos (
   gordura_g INTEGER
 );
 
+CREATE TABLE IF NOT EXISTS cardio_executado (
+  id INTEGER PRIMARY KEY,
+  data DATE NOT NULL,
+  modalidade TEXT NOT NULL,
+  zona TEXT,
+  duracao_min REAL,
+  distancia_km REAL,
+  fc_media_bpm INTEGER,
+  fc_max_bpm INTEGER,
+  potencia_w REAL,
+  rpe REAL,
+  calorias_kcal INTEGER,
+  fonte TEXT,
+  external_id TEXT,
+  hevy_workout_id TEXT,
+  notas TEXT
+);
+
 CREATE INDEX IF NOT EXISTS idx_medicoes_data ON medicoes(data);
 CREATE INDEX IF NOT EXISTS idx_treinos_data ON treinos_executados(data);
 CREATE INDEX IF NOT EXISTS idx_treinos_exercicio ON treinos_executados(exercicio);
+CREATE INDEX IF NOT EXISTS idx_cardio_data ON cardio_executado(data);
+CREATE INDEX IF NOT EXISTS idx_cardio_modalidade ON cardio_executado(modalidade);
+CREATE INDEX IF NOT EXISTS idx_cardio_ext ON cardio_executado(fonte, external_id);
 CREATE INDEX IF NOT EXISTS idx_fotos_data ON fotos(data);
 CREATE INDEX IF NOT EXISTS idx_planos_inicio ON planos(data_inicio);
 """
 
-TABLES = ("medicoes", "treinos_executados", "fotos", "planos")
+TABLES = ("medicoes", "treinos_executados", "cardio_executado", "fotos", "planos")
 
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
@@ -92,6 +116,10 @@ def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    # Migração leve para bancos existentes sem hevy_workout_id
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(cardio_executado)").fetchall()}
+    if "hevy_workout_id" not in cols:
+        conn.execute("ALTER TABLE cardio_executado ADD COLUMN hevy_workout_id TEXT")
     conn.commit()
 
 
@@ -131,6 +159,21 @@ def add_treino(conn: sqlite3.Connection, **kw) -> int:
     return cur.lastrowid
 
 
+def add_cardio(conn: sqlite3.Connection, **kw) -> int:
+    cols = (
+        "data", "modalidade", "zona", "duracao_min", "distancia_km",
+        "fc_media_bpm", "fc_max_bpm", "potencia_w", "rpe",
+        "calorias_kcal", "fonte", "external_id", "hevy_workout_id", "notas",
+    )
+    vals = [kw.get(c) for c in cols]
+    cur = conn.execute(
+        f"INSERT INTO cardio_executado ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+        vals,
+    )
+    conn.commit()
+    return cur.lastrowid
+
+
 def add_foto(conn: sqlite3.Connection, **kw) -> int:
     cols = ("data", "angulo", "caminho", "observacoes")
     vals = [kw.get(c) for c in cols]
@@ -163,6 +206,7 @@ def _emit(rows: list[dict]) -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="nutri-personal DB wrapper")
+    p.add_argument("--perfil", type=str, default=None, help="Nome do perfil (padrão: default)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("init", help="aplica schema (idempotente)")
@@ -192,6 +236,21 @@ def main() -> int:
     t.add_argument("--rpe", type=float)
     t.add_argument("--notas")
 
+    c = sub.add_parser("add-cardio")
+    c.add_argument("--data", required=True)
+    c.add_argument("--modalidade", required=True)
+    c.add_argument("--zona")
+    c.add_argument("--duracao", type=float, help="duração em minutos")
+    c.add_argument("--distancia", type=float, help="distância em km")
+    c.add_argument("--fc-media", type=int)
+    c.add_argument("--fc-max", type=int)
+    c.add_argument("--potencia", type=float, help="potência média em watts")
+    c.add_argument("--rpe", type=float)
+    c.add_argument("--calorias", type=int)
+    c.add_argument("--fonte", default="manual")
+    c.add_argument("--external-id")
+    c.add_argument("--notas")
+
     f = sub.add_parser("add-foto")
     f.add_argument("--data", required=True)
     f.add_argument("--angulo", required=True, choices=["frontal", "lateral", "dorsal", "outro"])
@@ -210,11 +269,12 @@ def main() -> int:
     pl.add_argument("--g", type=int, help="gordura g")
 
     args = p.parse_args()
-    conn = connect()
+    db_path = profile.db_path_for(args.perfil)
+    conn = connect(db_path)
     ensure_schema(conn)
 
     if args.cmd == "init":
-        print(f"schema aplicado em {DB_PATH}")
+        print(f"schema aplicado em {db_path}")
         return 0
 
     if args.cmd == "read":
@@ -239,6 +299,19 @@ def main() -> int:
             data=args.data, exercicio=args.exercicio,
             series=args.series, reps=args.reps,
             carga_kg=args.carga, rpe=args.rpe, notas=args.notas,
+        )
+        print(rid)
+        return 0
+
+    if args.cmd == "add-cardio":
+        rid = add_cardio(
+            conn,
+            data=args.data, modalidade=args.modalidade, zona=args.zona,
+            duracao_min=args.duracao, distancia_km=args.distancia,
+            fc_media_bpm=args.fc_media, fc_max_bpm=args.fc_max,
+            potencia_w=args.potencia, rpe=args.rpe,
+            calorias_kcal=args.calorias, fonte=args.fonte,
+            external_id=args.external_id, notas=args.notas,
         )
         print(rid)
         return 0

@@ -112,15 +112,35 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 
 ---
 
-## 6. Cardio para hipertrofia / cutting
+## 6. Cardio, Treino Concorrente e Longevidade
 
-### 6.1 Concurrent training (Wilson et al., 2012; atualizações 2020s)
-- **Força:** moderada. Meta-análise seminal + replicações.
-- **Achado:** cardio **não interfere** significativamente em hipertrofia se:
-  - Volume ≤ 3× semana de 20–30 min.
-  - Modalidade = caminhada rápida, bike leve, elíptico.
-  - Não feito nas 4h antes ou depois do treino de perna pesado.
-- **Uso na skill:** padrão em cutting = **15–30 min de cardio Z2 pós-treino OU dia alternado**; evitar HIIT na mesma sessão que perna.
+### 6.1 Treino concorrente (Schumann et al., 2022)
+- **Força:** forte. Duas meta-análises atualizadas em *Sports Medicine* (43+ estudos).
+- **Achado:**
+  - Cardio combinado com musculação **não prejudica hipertrofia muscular global** (SMD ≈ -0.01) nem **força máxima** (SMD ≈ -0.06).
+  - **Potência/força explosiva** sofre atenuação moderada (SMD ≈ -0.28), especialmente quando aeróbio e força ocorrem na mesma sessão.
+  - Em nível celular/fibra, há pequeno efeito atenuador quando o volume/impacto aeróbio é alto.
+- **Uso na skill:** priorizar baixo impacto (bike, caminhada inclinada, elíptico), separar cardio de treino pesado de pernas por **≥4–6h** (ou dias alternados) e evitar HIIT antes de força/potência.
+- **Refs:**
+  - Schumann M et al. Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(3). [DOI:10.1007/s40279-021-01587-7](https://doi.org/10.1007/s40279-021-01587-7)
+  - Schumann M et al. The Effects of Concurrent Aerobic and Strength Training on Muscle Fiber Hypertrophy: A Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(10). [DOI:10.1007/s40279-022-01688-x](https://doi.org/10.1007/s40279-022-01688-x)
+
+### 6.2 Distribuição Polarizada 80/20 & Zona 2 (Seiler, 2010)
+- **Força:** moderada–forte. Consenso fisiológico em endurance.
+- **Achado:** ~80% do volume abaixo do primeiro limiar ventilatório (Z2 no modelo de 5 zonas) constrói base mitocondrial e capilar com baixo estresse autonômico, enquanto ~20% em alta intensidade (Z4–Z5) maximiza adaptações centrais — evitando o "buraco negro" de fadiga crônica do excesso de Z3.
+- **Ref:** Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? *Int J Sports Physiol Perform*. 2010;5(3):276-291. [DOI:10.1123/ijspp.5.3.276](https://doi.org/10.1123/ijspp.5.3.276)
+
+### 6.3 Protocolo Norueguês 4×4 e VO₂máx (Helgerud et al., 2007)
+- **Força:** forte. ECR clássico comparando 4 intensidades/protocolos com trabalho igualado.
+- **Achado:** 4×4 min a 90–95% $\text{FC}_{\text{máx}}$ (com 3 min ativos a 70% $\text{FC}_{\text{máx}}$) aumentou $\text{VO}_2\text{máx}$ em **+7.2%** e volume sistólico cardíaco em **~10%** em 8 semanas, superando contínuo moderado e limiar.
+- **Ref:** Helgerud J et al. Aerobic high-intensity intervals improve VO2max more than moderate training. *Med Sci Sports Exerc*. 2007;39(4):665-671. [DOI:10.1249/mss.0b013e3180304570](https://doi.org/10.1249/mss.0b013e3180304570)
+
+### 6.4 Aptidão Cardiorrespiratória e Mortalidade (Mandsager et al., 2018)
+- **Força:** forte. Coorte retrospectiva com **122.007 pacientes** (*JAMA Network Open*).
+- **Achado:** relação dose-resposta contínua e inversa entre $\text{VO}_2\text{máx}$ e mortalidade por todas as causas, **sem limite superior observado**; baixa aptidão cardiorrespiratória apresentou risco comparável ou superior a tabagismo, diabetes e doença arterial coronariana.
+- **Ref:** Mandsager K et al. Association of Cardiorespiratory Fitness With Long-term Mortality Among Adults Undergoing Exercise Treadmill Testing. *JAMA Network Open*. 2018;1(6):e183605. [DOI:10.1001/jamanetworkopen.2018.3605](https://doi.org/10.1001/jamanetworkopen.2018.3605)
+
+Protocolo prático completo: `references/treinos/cardio.md`.
 
 ---
 

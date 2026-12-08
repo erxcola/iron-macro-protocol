@@ -157,6 +157,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
 - `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `sono_bemestar`, `fotos`, `planos`.
 - `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso.
+- `scripts/busca_estudos.py` — busca estudos científicos comprovados no PubMed (Meta-análises, Revisões Sistemáticas e ECRs) e na base local `references/`.
 - `scripts/hevy_sync.py` — puxa treinos executados (força + sets de cardio) do Hevy Pro (`GET /v1/workouts`) para o SQLite do perfil.
 - `scripts/hevy_push.py` — envia rotinas (`POST /v1/routines` ou `PUT /v1/routines/{id}` via `--routine-id`) e sessões de cardio (`--push-cardio` → `POST /v1/workouts`) para o Hevy usando a chave do perfil.
 - `scripts/lista_mercado.py` — consolida receitas de um plano em lista agrupada.

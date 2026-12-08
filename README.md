@@ -46,7 +46,11 @@ python3 scripts/db.py --perfil joao add-medicao --data 2026-11-26 --peso 79.5
 python3 scripts/db.py --perfil joao add-cardio --data 2026-11-26 --modalidade "Bike" --zona Z2 --duracao 35 --fc-media 132 --rpe 5
 python3 scripts/db.py --perfil joao read --table cardio_executado --last 5
 
-# 6. Hevy Pro: buscar templates, criar/atualizar rotinas e enviar cardios
+# 6. Buscar estudos científicos comprovados (PubMed: Meta-análises, Revisões e ECRs)
+python3 scripts/busca_estudos.py "rest-pause hypertrophy" --limit 5
+python3 scripts/busca_estudos.py "aquecimento" --local
+
+# 7. Hevy Pro: buscar templates, criar/atualizar rotinas e enviar cardios
 python3 scripts/hevy_push.py --perfil default --search "Incline Dumbbell"
 python3 scripts/hevy_push.py --perfil default --file rotina.json --dry-run
 python3 scripts/hevy_push.py --perfil default --file rotina.json

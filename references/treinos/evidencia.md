@@ -126,6 +126,35 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Achado:** diferenças médias de performance entre fases são triviais em média populacional, mas variam individualmente (fadiga percebida, retenção hídrica e desconforto na fase lútea tardia/menstrual inicial).
 - **Uso na skill:** registrar fase do ciclo quando desejado; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.
 
+### 5.5 Seleção de Exercícios, Hipertrofia Regional & Anti-Redundância
+- **Força:** moderada–forte. ECRs comparando variação vs exercício fixo e revisão sistemática específica.
+- **Achado:**
+  - **Fonseca et al. (2014):** variar padrões complementares (ex.: agachamento + leg press + avanço) gera hipertrofia mais homogênea entre as cabeças do quadríceps do que repetir apenas agachamento fixo ([DOI:10.1519/JSC.0000000000000539](https://doi.org/10.1519/JSC.0000000000000539)).
+  - **Kassiano et al. (2022):** variação *sistemática* melhora hipertrofia regional e força, mas troca excessiva/aleatória ou duplicar movimentos idênticos na mesma sessão cria **redundância** e dilui tensão mecânica e progressão ([DOI:10.1519/JSC.0000000000004258](https://doi.org/10.1519/JSC.0000000000004258)).
+  - **Maeo et al. (2021 / 2022):** combinar ângulos com perfis biomecânicos distintos — ex.: flexora sentada vs deitada ([DOI:10.1249/MSS.0000000000002523](https://doi.org/10.1249/MSS.0000000000002523)) e tríceps *overhead* vs neutro ([DOI:10.1080/17461391.2022.2100279](https://doi.org/10.1080/17461391.2022.2100279)) — cobre todo o músculo sem redundância.
+- **Uso na skill:** limitar a 2–3 padrões complementares por grupo muscular na semana (um em posição alongada, um composto pesado, opcional um isolador de pico/encurtamento); nunca empilhar dois exercícios idênticos no mesmo ângulo na mesma sessão.
+
+### 5.6 Séries de Aquecimento e Preparatórias (Ramp-Up / Feeder Sets / PAPE)
+- **Força:** moderada–forte. Revisões fisiológicas e ECRs cruzados em treinados.
+- **Achado:**
+  - **Abad et al. (2011):** combinar aquecimento geral aeróbio leve + séries específicas progressivas elevou o 1RM do leg press (~8,4%) em comparação ao aquecimento específico isolado ([DOI:10.1519/JSC.0b013e3181e8611b](https://doi.org/10.1519/JSC.0b013e3181e8611b)).
+  - **McGowan et al. (2015)** & **Blazevich & Babault (2019):** elevar temperatura muscular, viscosidade sinovial e *Post-Activation Performance Enhancement* (PAPE) exige rampa progressiva rápida sem gerar fadiga metabólica ([DOI:10.1007/s40279-015-0376-x](https://doi.org/10.1007/s40279-015-0376-x) | [DOI:10.3389/fphys.2019.01359](https://doi.org/10.3389/fphys.2019.01359)).
+  - **Ribeiro et al. (2014):** o volume submáximo até a falha em hipertrofia é resiliente ao tipo de aquecimento — logo, séries preparatórias extras em isoladores tardios apenas desperdiçam tempo e glicogênio ([DOI:10.2466/25.29.PMS.119c17z7](https://doi.org/10.2466/25.29.PMS.119c17z7)).
+- **Uso na skill (protocolo *Feeder Sets*):**
+  - **1º composto pesado do dia:** 5 min cardio/mobilidade dinâmica + rampa `50% × 6–8 reps` → `70% × 3–4 reps` → `85% × 1–2 reps` (pausas curtas de 45–90s, zero falha).
+  - **2º padrão diferente na mesma sessão** (ex.: de supino para remada no Upper): 1 *feeder set* rápido `~65% × 4–5 reps`.
+  - **Isoladores posteriores ao padrão já aquecido:** zero *warmup sets*; ir direto para as séries de trabalho.
+
+### 5.7 Myo-Reps, Rest-Pause e Drop Sets (Eficiência Temporal)
+- **Força:** moderada. Revisão narrativa (*Sports Medicine*) + ECR longitudinal em treinados.
+- **Achado:**
+  - **Iversen et al. (2021):** supersets antagonistas, *drop sets* e *rest-pause* / *myo-reps* podem reduzir o tempo total da sessão pela metade mantendo hipertrofia equivalente quando a proximidade da falha/volume efetivo é igualada, porém com custo metabólico e fadiga local maiores ([DOI:10.1007/s40279-021-01490-1](https://doi.org/10.1007/s40279-021-01490-1)).
+  - **Prestes et al. (2019):** 6 semanas de *rest-pause* em indivíduos treinados produziram hipertrofia e resistência muscular comparáveis ou superiores ao tradicional em menor tempo ([DOI:10.1519/JSC.0000000000001923](https://doi.org/10.1519/JSC.0000000000001923)).
+- **Uso na skill (Myo-Reps seguros):**
+  - Aplicar **somente** em isoladores estáveis de final de treino (ex.: elevação lateral, extensora, flexora, panturrilha, rosca/tríceps na polia) quando o tempo estiver curto ou na **S3–S4** de acúmulo.
+  - **Execução:** 1 série ativadora `12–15 reps @ 1–2 RIR` → pausa de `15–20 s` (3–5 respirações fundas) → mini-séries de `3–5 reps` com `15–20 s` de descanso entre elas (máx. 3–5 mini-séries ou até perder ≥1 rep da meta).
+  - **Proibido** em agachamento, levantamento terra, RDL ou supino pesado (risco técnico e fadiga axial excessiva). Contar o bloco de myo-reps como **2–3 séries efetivas** na soma semanal.
+
 ---
 
 ## 6. Amplitude de Movimento e Posição Alongada (Stretch-Mediated Hypertrophy)
@@ -141,9 +170,9 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 
 ---
 
-## 6. Cardio, Treino Concorrente e Longevidade
+## 7. Cardio, Treino Concorrente e Longevidade
 
-### 6.1 Treino concorrente (Schumann et al., 2022)
+### 7.1 Treino concorrente (Schumann et al., 2022)
 - **Força:** forte. Duas meta-análises atualizadas em *Sports Medicine* (43+ estudos).
 - **Achado:**
   - Cardio combinado com musculação **não prejudica hipertrofia muscular global** (SMD ≈ -0.01) nem **força máxima** (SMD ≈ -0.06).
@@ -154,17 +183,17 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Schumann M et al. Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(3). [DOI:10.1007/s40279-021-01587-7](https://doi.org/10.1007/s40279-021-01587-7)
   - Schumann M et al. The Effects of Concurrent Aerobic and Strength Training on Muscle Fiber Hypertrophy: A Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(10). [DOI:10.1007/s40279-022-01688-x](https://doi.org/10.1007/s40279-022-01688-x)
 
-### 6.2 Distribuição Polarizada 80/20 & Zona 2 (Seiler, 2010)
+### 7.2 Distribuição Polarizada 80/20 & Zona 2 (Seiler, 2010)
 - **Força:** moderada–forte. Consenso fisiológico em endurance.
 - **Achado:** ~80% do volume abaixo do primeiro limiar ventilatório (Z2 no modelo de 5 zonas) constrói base mitocondrial e capilar com baixo estresse autonômico, enquanto ~20% em alta intensidade (Z4–Z5) maximiza adaptações centrais — evitando o "buraco negro" de fadiga crônica do excesso de Z3.
 - **Ref:** Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? *Int J Sports Physiol Perform*. 2010;5(3):276-291. [DOI:10.1123/ijspp.5.3.276](https://doi.org/10.1123/ijspp.5.3.276)
 
-### 6.3 Protocolo Norueguês 4×4 e VO₂máx (Helgerud et al., 2007)
+### 7.3 Protocolo Norueguês 4×4 e VO₂máx (Helgerud et al., 2007)
 - **Força:** forte. ECR clássico comparando 4 intensidades/protocolos com trabalho igualado.
 - **Achado:** 4×4 min a 90–95% $\text{FC}_{\text{máx}}$ (com 3 min ativos a 70% $\text{FC}_{\text{máx}}$) aumentou $\text{VO}_2\text{máx}$ em **+7.2%** e volume sistólico cardíaco em **~10%** em 8 semanas, superando contínuo moderado e limiar.
 - **Ref:** Helgerud J et al. Aerobic high-intensity intervals improve VO2max more than moderate training. *Med Sci Sports Exerc*. 2007;39(4):665-671. [DOI:10.1249/mss.0b013e3180304570](https://doi.org/10.1249/mss.0b013e3180304570)
 
-### 6.4 Aptidão Cardiorrespiratória e Mortalidade (Mandsager et al., 2018)
+### 7.4 Aptidão Cardiorrespiratória e Mortalidade (Mandsager et al., 2018)
 - **Força:** forte. Coorte retrospectiva com **122.007 pacientes** (*JAMA Network Open*).
 - **Achado:** relação dose-resposta contínua e inversa entre $\text{VO}_2\text{máx}$ e mortalidade por todas as causas, **sem limite superior observado**; baixa aptidão cardiorrespiratória apresentou risco comparável ou superior a tabagismo, diabetes e doença arterial coronariana.
 - **Ref:** Mandsager K et al. Association of Cardiorespiratory Fitness With Long-term Mortality Among Adults Undergoing Exercise Treadmill Testing. *JAMA Network Open*. 2018;1(6):e183605. [DOI:10.1001/jamanetworkopen.2018.3605](https://doi.org/10.1001/jamanetworkopen.2018.3605)
@@ -173,19 +202,15 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 
 ---
 
-## 7. Mobilidade / aquecimento
+## 8. Mobilidade
 
-### 7.1 Aquecimento específico
-- **Força:** prática + ACSM.
-- **Receita:** 5–10 min leve geral (esteira, bike), depois 2–3 séries progressivas no 1º exercício do dia com 50%, 70%, 85% da carga de trabalho. Não gastar sets de aquecimento em isoladores.
-
-### 7.2 Mobilidade
-- **Força:** moderada. Mobilidade dinâmica pré-treino > estática.
-- **Uso na skill:** se o usuário tem desvio postural específico (identificado em análise de foto), prescrever 2–3 exercícios corretivos de 1 min cada antes do dia que foca o grupo afetado.
+### 8.1 Aquecimento geral + Mobilidade dinâmica
+- **Força:** moderada. Mobilidade dinâmica pré-treino > estática (integrada antes da rampa de *feeder sets* descrita em `§5.6`).
+- **Uso na skill:** 5 min aeróbio leve + se o usuário tiver desvio postural específico (identificado em análise de foto), prescrever 2–3 exercícios corretivos de 1 min cada antes do dia que foca o grupo afetado.
 
 ---
 
-## 8. Lacunas conhecidas / pendências
+## 9. Lacunas conhecidas / pendências
 
 - Confirmar DOI final do Pelland 2025 quando sair do preprint para publicação indexada.
 - Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada) — literatura 2024–2025 explodiu, com benefícios mais consistentes em músculo biarticular/alongado.

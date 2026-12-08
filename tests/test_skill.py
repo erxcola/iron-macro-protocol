@@ -13,6 +13,7 @@ SCRIPTS_DIR = SKILL_DIR / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import analise_progresso  # noqa: E402
+import busca_estudos  # noqa: E402
 import db  # noqa: E402
 import hevy_push  # noqa: E402
 import hevy_sync  # noqa: E402
@@ -238,5 +239,45 @@ def test_fractional_volume_and_mesocycle_periodization():
     assert tr["mesociclo"]["deload_recomendado"] is True
     assert "Deload" in (tr["deload_alerta"] or "")
     conn.close()
+
+
+def test_busca_estudos_pubmed_and_local_refs(monkeypatch):
+    def fake_fetch(url: str) -> dict:
+        if "esearch" in url:
+            return {"esearchresult": {"idlist": ["12345"]}}
+        return {
+            "result": {
+                "12345": {
+                    "title": "Rest-pause training vs traditional sets.",
+                    "pubdate": "2019 Aug",
+                    "fulljournalname": "J Strength Cond Res",
+                    "pubtype": ["Journal Article", "Randomized Controlled Trial"],
+                    "authors": [{"name": "Prestes J"}],
+                    "articleids": [{"idtype": "doi", "value": "10.1519/JSC.0000000000001923"}],
+                }
+            }
+        }
+
+    monkeypatch.setattr(busca_estudos, "_fetch_json", fake_fetch)
+    res = busca_estudos.search_proven_studies("rest-pause", tipo="ecr", limit=3)
+    assert len(res) == 1
+    assert res[0]["study_type"] == "ECR"
+    assert res[0]["doi_url"] == "https://doi.org/10.1519/JSC.0000000000001923"
+
+    local = busca_estudos.search_local_references("aquecimento", limit=3)
+    assert any("evidencia.md" in h["source"] for h in local)
+
+    # Sanitização de parênteses e erro de rede
+    assert busca_estudos.build_pubmed_term("creatine) OR (all[sb]", "meta") == "(creatine OR all sb) AND (Meta-Analysis[pt] OR Systematic Review[pt])"
+    with pytest.raises(ValueError):
+        busca_estudos.build_pubmed_term("()   ")
+
+    def boom(_url: str) -> dict:
+        raise busca_estudos.StudySearchError("timeout")
+
+    monkeypatch.setattr(busca_estudos, "_fetch_json", boom)
+    with pytest.raises(busca_estudos.StudySearchError):
+        busca_estudos.search_proven_studies("hypertrophy")
+
 
 

@@ -47,3 +47,14 @@ Regras operacionais baseadas em `references/treinos/evidencia.md`.
 | **S5** | Deload Programado | `3–4 RIR` | `50–60%` das séries e `-10 a -15%` carga; depois iniciar novo bloco (S1) |
 
 - **Autoregulação feminina:** se houver fadiga aguda na fase lútea tardia/menstrual, segurar `2–3 RIR` sem forçar PR nem confundir retenção hídrica com platô.
+
+---
+
+## 5. Aquecimento, Anti-Redundância & Myo-Reps (Regras Práticas)
+
+- **Aquecimento / Feeder Sets (apenas compostos principais):**
+  - 1º composto do treino: `50% × 6–8`, `70% × 3–4`, `85% × 1–2` (45–90s de pausa, **sem fadiga**).
+  - Novo padrão muscular no mesmo treino (ex.: puxada após supino): 1 série de `~65% × 4–5`.
+  - Isoladores depois do padrão aquecido: **0 séries preparatórias**.
+- **Anti-redundância:** variar ângulo/comprimento muscular (ex.: `Flexora Sentada` + `Stiff/RDL`; `Tríceps Overhead` + `Pushdown`) e evitar 2 exercícios no mesmo perfil mecânico na mesma sessão.
+- **Myo-Reps (opcional em isoladores finais de S3–S4 ou treino corrido):** `12–15 reps @ 1–2 RIR` → pausa `15–20s` → mini-séries de `3–5 reps` (máx. 3–5 mini-séries); conta como ~2–3 séries efetivas. Nunca usar em compostos pesados.

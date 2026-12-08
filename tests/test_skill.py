@@ -206,3 +206,34 @@ def test_hevy_sync_maps_strength_and_cardio_and_skips_warmup(tmp_path: Path, mon
     ins2, pul2 = hevy_sync.sincronizar(paginas=1, desde=None, dry_run=False, perfil="teste")
     assert (ins2, pul2) == (0, 2)
 
+
+def test_fractional_volume_and_mesocycle_periodization():
+    vol = analise_progresso.compute_fractional_volume([
+        ("Bench Press (Barbell)", 4),
+        ("Incline Bench Press (Dumbbell)", 4),
+        ("Seated Incline Curl (Dumbbell)", 3),
+        ("Lying Leg Curl (Machine)", 3),
+        ("Lateral Raise (Dumbbell)", 4),
+        ("Squat (Barbell)", 4),
+    ])
+    m = vol["series_por_musculo"]
+    assert m["Peito"] == 8.0
+    # 4 diretas (Lateral Raise) + 4*0.5 (Incline Bench) = 6.0 (Incline Curl conta em Biceps, não Peito!)
+    assert m["Ombro"] == 6.0
+    assert m["Biceps"] == 3.0
+    assert m["Posterior"] == 3.0
+    assert m["Quadriceps"] == 4.0
+    assert any("baixo" in a for a in vol["alertas"])
+
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    db.ensure_schema(conn)
+    tr = analise_progresso._analyze_training(
+        conn,
+        perfil_cfg={"mesociclo": {"data_inicio": "2026-11-01", "duracao_semanas": 5, "deload_na_semana": 5}},
+    )
+    assert tr["mesociclo"]["deload_recomendado"] is True
+    assert "Deload" in (tr["deload_alerta"] or "")
+    conn.close()
+
+

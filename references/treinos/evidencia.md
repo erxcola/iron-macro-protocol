@@ -112,6 +112,20 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Quando aplicar:** a cada 4–6 semanas de progressão linear, ou quando cargas estagnarem 2 semanas consecutivas.
 - **Como:** semana com **50–60% do volume** habitual e **-10 a -15% nas cargas**. Técnica preservada, fadiga despejada.
 
+### 5.3 Periodização por Mesociclo e Ondulação Diária (DUP)
+- **Força:** moderada–forte. Revisão sistemática e meta-análise comparando periodização linear vs ondulatória (Harries SK et al., 2015, *J Strength Cond Res*; [DOI:10.1519/JSC.0000000000000738](https://doi.org/10.1519/JSC.0000000000000738)).
+- **Achado:** quando volume e intensidade médios são equalizados, periodização linear e ondulatória diária (DUP) produzem hipertrofia semelhante, com vantagem prática da **ondulação dentro da semana** (dias pesados de composto 6–8 reps + dias metabólicos/isoladores 10–15 reps no mesmo ciclo, ex.: Push A / Upper ou Lower A / Lower B) para gerenciar fadiga articular e permitir progressão contínua sem estagnar.
+- **Uso na skill (mesociclo de 5 semanas):**
+  - **S1 (Introdução/Base):** volume prescrito base, `2–3 RIR` para calibrar cargas e amplitude.
+  - **S2–S3 (Acúmulo):** manter técnica e buscar `+1–2 reps` por sessão (`1–2 RIR`) ou `+1 série` nos grupos prioritários caso a recuperação (sono/RHR) esteja boa.
+  - **S4 (Pico):** `0–1 RIR` controlado nos isoladores e `1 RIR` nos compostos; última semana de sobrecarga antes do descarrego.
+  - **S5 (Deload programado):** `50–60%` das séries e `-10 a -15%` na carga (`3–4 RIR`), mantendo o padrão motor.
+
+### 5.4 Autoregulação Feminina (Fases do Ciclo Menstrual)
+- **Força:** baixa–moderada. Revisões sistemáticas e meta-análises (McNulty KL et al., 2020, *Sports Medicine*, [DOI:10.1007/s40279-020-01319-3](https://doi.org/10.1007/s40279-020-01319-3)).
+- **Achado:** diferenças médias de performance entre fases são triviais em média populacional, mas variam individualmente (fadiga percebida, retenção hídrica e desconforto na fase lútea tardia/menstrual inicial).
+- **Uso na skill:** registrar fase do ciclo quando desejado; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.
+
 ---
 
 ## 6. Amplitude de Movimento e Posição Alongada (Stretch-Mediated Hypertrophy)
@@ -174,9 +188,8 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 ## 8. Lacunas conhecidas / pendências
 
 - Confirmar DOI final do Pelland 2025 quando sair do preprint para publicação indexada.
-- Buscar meta-análise 2025 específica sobre periodização ondulatória diária (DUP) vs linear.
-- Revisão de evidência sobre lengthened partials (parciais em amplitude alongada) — literatura 2024–2025 explodiu, mas resultados mistos.
-- Dados sobre feminino treinando resistido ainda sub-representados em meta-análises; a maioria dos números acima vem de populações majoritariamente masculinas.
+- Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada) — literatura 2024–2025 explodiu, com benefícios mais consistentes em músculo biarticular/alongado.
+- Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
 
 ---
 

@@ -28,8 +28,22 @@ Regras operacionais baseadas em `references/treinos/evidencia.md`.
 
 ## 3. Protocolo de Deload
 
-- **Quando aplicar:** a cada **4–6 semanas** de progressão contínua, ou quando houver estagnação/queda de repetições em 2 sessões seguidas do mesmo treino, ou sono <6,5h + FC repouso elevada (+5 bpm).
+- **Quando aplicar:** na **Semana 5** de cada mesociclo, ou antecipadamente se houver estagnação/queda de repetições em 2 sessões seguidas do mesmo treino, ou sono <6,5h + FC repouso elevada (+5 bpm).
 - **Como executar (1 semana):**
   - Reduzir volume para **50–60% das séries** (ex.: 4 séries → 2 séries).
   - Reduzir carga em **10–15%** mantendo velocidade controlada e técnica impecável (`3–4 RIR`).
   - Reduzir cardio de alta intensidade em 40–50% mantendo Z2 leve.
+
+---
+
+## 4. Estrutura do Mesociclo (5 Semanas — DUP / Progressão)
+
+| Semana | Fase | RIR Alvo | Regra de Volume & Carga |
+|---|---|---|---|
+| **S1** | Base / Calibração | `2–3 RIR` | Volume prescrito nas rotinas; foco técnico e amplitude total |
+| **S2** | Acúmulo I | `2 RIR` | Buscar `+1–2 reps` com a mesma carga (ou subir se bateu o teto) |
+| **S3** | Acúmulo II | `1–2 RIR` | Opcional `+1 série` nos 1–2 grupos prioritários se sono ≥7h |
+| **S4** | Pico / Overreaching | `0–1 RIR` | Máxima proximidade controlada nos isoladores; `1 RIR` nos compostos |
+| **S5** | Deload Programado | `3–4 RIR` | `50–60%` das séries e `-10 a -15%` carga; depois iniciar novo bloco (S1) |
+
+- **Autoregulação feminina:** se houver fadiga aguda na fase lútea tardia/menstrual, segurar `2–3 RIR` sem forçar PR nem confundir retenção hídrica com platô.

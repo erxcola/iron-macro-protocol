@@ -134,7 +134,61 @@ def _analyze_sleep_recovery(conn) -> dict:
     }
 
 
-def _analyze_training(conn) -> dict:
+MUSCLE_CONTRIBUTIONS: list[tuple[tuple[str, ...], dict[str, float]]] = [
+    (("leg curl", "hamstring", "mesa flexora", "cadeira flexora"), {"Posterior": 1.0}),
+    (("romanian deadlift", "stiff"), {"Posterior": 1.0, "Gluteo": 0.5}),
+    (("curl", "rosca"), {"Biceps": 1.0}),
+    (("face pull", "rear delt"), {"Ombro": 1.0, "Costas": 0.5}),
+    (("tricep", "skullcrusher", "pushdown", "tríceps", "frances"), {"Triceps": 1.0}),
+    (("overhead press", "shoulder press", "militar", "desenvolvimento"), {"Ombro": 1.0, "Triceps": 0.5}),
+    (("lateral raise", "elevação", "elevacao"), {"Ombro": 1.0}),
+    (("incline",), {"Peito": 1.0, "Ombro": 0.5, "Triceps": 0.5}),
+    (("chest press", "bench press", "push up", "supino"), {"Peito": 1.0, "Triceps": 0.5}),
+    (("pec deck", "butterfly", "fly", "crucifixo"), {"Peito": 1.0}),
+    (("pull up", "chin up", "lat pulldown", "pulldown", "barra fixa", "puxada"), {"Costas": 1.0, "Biceps": 0.5}),
+    (("row", "remada"), {"Costas": 1.0, "Biceps": 0.5}),
+    (("deadlift", "levantamento terra"), {"Posterior": 1.0, "Costas": 0.5, "Gluteo": 0.5}),
+    (("hip thrust",), {"Gluteo": 1.0, "Posterior": 0.5}),
+    (("abduction", "glute", "elevação pélvica", "abdutora"), {"Gluteo": 1.0}),
+    (("squat", "leg press", "lunge", "split squat", "agachamento"), {"Quadriceps": 1.0, "Gluteo": 0.5}),
+    (("leg extension", "cadeira extensora", "extensora"), {"Quadriceps": 1.0}),
+    (("calf", "panturrilha"), {"Panturrilha": 1.0}),
+    (("crunch", "ab", "plank", "prancha", "abdominal"), {"Abdomen": 1.0}),
+]
+
+
+def _classify_exercise_muscles(exercise_name: str) -> dict[str, float]:
+    """Mapeia exercício para grupos musculares com contagem fracionária (Pelland 2025)."""
+    low = exercise_name.lower()
+    if "close grip" in low:
+        return {"Triceps": 1.0, "Peito": 0.5, "Ombro": 0.5}
+    for keywords, weights in MUSCLE_CONTRIBUTIONS:
+        if any(kw in low for kw in keywords):
+            return weights
+    return {}
+
+
+def compute_fractional_volume(sets_by_exercise: list[tuple[str, int]]) -> dict:
+    """Soma séries fracionárias semanais (1.0 direta, 0.5 indireta) por grupamento."""
+    totals: dict[str, float] = {}
+    for ex_name, n_sets in sets_by_exercise:
+        if n_sets <= 0:
+            continue
+        for muscle, weight in _classify_exercise_muscles(ex_name).items():
+            totals[muscle] = round(totals.get(muscle, 0.0) + n_sets * weight, 1)
+    ordered = dict(sorted(totals.items(), key=lambda kv: (-kv[1], kv[0])))
+    alerts = []
+    for m, vol in ordered.items():
+        if m in ("Abdomen", "Panturrilha"):
+            continue
+        if vol < 8:
+            alerts.append(f"Volume baixo em {m} ({vol} séries fracionárias — piso recomendado 10).")
+        elif vol > 22:
+            alerts.append(f"Volume alto em {m} ({vol} séries fracionárias — teto prático 20–25).")
+    return {"series_por_musculo": ordered, "alertas": alerts}
+
+
+def _analyze_training(conn, perfil_cfg: dict | None = None) -> dict:
     rows = conn.execute(
         """
         WITH ult AS (
@@ -190,9 +244,37 @@ def _analyze_training(conn) -> dict:
         "SELECT COUNT(*) as n, ROUND(SUM(IFNULL(duracao_min, 0)), 1) as mins FROM cardio_executado WHERE data >= date('now', '-7 days')"
     ).fetchone()
 
+    vol_rows = conn.execute(
+        """
+        SELECT exercicio, COUNT(*) as n_sets
+        FROM treinos_executados
+        WHERE data >= date('now', '-7 days')
+        GROUP BY exercicio
+        """
+    ).fetchall()
+    vol_summary = compute_fractional_volume([(r["exercicio"], int(r["n_sets"])) for r in vol_rows])
+
+    mesociclo_info = None
+    mc = (perfil_cfg or {}).get("mesociclo") if isinstance(perfil_cfg, dict) else None
+    if isinstance(mc, dict) and mc.get("data_inicio"):
+        mc_start = _parse_date(mc["data_inicio"])
+        if mc_start is not None:
+            dur = max(4, int(mc.get("duracao_semanas") or 5))
+            deload_wk = int(mc.get("deload_na_semana") or dur)
+            wk_num = ((date.today() - mc_start).days // 7) + 1
+            mesociclo_info = {
+                "semana_atual": wk_num,
+                "duracao_semanas": dur,
+                "deload_recomendado": wk_num >= deload_wk,
+            }
+            if wk_num >= deload_wk and not deload_alert:
+                deload_alert = f"Mesociclo na Semana {wk_num}/{dur} — hora de Deload (50-60% séries, -10 a -15% carga) ou reiniciar bloco."
+
     return {
         "exercicios_distintos_recentes": len(grouped),
         "sugestoes_double_progression": suggestions[:8],
+        "volume_semanal_fracionario": vol_summary,
+        "mesociclo": mesociclo_info,
         "cardio_ultimos_7d": {"sessoes": cardio_cnt["n"], "minutos": cardio_cnt["mins"] or 0},
         "deload_alerta": deload_alert,
     }
@@ -200,6 +282,8 @@ def _analyze_training(conn) -> dict:
 
 def analyze(perfil: str | None = None) -> dict:
     conn = db.connect(profile.db_path_for(perfil))
+    p_file = profile.resolve_root(perfil) / "perfil.json"
+    perfil_cfg = json.loads(p_file.read_text(encoding="utf-8")) if p_file.exists() else {}
     try:
         db.ensure_schema(conn)
         return {
@@ -207,7 +291,7 @@ def analyze(perfil: str | None = None) -> dict:
             "data_analise": date.today().isoformat(),
             "peso": _analyze_weight(conn),
             "sono_recuperacao": _analyze_sleep_recovery(conn),
-            "treino_cardio": _analyze_training(conn),
+            "treino_cardio": _analyze_training(conn, perfil_cfg=perfil_cfg),
         }
     finally:
         conn.close()
@@ -236,6 +320,13 @@ def main() -> int:
         print(f"  ! {a}")
 
     tr = report["treino_cardio"]
+    if tr.get("mesociclo"):
+        mc = tr["mesociclo"]
+        print(f"[Mesociclo] Semana {mc['semana_atual']}/{mc['duracao_semanas']}")
+    vol_m = (tr.get("volume_semanal_fracionario") or {}).get("series_por_musculo") or {}
+    if vol_m:
+        top_v = ", ".join(f"{k}:{v}" for k, v in list(vol_m.items())[:8])
+        print(f"[Volume 7d fracionário] {top_v}")
     print(f"[Cardio 7d] {tr['cardio_ultimos_7d']['sessoes']} sessões ({tr['cardio_ultimos_7d']['minutos']} min)")
     if tr.get("deload_alerta"):
         print(f"  ! {tr['deload_alerta']}")

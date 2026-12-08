@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Análise automática de progresso por perfil (peso, cargas, cardio, sono e FC repouso).
+
+Cruza dados do SQLite local com as regras científicas de `references/`:
+  - Tendência de peso (média móvel / variação semanal -> alerta de platô ou perda rápida)
+  - Double progression de cargas em `treinos_executados`
+  - Alertas de sono (<6,5h) e FC de repouso (+5 bpm acima da linha de base)
+  - Verificação de janela de deload / diet break (4-6 semanas)
+
+Uso:
+  analise_progresso.py [--perfil <nome>] [--json]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import db
+import profile
+
+
+def _parse_date(s: str) -> date | None:
+    try:
+        return datetime.strptime(s[:10], "%Y-%m-%d").date()
+    except (ValueError, TypeError):
+        return None
+
+
+def _analyze_weight(conn) -> dict:
+    rows = conn.execute(
+        "SELECT data, peso_kg FROM medicoes WHERE peso_kg IS NOT NULL ORDER BY data ASC, id ASC"
+    ).fetchall()
+    if not rows:
+        return {"status": "sem_dados", "registros": 0}
+
+    weights = []
+    for r in rows:
+        d = _parse_date(r["data"])
+        if d is not None:
+            weights.append((d, r["data"], float(r["peso_kg"])))
+    if not weights:
+        return {"status": "sem_dados", "registros": 0}
+
+    latest_d, latest_date, latest_w = weights[-1]
+    recent_win = [w for d, _, w in weights if (latest_d - d).days <= 6]
+    avg7 = round(sum(recent_win) / len(recent_win), 2)
+
+    alerts = []
+    rate_pct_week = None
+    first_d = weights[0][0]
+    days = max((latest_d - first_d).days, 1)
+    if len(weights) >= 2 and days >= 7:
+        prev_win = [w for d, _, w in weights if 7 <= (latest_d - d).days <= 13]
+        if prev_win:
+            prev_avg = sum(prev_win) / len(prev_win)
+            weeks = 1.0
+        else:
+            mid = max(1, len(weights) // 2)
+            prev_avg = sum(w for _, _, w in weights[:mid]) / mid
+            weeks = days / 7.0
+        if prev_avg > 0:
+            delta = avg7 - prev_avg
+            rate_pct_week = round((delta / prev_avg) * 100 / weeks, 2)
+            if rate_pct_week < -1.0:
+                alerts.append(f"Perda rápida ({rate_pct_week}%/sem > 1%/sem) — risco de perda de massa magra; avaliar refeed/subir kcal.")
+            else:
+                older_win = [w for d, _, w in weights if 14 <= (latest_d - d).days <= 21]
+                plateau_ref = (sum(older_win) / len(older_win)) if older_win else prev_avg
+                if days >= 14 and abs(avg7 - plateau_ref) < 0.25:
+                    alerts.append("Platô de >=14 dias — verificar aderência e sono antes de adicionar +15 min Z2/sem ou ajustar kcal.")
+
+    return {
+        "registros": len(weights),
+        "ultimo_peso_kg": latest_w,
+        "ultima_data": latest_date,
+        "media_movel_7": avg7,
+        "taxa_semanal_pct": rate_pct_week,
+        "alertas": alerts,
+    }
+
+
+def _analyze_sleep_recovery(conn) -> dict:
+    rows = conn.execute(
+        """
+        SELECT data,
+               MAX(sono_horas) as sono_horas,
+               MAX(sono_score) as sono_score,
+               MAX(fc_repouso_bpm) as fc_repouso_bpm,
+               MAX(passos) as passos
+        FROM sono_bemestar
+        GROUP BY data
+        ORDER BY data DESC
+        LIMIT 14
+        """
+    ).fetchall()
+    if not rows:
+        return {"status": "sem_dados", "registros": 0}
+
+    sleep_vals = [float(r["sono_horas"]) for r in rows if r["sono_horas"] is not None]
+    rhr_vals = [int(r["fc_repouso_bpm"]) for r in rows if r["fc_repouso_bpm"] is not None]
+    steps_vals = [int(r["passos"]) for r in rows if r["passos"] is not None]
+
+    alerts = []
+    avg_sleep = round(sum(sleep_vals) / len(sleep_vals), 2) if sleep_vals else None
+    recent_low = [h for h in sleep_vals[:3] if h < 6.5]
+    if len(recent_low) >= 2 or (avg_sleep is not None and avg_sleep < 6.5):
+        alerts.append(
+            f"Sono baixo (média {avg_sleep}h; {len(recent_low)} noites <6,5h nos últimos 3 registros) — "
+            "Nedeltcheva 2010: NÃO cortar calorias; priorizar recuperação."
+        )
+
+    baseline_rhr = round(sum(rhr_vals[2:]) / len(rhr_vals[2:]), 1) if len(rhr_vals) >= 4 else None
+    latest_rhr = round(sum(rhr_vals[:2]) / len(rhr_vals[:2]), 1) if len(rhr_vals) >= 2 else (rhr_vals[0] if rhr_vals else None)
+    if baseline_rhr is not None and latest_rhr is not None and (latest_rhr - baseline_rhr) >= 5:
+        delta_rhr = round(latest_rhr - baseline_rhr, 1)
+        alerts.append(
+            f"FC de repouso elevada ({latest_rhr} bpm vs base {baseline_rhr} bpm, +{delta_rhr} bpm) — "
+            "sinal de fadiga sistêmica; reduzir cardio/volume em 30-50%."
+        )
+
+    return {
+        "registros": len(rows),
+        "media_sono_h": avg_sleep,
+        "ultimo_sono_h": sleep_vals[0] if sleep_vals else None,
+        "ultima_fc_repouso_bpm": rhr_vals[0] if rhr_vals else None,
+        "base_fc_repouso_bpm": baseline_rhr,
+        "media_passos": round(sum(steps_vals) / len(steps_vals)) if steps_vals else None,
+        "alertas": alerts,
+    }
+
+
+def _analyze_training(conn) -> dict:
+    rows = conn.execute(
+        """
+        WITH ult AS (
+            SELECT exercicio, MAX(data) AS ultima_data
+            FROM treinos_executados
+            GROUP BY exercicio
+            ORDER BY ultima_data DESC
+            LIMIT 20
+        )
+        SELECT t.exercicio, t.data, t.series, t.reps, t.carga_kg
+        FROM treinos_executados t
+        JOIN ult u ON t.exercicio = u.exercicio AND t.data = u.ultima_data
+        WHERE t.carga_kg IS NOT NULL AND t.carga_kg > 0
+        ORDER BY t.data DESC, t.exercicio, t.id ASC
+        """
+    ).fetchall()
+
+    grouped: dict[tuple[str, str], list] = {}
+    for r in rows:
+        grouped.setdefault((r["exercicio"], r["data"]), []).append(r)
+
+    suggestions = []
+    for (ex, dt), sets in grouped.items():
+        has_multi = len(sets) >= 2 or (len(sets) == 1 and (sets[0]["series"] or 0) >= 2)
+        if not has_multi:
+            continue
+        if any(s["reps"] is None for s in sets):
+            continue
+        reps_list = [int(s["reps"]) for s in sets]
+        loads = [float(s["carga_kg"]) for s in sets]
+        if min(reps_list) >= 12 and len(set(loads)) == 1:
+            cur_load = loads[0]
+            suggestions.append({
+                "exercicio": ex,
+                "ultima_data": dt,
+                "carga_atual_kg": cur_load,
+                "reps": reps_list,
+                "sugestao": f"Bateu >={min(reps_list)} reps com {cur_load}kg — pronto para subir +2.5-5%.",
+            })
+
+    plano = conn.execute(
+        "SELECT data_inicio, objetivo FROM planos WHERE data_fim IS NULL OR data_fim >= date('now') ORDER BY data_inicio DESC, id DESC LIMIT 1"
+    ).fetchone()
+    deload_alert = None
+    if plano and plano["data_inicio"]:
+        start_d = _parse_date(plano["data_inicio"])
+        if start_d is not None:
+            weeks = (date.today() - start_d).days // 7
+            if weeks >= 4:
+                deload_alert = f"Bloco atual com {weeks} semanas ({plano['objetivo']}) — avaliar semana de deload (50-60% volume) / diet break."
+
+    cardio_cnt = conn.execute(
+        "SELECT COUNT(*) as n, ROUND(SUM(IFNULL(duracao_min, 0)), 1) as mins FROM cardio_executado WHERE data >= date('now', '-7 days')"
+    ).fetchone()
+
+    return {
+        "exercicios_distintos_recentes": len(grouped),
+        "sugestoes_double_progression": suggestions[:8],
+        "cardio_ultimos_7d": {"sessoes": cardio_cnt["n"], "minutos": cardio_cnt["mins"] or 0},
+        "deload_alerta": deload_alert,
+    }
+
+
+def analyze(perfil: str | None = None) -> dict:
+    conn = db.connect(profile.db_path_for(perfil))
+    try:
+        db.ensure_schema(conn)
+        return {
+            "perfil": perfil or "default",
+            "data_analise": date.today().isoformat(),
+            "peso": _analyze_weight(conn),
+            "sono_recuperacao": _analyze_sleep_recovery(conn),
+            "treino_cardio": _analyze_training(conn),
+        }
+    finally:
+        conn.close()
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Analisa progresso (peso, sono, cargas e cardio)")
+    p.add_argument("--perfil", type=str, default=None, help="Nome do perfil (padrão: default)")
+    p.add_argument("--json", action="store_true", help="Emite JSON estruturado")
+    args = p.parse_args()
+
+    report = analyze(args.perfil)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+
+    print(f"=== Análise de Progresso ({report['perfil']}) — {report['data_analise']} ===")
+    peso = report["peso"]
+    print(f"[Peso] registros={peso.get('registros', 0)} | último={peso.get('ultimo_peso_kg', '-')}kg | média7={peso.get('media_movel_7', '-')}kg")
+    for a in peso.get("alertas", []):
+        print(f"  ! {a}")
+
+    sono = report["sono_recuperacao"]
+    print(f"[Sono/Recuperação] registros={sono.get('registros', 0)} | média={sono.get('media_sono_h', '-')}h | última FC rep={sono.get('ultima_fc_repouso_bpm', '-')} bpm | passos médios={sono.get('media_passos', '-')}")
+    for a in sono.get("alertas", []):
+        print(f"  ! {a}")
+
+    tr = report["treino_cardio"]
+    print(f"[Cardio 7d] {tr['cardio_ultimos_7d']['sessoes']} sessões ({tr['cardio_ultimos_7d']['minutos']} min)")
+    if tr.get("deload_alerta"):
+        print(f"  ! {tr['deload_alerta']}")
+    if tr["sugestoes_double_progression"]:
+        print("[Double Progression — prontos para subir carga]:")
+        for s in tr["sugestoes_double_progression"]:
+            print(f"  - {s['exercicio']} ({s['ultima_data']}): {s['sugestao']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

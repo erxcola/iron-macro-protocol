@@ -16,8 +16,8 @@ API Python: import db; conn = db.connect(); db.ensure_schema(conn); ...
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
-import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -51,6 +51,19 @@ CREATE TABLE IF NOT EXISTS treinos_executados (
   reps INTEGER,
   carga_kg REAL,
   rpe REAL,
+  notas TEXT
+);
+
+CREATE TABLE IF NOT EXISTS sono_bemestar (
+  id INTEGER PRIMARY KEY,
+  data DATE NOT NULL,
+  sono_horas REAL,
+  sono_score REAL,
+  fc_repouso_bpm INTEGER,
+  hrv_ms REAL,
+  passos INTEGER,
+  estresse INTEGER,
+  fonte TEXT,
   notas TEXT
 );
 
@@ -99,11 +112,12 @@ CREATE INDEX IF NOT EXISTS idx_treinos_exercicio ON treinos_executados(exercicio
 CREATE INDEX IF NOT EXISTS idx_cardio_data ON cardio_executado(data);
 CREATE INDEX IF NOT EXISTS idx_cardio_modalidade ON cardio_executado(modalidade);
 CREATE INDEX IF NOT EXISTS idx_cardio_ext ON cardio_executado(fonte, external_id);
+CREATE INDEX IF NOT EXISTS idx_sono_data ON sono_bemestar(data);
 CREATE INDEX IF NOT EXISTS idx_fotos_data ON fotos(data);
 CREATE INDEX IF NOT EXISTS idx_planos_inicio ON planos(data_inicio);
 """
 
-TABLES = ("medicoes", "treinos_executados", "cardio_executado", "fotos", "planos")
+TABLES = ("medicoes", "treinos_executados", "cardio_executado", "sono_bemestar", "fotos", "planos")
 
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
@@ -126,6 +140,8 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
 def read_last(conn: sqlite3.Connection, table: str, n: int) -> list[dict]:
     if table not in TABLES:
         raise ValueError(f"tabela inválida: {table}")
+    if n < 1:
+        raise ValueError("n deve ser >= 1")
     order_col = "data_inicio" if table == "planos" else "data"
     rows = conn.execute(
         f"SELECT * FROM {table} ORDER BY {order_col} DESC, id DESC LIMIT ?", (n,)
@@ -168,6 +184,36 @@ def add_cardio(conn: sqlite3.Connection, **kw) -> int:
     vals = [kw.get(c) for c in cols]
     cur = conn.execute(
         f"INSERT INTO cardio_executado ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+        vals,
+    )
+    conn.commit()
+    return cur.lastrowid
+
+
+def add_sono(conn: sqlite3.Connection, **kw) -> int:
+    data = kw["data"]
+    fonte = (kw.get("fonte") or "manual").strip() or "manual"
+    existing = conn.execute(
+        "SELECT id FROM sono_bemestar WHERE data = ? AND IFNULL(fonte, 'manual') = ? LIMIT 1",
+        (data, fonte),
+    ).fetchone()
+    cols = ("data", "sono_horas", "sono_score", "fc_repouso_bpm", "hrv_ms", "passos", "estresse", "fonte", "notas")
+    if existing:
+        sets = []
+        vals = []
+        for c in cols[1:]:
+            v = fonte if c == "fonte" else kw.get(c)
+            if v is not None:
+                sets.append(f"{c} = ?")
+                vals.append(v)
+        if sets:
+            vals.append(existing["id"])
+            conn.execute(f"UPDATE sono_bemestar SET {', '.join(sets)} WHERE id = ?", vals)
+            conn.commit()
+        return existing["id"]
+    vals = [fonte if c == "fonte" else kw.get(c) for c in cols]
+    cur = conn.execute(
+        f"INSERT INTO sono_bemestar ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
         vals,
     )
     conn.commit()
@@ -251,6 +297,17 @@ def main() -> int:
     c.add_argument("--external-id")
     c.add_argument("--notas")
 
+    sn = sub.add_parser("add-sono")
+    sn.add_argument("--data", required=True)
+    sn.add_argument("--horas", type=float, help="duração do sono em horas (ex: 7.5)")
+    sn.add_argument("--score", type=float, help="pontuação do sono (0-100)")
+    sn.add_argument("--fc-repouso", type=int, help="FC de repouso (bpm)")
+    sn.add_argument("--hrv", type=float, help="HRV em ms")
+    sn.add_argument("--passos", type=int, help="contagem de passos")
+    sn.add_argument("--estresse", type=int, help="nível de estresse (1-10)")
+    sn.add_argument("--fonte", default="manual")
+    sn.add_argument("--notas")
+
     f = sub.add_parser("add-foto")
     f.add_argument("--data", required=True)
     f.add_argument("--angulo", required=True, choices=["frontal", "lateral", "dorsal", "outro"])
@@ -270,8 +327,12 @@ def main() -> int:
 
     args = p.parse_args()
     db_path = profile.db_path_for(args.perfil)
-    conn = connect(db_path)
-    ensure_schema(conn)
+    with contextlib.closing(connect(db_path)) as conn:
+        ensure_schema(conn)
+        return _dispatch_cli(args, conn, db_path)
+
+
+def _dispatch_cli(args: argparse.Namespace, conn: sqlite3.Connection, db_path: Path) -> int:
 
     if args.cmd == "init":
         print(f"schema aplicado em {db_path}")
@@ -312,6 +373,17 @@ def main() -> int:
             potencia_w=args.potencia, rpe=args.rpe,
             calorias_kcal=args.calorias, fonte=args.fonte,
             external_id=args.external_id, notas=args.notas,
+        )
+        print(rid)
+        return 0
+
+    if args.cmd == "add-sono":
+        rid = add_sono(
+            conn,
+            data=args.data, sono_horas=args.horas, sono_score=args.score,
+            fc_repouso_bpm=args.fc_repouso, hrv_ms=args.hrv,
+            passos=args.passos, estresse=args.estresse,
+            fonte=args.fonte, notas=args.notas,
         )
         print(rid)
         return 0

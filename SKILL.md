@@ -155,7 +155,8 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/api_config.py` — gerencia credenciais e APIs por perfil (`hevy`, `intervals_icu`, `strava`, `custom`).
 - `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio) para o SQLite local.
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
-- `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `fotos`, `planos`.
+- `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `sono_bemestar`, `fotos`, `planos`.
+- `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso.
 - `scripts/hevy_sync.py` — puxa treinos executados (força + sets de cardio) do Hevy Pro (`GET /v1/workouts`) para o SQLite do perfil.
 - `scripts/hevy_push.py` — envia rotinas (`POST /v1/routines` ou `PUT /v1/routines/{id}` via `--routine-id`) e sessões de cardio (`--push-cardio` → `POST /v1/workouts`) para o Hevy usando a chave do perfil.
 - `scripts/lista_mercado.py` — consolida receitas de um plano em lista agrupada.
@@ -202,6 +203,20 @@ CREATE TABLE cardio_executado (
   calorias_kcal INTEGER,
   fonte TEXT,
   external_id TEXT,
+  hevy_workout_id TEXT,
+  notas TEXT
+);
+
+CREATE TABLE sono_bemestar (
+  id INTEGER PRIMARY KEY,
+  data DATE NOT NULL,
+  sono_horas REAL,
+  sono_score REAL,
+  fc_repouso_bpm INTEGER,
+  hrv_ms REAL,
+  passos INTEGER,
+  estresse INTEGER,
+  fonte TEXT,
   notas TEXT
 );
 

@@ -134,7 +134,34 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 
 ---
 
-## 8. Lacunas conhecidas / pendências
+## 8. Sono e recuperação metabólica em dieta
+
+### 8.1 Restrição de sono em déficit calórico (Nedeltcheva et al., 2010)
+- **Força:** forte. Ensaio clínico cruzado randomizado e controlado (*Annals of Internal Medicine*).
+- **Achado:** em déficit calórico controlado, dormir **5,5 h vs. 8,5 h/noite** por 14 dias reduziu a perda de gordura corporal em **55%** (0,6 kg vs. 1,4 kg) e aumentou a perda de **massa livre de gordura em 60%** (2,4 kg vs. 1,5 kg), além de elevar grelina e fome subjetiva.
+- **Uso na skill:**
+  - Meta padrão de sono: **7–9 h/noite** (piso prático: ≥7 h).
+  - **Regra de ouro em cutting:** se o sono cair abaixo de **6,5 h/noite** por ≥3 dias seguidos (ou $\text{FC}_{\text{repouso}}$ subir +5 bpm), **não cortar mais calorias** — priorizar ajuste de sono/recuperação primeiro.
+- **Ref:** Nedeltcheva AV et al. Insufficient sleep undermines dietary efforts to reduce adiposity. *Ann Intern Med*. 2010;153(7):435-441. [DOI:10.7326/0003-4819-153-7-201010050-00006](https://doi.org/10.7326/0003-4819-153-7-201010050-00006)
+
+---
+
+## 9. Refeed e Diet Break em cutting prolongado
+
+### 9.1 Refeeds de carboidrato e descanso de dieta (Campbell et al., 2020; Byrne et al., 2018)
+- **Força:** moderada–forte. ECRs controlados em indivíduos treinados (*JFMK*) e obesos (estudo MATADOR, *Int J Obes*).
+- **Achado:**
+  - **Campbell et al. (2020):** em indivíduos treinados em déficit, **2 dias consecutivos de refeed de carboidrato em manutenção** (5 dias déficit + 2 dias manutenção) preservaram melhor massa livre de gordura e taxa metabólica de repouso vs. déficit contínuo.
+  - **Byrne et al. (2018 — MATADOR):** ciclos intermitentes em manutenção aumentaram eficiência de perda de gordura e atenuaram adaptação metabólica vs. restrição contínua.
+- **Uso na skill:**
+  - Em cutting de 8–12+ semanas com déficit de 15–20%: se surgir queda de performance no treino, fome persistente ou platô após 4–6 semanas, aplicar **2 dias de refeed em TDEE** (subindo carboidratos, mantendo proteína e gordura) ou **1 semana de diet break em manutenção** antes de cortar mais calorias.
+- **Refs:**
+  - Campbell BI et al. Intermittent Energy Restriction Attenuates the Loss of Fat Free Mass in Resistance Trained Individuals. A Randomized Controlled Trial. *J Funct Morphol Kinesiol*. 2020;5(1):19. [DOI:10.3390/jfmk5010019](https://doi.org/10.3390/jfmk5010019)
+  - Byrne NM et al. Intermittent energy restriction improves weight loss efficiency in obese men: the MATADOR study. *Int J Obes (Lond)*. 2018;42(2):129-138. [DOI:10.1038/ijo.2017.206](https://doi.org/10.1038/ijo.2017.206)
+
+---
+
+## 10. Lacunas conhecidas / pendências
 
 - Checar o paper primário Refalo 2024/2025 em *Sports Medicine* para confirmar o número ≤0.5% peso/semana.
 - Checar Nunes 2025 em *Advances in Nutrition* para confirmar as inclinações 0.39 vs 0.12 kg LBM/0.1 g/kg/dia.

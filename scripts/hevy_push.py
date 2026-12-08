@@ -30,11 +30,13 @@ Formato de entrada (--file rotina.json):
 from __future__ import annotations
 
 import argparse
+import contextlib
 import difflib
+import http.client
 import json
-import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -68,6 +70,8 @@ def _request(method: str, path: str, api_key: str, body: dict | None = None) -> 
     except urllib.error.HTTPError as e:
         msg = e.read().decode("utf-8", errors="replace")[:500]
         raise SystemExit(f"erro HTTP {e.code} em {method} {path}: {msg}")
+    except (urllib.error.URLError, TimeoutError, http.client.HTTPException, json.JSONDecodeError, UnicodeDecodeError) as e:
+        raise SystemExit(f"erro de rede/resposta em {method} {path}: {e}")
 
 
 def fetch_templates(api_key: str, refresh: bool = False, perfil: str | None = None) -> list[dict]:
@@ -151,9 +155,11 @@ CARDIO_ALIASES = {
 
 def resolve_cardio_template(modalidade: str, templates: list[dict]) -> tuple[str, str]:
     key = modalidade.strip().lower()
-    for alias, target in CARDIO_ALIASES.items():
-        if alias == key or alias in key:
-            return resolve_template_id(target, templates)
+    if key in CARDIO_ALIASES:
+        return resolve_template_id(CARDIO_ALIASES[key], templates)
+    for alias in sorted(CARDIO_ALIASES, key=len, reverse=True):
+        if alias in key:
+            return resolve_template_id(CARDIO_ALIASES[alias], templates)
     try:
         return resolve_template_id(modalidade, templates)
     except SystemExit:
@@ -277,39 +283,46 @@ def push_cardio_from_db(
     """Envia sessões de cardio_executado (não vindas do Hevy e ainda não enviadas) para POST /v1/workouts."""
     api_key = _load_key(perfil)
     templates = fetch_templates(api_key, refresh=refresh_templates, perfil=perfil)
-    conn = db.connect(profile.db_path_for(perfil))
-    db.ensure_schema(conn)
+    with contextlib.closing(db.connect(profile.db_path_for(perfil))) as conn:
+        db.ensure_schema(conn)
 
-    query = """
-        SELECT * FROM cardio_executado
-        WHERE (fonte IS NULL OR fonte != 'hevy')
-          AND (hevy_workout_id IS NULL OR hevy_workout_id = '')
-    """
-    params: list = []
-    if desde:
-        query += " AND data >= ?"
-        params.append(desde)
-    query += " ORDER BY data ASC, id ASC"
+        query = """
+            SELECT * FROM cardio_executado
+            WHERE (fonte IS NULL OR fonte != 'hevy')
+              AND (hevy_workout_id IS NULL OR hevy_workout_id = '')
+        """
+        params: list = []
+        if desde:
+            query += " AND data >= ?"
+            params.append(desde)
+        query += " ORDER BY data ASC, id ASC"
 
-    rows = [dict(r) for r in conn.execute(query, params).fetchall()]
-    enviados, erros = 0, 0
+        rows = [dict(r) for r in conn.execute(query, params).fetchall()]
+        enviados, erros = 0, 0
 
-    for row in rows:
-        payload = build_cardio_workout_payload(row, templates)
-        if dry_run:
-            print(f"[dry-hevy-cardio] id={row['id']} {row['data']} -> {payload['workout']['title']}")
+        for row in rows:
+            payload = build_cardio_workout_payload(row, templates)
+            if dry_run:
+                print(f"[dry-hevy-cardio] id={row['id']} {row['data']} -> {payload['workout']['title']}")
+                enviados += 1
+                continue
+            try:
+                resp = _request("POST", "/workouts", api_key, payload)
+            except SystemExit as e:
+                print(f"aviso: falha ao enviar cardio id={row['id']}: {e}", file=sys.stderr)
+                erros += 1
+                continue
+            wk_obj = resp.get("workout", resp) if isinstance(resp, dict) else {}
+            if isinstance(wk_obj, list):
+                wk_obj = wk_obj[0] if wk_obj and isinstance(wk_obj[0], dict) else {}
+            wk_id = (wk_obj.get("id") if isinstance(wk_obj, dict) else None) or "pushed"
+            conn.execute(
+                "UPDATE cardio_executado SET hevy_workout_id = ? WHERE id = ?",
+                (str(wk_id), row["id"]),
+            )
+            conn.commit()
             enviados += 1
-            continue
-        resp = _request("POST", "/workouts", api_key, payload)
-        wk_id = (resp.get("workout") or resp).get("id") or "pushed"
-        conn.execute(
-            "UPDATE cardio_executado SET hevy_workout_id = ? WHERE id = ?",
-            (str(wk_id), row["id"]),
-        )
-        conn.commit()
-        enviados += 1
 
-    conn.close()
     return enviados, erros
 
 
@@ -359,7 +372,8 @@ def main() -> int:
 
     if args.routine_id:
         put_payload = {"routine": {k: v for k, v in payload["routine"].items() if k != "folder_id" or v is not None}}
-        resp = _request("PUT", f"/routines/{args.routine_id}", api_key, put_payload)
+        safe_id = urllib.parse.quote(args.routine_id, safe="")
+        resp = _request("PUT", f"/routines/{safe_id}", api_key, put_payload)
     else:
         resp = _request("POST", "/routines", api_key, payload)
     print(json.dumps(resp, indent=2, ensure_ascii=False))

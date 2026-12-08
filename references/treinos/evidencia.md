@@ -28,6 +28,21 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - 12–20 séries/semana: 2× é mais confortável.
   - >20 séries/semana: 2–3× obrigatório.
 
+### 1.3 Schoenfeld, Ogborn & Krieger (2017) — meta-análise clássica de volume
+- **Força:** forte. Revisão sistemática e meta-análise de 15 estudos (*Journal of Sports Sciences*).
+- **Achado:** relação dose-resposta clara entre séries semanais e hipertrofia; **≥10 séries/músculo/semana** produziu ganhos significativamente maiores (9,8%) do que 5–9 séries (6,6%) ou <5 séries (5,4%).
+- **Ref:** Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis. *J Sports Sci*. 2017;35(11):1073-1082. [DOI:10.1080/02640414.2016.1210197](https://doi.org/10.1080/02640414.2016.1210197)
+
+### 1.4 Baz-Valle et al. (2022) — volume ótimo em indivíduos treinados
+- **Força:** moderada–forte. Revisão sistemática específica para sujeitos treinados (*Journal of Human Kinetics*).
+- **Achado:** faixa de **12–20 séries/músculo/semana** representa o padrão ótimo para hipertrofia em treinados; volumes acima de ~20 séries não mostraram vantagem consistente na maioria dos grupos musculares e elevaram risco de fadiga acumulada.
+- **Ref:** Baz-Valle E, Balsalobre-Fernández C, Alix-Fages C, Santos-Concejero J. A Systematic Review of the Effects of Different Resistance Training Volumes on Muscle Hypertrophy. *J Hum Kinet*. 2022;81:199-210. [DOI:10.2478/hukin-2022-0017](https://doi.org/10.2478/hukin-2022-0017)
+
+### 1.5 Currier et al. (2023) — prescrição multissérie e frequência (network MA)
+- **Força:** forte. Network meta-análise de **192 estudos** publicada no *British Journal of Sports Medicine*.
+- **Achado:** protocolos **multissérie** superam consistentemente série única para hipertrofia e força, e combinar carga moderada-alta com **2–3×/semana** entrega o melhor equilíbrio prático entre adaptação e aderência.
+- **Ref:** Currier BS et al. Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis. *Br J Sports Med*. 2023;57(18):1211-1220. [DOI:10.1136/bjsports-2023-106807](https://doi.org/10.1136/bjsports-2023-106807)
+
 ---
 
 ## 2. Proximidade de falha — o quanto empurrar

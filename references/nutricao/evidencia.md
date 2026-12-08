@@ -88,7 +88,53 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 
 ---
 
-## 6. Lacunas conhecidas / pendências
+## 6. Achatamento do pico de glicemia (pós-prandial)
+
+### 6.1 Ordem dos alimentos na refeição (Shukla et al., 2015)
+- **Força:** moderada–forte. Ensaio clínico cruzado publicado em *Diabetes Care*.
+- **Achado:** consumir **vegetais/fibras e proteínas antes dos carboidratos** (em vez de carboidratos primeiro) reduziu significativamente as excursões pós-prandiais de glicose (até ~29–37% nos picos iniciais) e de insulina.
+- **Uso na skill:** nas refeições principais (almoço/jantar), orientar começar pela **salada/legumes + proteína** e deixar arroz/batata/massa por último — zero custo e zero alteração de macros.
+- **Ref:** Shukla AP, Iliescu RG, Thomas CE, Aronne LJ. Food Order Has a Significant Impact on Postprandial Glucose and Insulin Levels. *Diabetes Care*. 2015;38(7):e98-e99. [DOI:10.2337/dc15-0429](https://doi.org/10.2337/dc15-0429)
+
+### 6.2 Ácido acético / vinagre pré-refeição (Östman et al., 2005)
+- **Força:** moderada. Ensaio clínico controlado em adultos saudáveis (*Eur J Clin Nutr*).
+- **Achado:** suplementação com vinagre (ácido acético) junto a refeição rica em carboidrato reduziu respostas pós-prandiais de glicose e insulina e aumentou a saciedade de forma dose-dependente.
+- **Uso na skill:** usar 1 colher de sopa (10–15 ml) de vinagre (maçã/álcool/vinho) temperando a salada antes da refeição quando o prato tiver mais carboidrato.
+- **Ref:** Östman E, Granfeldt Y, Persson L, Björck I. Vinegar supplementation lowers glucose and insulin responses and increases satiety after a bread meal in healthy subjects. *Eur J Clin Nutr*. 2005;59(9):983-988. [DOI:10.1038/sj.ejcn.1602197](https://doi.org/10.1038/sj.ejcn.1602197)
+
+### 6.3 Caminhada leve pós-refeição (Reynolds et al., 2016; Buffey et al., 2022)
+- **Força:** forte. ECR cruzado (*Diabetologia*) + meta-análise em *Sports Medicine* (2022).
+- **Achado:** caminhar leve por **10–15 min logo após as refeições** reduz a glicemia pós-prandial mais do que caminhar em horário aleatório; interromper tempo sentado com caminhadas leves curtas atenua significativamente glicose e insulina pós-prandiais.
+- **Uso na skill:** recomendar **10 min de caminhada leve após o almoço ou jantar** (ou levantar e caminhar 2–5 min a cada hora sentado) — ajuda no controle glicêmico e no NEAT sem fadiga.
+- **Refs:**
+  - Reynolds AN et al. Advice to walk after meals is more effective for lowering postprandial glycaemia in type 2 diabetes mellitus than advice that does not specify timing. *Diabetologia*. 2016;59:2572-2578. [DOI:10.1007/s00125-016-4085-2](https://doi.org/10.1007/s00125-016-4085-2)
+  - Buffey AJ et al. The Acute Effects of Interrupting Prolonged Sitting Time in Adults with Standing and Light-Intensity Walking on Biomarkers of Cardiometabolic Health in Adults. *Sports Medicine*. 2022;52(8):1765-1787. [DOI:10.1007/s40279-022-01649-4](https://doi.org/10.1007/s40279-022-01649-4)
+
+---
+
+## 7. Estratégias de saciedade (controle da fome sem sofrimento)
+
+### 7.1 Proteína alta por refeição (Leidy et al., 2015)
+- **Força:** forte. Revisão em *American Journal of Clinical Nutrition*.
+- **Achado:** dietas ricas em proteína (~25–30 g por refeição; 1,2–1,6+ g/kg/dia) reduzem grelina (hormônio da fome), elevam GLP-1 e PYY (hormônios de saciedade) e melhoram o controle de apetite ao longo do dia.
+- **Uso na skill:** garantir **≥25–30 g de proteína** em cada refeição principal, especialmente no café da manhã e no lanche da tarde para evitar compulsão noturna.
+- **Ref:** Leidy HJ et al. The role of protein in weight loss and maintenance. *Am J Clin Nutr*. 2015;101(6):1320S-1329S. [DOI:10.3945/ajcn.114.084038](https://doi.org/10.3945/ajcn.114.084038)
+
+### 7.2 Índice de Saciedade e densidade energética (Holt et al., 1995)
+- **Força:** moderada–forte. Estudo clássico de *Satiety Index* (*Eur J Clin Nutr*, PMID: 7498104).
+- **Achado:** alimentos ricos em água, fibra e proteína (ex.: **batata inglesa cozida**, peixes, ovos, aveia, maçã/laranja) produzem até 2–3× mais saciedade por caloria do que alimentos densos/refinados.
+- **Uso na skill:** em cutting (fome alta), priorizar **batata inglesa cozida, frutas inteiras com casca, ovos, carnes magras e vegetais volumosos**; em quem não aguenta volume (dificuldade para comer), fazer o inverso: reduzir volume sólido e usar gorduras/líquidos (azeite, pasta de amendoim, whey).
+- **Ref:** Holt SH, Miller JC, Petocz P, Farmakalidis E. A satiety index of common foods. *Eur J Clin Nutr*. 1995;49(9):675-690. (PMID: 7498104)
+
+### 7.3 Fibras viscosas/solúveis (Wanders et al., 2011)
+- **Força:** forte. Revisão sistemática em *Obesity Reviews*.
+- **Achado:** fibras dietéticas — especialmente as **viscosas/solúveis** (aveia, chia, linhaça, psyllium, feijão, maçã) — retardam o esvaziamento gástrico, reduzem apetite subjetivo e diminuem a ingestão energética espontânea, além de evitar quedas rápidas de glicose que disparam fome.
+- **Uso na skill:** mirar **14 g de fibra por 1.000 kcal** (~25–35 g/dia) com frutas inteiras, aveia, legumes ou 5–10 g de chia/psyllium se houver fome entre refeições.
+- **Ref:** Wanders AJ et al. Effects of dietary fibre on subjective appetite, energy intake and body weight: a systematic review of randomized controlled trials. *Obes Rev*. 2011;12(9):724-739. [DOI:10.1111/j.1467-789X.2011.00895.x](https://doi.org/10.1111/j.1467-789X.2011.00895.x)
+
+---
+
+## 8. Lacunas conhecidas / pendências
 
 - Checar o paper primário Refalo 2024/2025 em *Sports Medicine* para confirmar o número ≤0.5% peso/semana.
 - Checar Nunes 2025 em *Advances in Nutrition* para confirmar as inclinações 0.39 vs 0.12 kg LBM/0.1 g/kg/dia.

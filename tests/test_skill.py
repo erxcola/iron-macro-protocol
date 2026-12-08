@@ -213,14 +213,17 @@ def test_fractional_volume_and_mesocycle_periodization():
         ("Incline Bench Press (Dumbbell)", 4),
         ("Seated Incline Curl (Dumbbell)", 3),
         ("Lying Leg Curl (Machine)", 3),
+        ("Rear Delt Reverse Fly (Machine)", 3),
+        ("Lat Pulldown - Close Grip (Cable)", 3),
         ("Lateral Raise (Dumbbell)", 4),
         ("Squat (Barbell)", 4),
     ])
     m = vol["series_por_musculo"]
     assert m["Peito"] == 8.0
-    # 4 diretas (Lateral Raise) + 4*0.5 (Incline Bench) = 6.0 (Incline Curl conta em Biceps, não Peito!)
-    assert m["Ombro"] == 6.0
-    assert m["Biceps"] == 3.0
+    # 4 (Lateral Raise) + 3 (Rear Delt Reverse Fly) + 4*0.5 (Incline Bench) = 9.0
+    assert m["Ombro"] == 9.0
+    assert m["Costas"] == 3.0
+    assert m["Biceps"] == 4.5
     assert m["Posterior"] == 3.0
     assert m["Quadriceps"] == 4.0
     assert any("baixo" in a for a in vol["alertas"])

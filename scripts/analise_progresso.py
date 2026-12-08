@@ -138,7 +138,7 @@ MUSCLE_CONTRIBUTIONS: list[tuple[tuple[str, ...], dict[str, float]]] = [
     (("leg curl", "hamstring", "mesa flexora", "cadeira flexora"), {"Posterior": 1.0}),
     (("romanian deadlift", "stiff"), {"Posterior": 1.0, "Gluteo": 0.5}),
     (("curl", "rosca"), {"Biceps": 1.0}),
-    (("face pull", "rear delt"), {"Ombro": 1.0, "Costas": 0.5}),
+    (("reverse fly", "face pull", "rear delt"), {"Ombro": 1.0}),
     (("tricep", "skullcrusher", "pushdown", "tríceps", "frances"), {"Triceps": 1.0}),
     (("overhead press", "shoulder press", "militar", "desenvolvimento"), {"Ombro": 1.0, "Triceps": 0.5}),
     (("lateral raise", "elevação", "elevacao"), {"Ombro": 1.0}),
@@ -160,7 +160,7 @@ MUSCLE_CONTRIBUTIONS: list[tuple[tuple[str, ...], dict[str, float]]] = [
 def _classify_exercise_muscles(exercise_name: str) -> dict[str, float]:
     """Mapeia exercício para grupos musculares com contagem fracionária (Pelland 2025)."""
     low = exercise_name.lower()
-    if "close grip" in low:
+    if "close grip" in low and "bench" in low:
         return {"Triceps": 1.0, "Peito": 0.5, "Ombro": 0.5}
     for keywords, weights in MUSCLE_CONTRIBUTIONS:
         if any(kw in low for kw in keywords):

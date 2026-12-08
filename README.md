@@ -29,6 +29,10 @@ python3 scripts/api_config.py --perfil joao list
 # 3. Sincronizar APIs do perfil para o SQLite local (e opcionalmente espelhar cardios no Hevy)
 python3 scripts/sync.py --perfil joao --desde 2026-10-01 --dry-run
 python3 scripts/sync.py --perfil joao --desde 2026-10-01 --push-hevy
+python3 scripts/sync.py --perfil joao --from-app http://<HOST_APP>:8090 --dry-run
+
+# 4. Rodar suíte de testes automatizados
+pytest tests/
 
 # 4. Calcular TDEE + macros
 python3 scripts/macros.py --sexo m --idade 25 --altura 175 --peso 80 --atividade moderado --objetivo cutting

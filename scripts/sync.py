@@ -324,6 +324,74 @@ def _sync_custom(perfil: str | None, desde: date | None, dry_run: bool) -> tuple
     return inseridos, pulados
 
 
+def _sync_from_app(base_url: str, perfil: str | None, desde: date | None, dry_run: bool) -> tuple[int, int]:
+    """Importa histórico de peso, sono e passos de um iron-macro-app (/api/export/{perfil})."""
+    parsed = urlparse(base_url.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        raise SyncError(f"URL inválida para --from-app (esperado http/https): {base_url}")
+
+    prof_id = perfil or "default"
+    export_url = f"{base_url.strip().rstrip('/')}/api/export/{quote(prof_id, safe='')}"
+    data = _http_json(export_url, {})
+    if not isinstance(data, dict):
+        raise SyncError("Resposta inesperada de /api/export (esperado JSON objeto)")
+
+    db_path = profile.db_path_for(perfil)
+    inseridos, pulados = 0, 0
+    with contextlib.closing(db.connect(db_path)) as conn:
+        db.ensure_schema(conn)
+
+        for w in data.get("weights") or []:
+            if not isinstance(w, dict) or not w.get("data") or w.get("peso_kg") is None:
+                continue
+            dt_str = str(w["data"])[:10]
+            try:
+                if desde and datetime.strptime(dt_str, "%Y-%m-%d").date() < desde:
+                    continue
+                peso = float(w["peso_kg"])
+            except (ValueError, TypeError):
+                continue
+            exists = conn.execute(
+                "SELECT 1 FROM medicoes WHERE data = ? AND ROUND(peso_kg, 2) = ROUND(?, 2) LIMIT 1",
+                (dt_str, peso),
+            ).fetchone()
+            if exists:
+                pulados += 1
+                continue
+            if dry_run:
+                print(f"[dry-app-peso] {dt_str} {peso}kg")
+            else:
+                db.add_medicao(conn, data=dt_str, peso_kg=peso, notas=w.get("notas") or "iron-macro-app")
+            inseridos += 1
+
+        for s in data.get("sleep_log") or []:
+            if not isinstance(s, dict) or not s.get("data"):
+                continue
+            dt_str = str(s["data"])[:10]
+            try:
+                if desde and datetime.strptime(dt_str, "%Y-%m-%d").date() < desde:
+                    continue
+            except ValueError:
+                continue
+            fonte = str(s.get("fonte") or "app").strip() or "app"
+            if dry_run:
+                print(f"[dry-app-sono] {dt_str} {s.get('sono_horas')}h passos={s.get('passos')} ({fonte})")
+            else:
+                db.add_sono(
+                    conn,
+                    data=dt_str,
+                    sono_horas=s.get("sono_horas"),
+                    sono_score=s.get("sono_score"),
+                    fc_repouso_bpm=s.get("fc_repouso_bpm"),
+                    passos=s.get("passos"),
+                    fonte=fonte,
+                    notas=s.get("notas"),
+                )
+            inseridos += 1
+
+    return inseridos, pulados
+
+
 def _detect_active_providers(perfil: str | None) -> list[str]:
     integs = profile.load_integrations(perfil)
     env_map = {"hevy": "HEVY_API_KEY", "intervals_icu": "INTERVALS_API_KEY", "strava": "STRAVA_ACCESS_TOKEN"}
@@ -347,17 +415,28 @@ def main() -> int:
     p.add_argument("--provider", choices=profile.SUPPORTED_PROVIDERS, help="Sincroniza apenas um provider específico")
     p.add_argument("--paginas", type=int, default=1, help="Páginas para APIs paginadas (Hevy/Strava)")
     p.add_argument("--desde", type=lambda s: datetime.strptime(s, "%Y-%m-%d").date(), help="Data inicial (YYYY-MM-DD)")
+    p.add_argument("--from-app", type=str, default=None, help="URL base do iron-macro-app para importar pesos/sono/passos (ex: http://servidor:8090)")
     p.add_argument("--push-hevy", action="store_true", help="Após sincronizar, envia cardios novos para o perfil no Hevy (POST /v1/workouts)")
     p.add_argument("--dry-run", action="store_true", help="Mostra sem gravar no banco")
     args = p.parse_args()
 
     providers = [args.provider] if args.provider else _detect_active_providers(args.perfil)
-    if not providers:
+    if not providers and not args.from_app:
         prof = args.perfil or "default"
         print(f"Nenhum provider configurado para o perfil '{prof}'. Use scripts/api_config.py --perfil {prof} set ...")
         return 1
 
     total_ins, total_pul = 0, 0
+    if args.from_app:
+        try:
+            ins, pul = _sync_from_app(args.from_app, args.perfil, args.desde, args.dry_run)
+        except SyncError as e:
+            print(f"[app] erro: {e}", file=sys.stderr)
+            return 1
+        print(f"[app] {'simularia' if args.dry_run else 'importados'}: {ins} | pulados: {pul}")
+        total_ins += ins
+        total_pul += pul
+
     for prov in providers:
         try:
             if prov == "hevy":

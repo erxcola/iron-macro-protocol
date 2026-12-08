@@ -1,0 +1,152 @@
+from __future__ import annotations
+
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+SKILL_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = SKILL_DIR / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+import analise_progresso  # noqa: E402
+import db  # noqa: E402
+import hevy_push  # noqa: E402
+import profile  # noqa: E402
+import sync  # noqa: E402
+
+
+def test_macros_cli_returns_valid_split():
+    res = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS_DIR / "macros.py"),
+            "--sexo", "f",
+            "--idade", "28",
+            "--altura", "162",
+            "--peso", "60",
+            "--atividade", "moderado",
+            "--objetivo", "cutting",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    data = json.loads(res.stdout)
+    assert data["calorias_alvo_kcal"] < data["tdee_kcal"]
+    assert data["macros"]["proteina_g"] >= 100
+    assert data["hidratacao_ml_dia_base"] > 1500
+
+
+def test_db_add_sono_upserts_by_date_and_source(tmp_path: Path):
+    conn = db.connect(tmp_path / "progress.sqlite")
+    try:
+        db.ensure_schema(conn)
+        db.add_sono(conn, data="2026-12-01", sono_horas=6.0, fc_repouso_bpm=58, passos=5000, fonte="intervals_icu")
+        db.add_sono(conn, data="2026-12-01", sono_horas=7.4, passos=8200, fonte="intervals_icu")
+        db.add_sono(conn, data="2026-12-01", sono_horas=7.5, fonte="manual")
+
+        rows = conn.execute("SELECT data, sono_horas, fc_repouso_bpm, passos, fonte FROM sono_bemestar ORDER BY fonte").fetchall()
+        assert len(rows) == 2
+        icu = next(dict(r) for r in rows if r["fonte"] == "intervals_icu")
+        assert icu["sono_horas"] == 7.4
+        assert icu["fc_repouso_bpm"] == 58
+        assert icu["passos"] == 8200
+    finally:
+        conn.close()
+
+
+def test_hevy_push_air_bike_alias_precedence_and_cardio_payload():
+    templates = [
+        {"id": "tpl-cycling", "title": "Cycling", "muscle_group": "cardio"},
+        {"id": "tpl-airbike", "title": "Air Bike", "muscle_group": "cardio"},
+    ]
+    tid, matched = hevy_push.resolve_cardio_template("Air Bike Sprint", templates)
+    assert tid == "tpl-airbike"
+    assert matched == "Air Bike"
+
+    payload = hevy_push.build_cardio_workout_payload(
+        {
+            "data": "2026-12-01",
+            "modalidade": "Air Bike",
+            "zona": "Z4",
+            "duracao_min": 24,
+            "distancia_km": 6.5,
+            "fc_media_bpm": 156,
+            "rpe": 8.2,
+            "fonte": "intervals_icu",
+        },
+        templates,
+    )
+    wk = payload["workout"]
+    assert "Air Bike" in wk["title"]
+    assert wk["exercises"][0]["exercise_template_id"] == "tpl-airbike"
+    st = wk["exercises"][0]["sets"][0]
+    assert st["duration_seconds"] == 1440
+    assert st["distance_meters"] == 6500
+    assert st["rpe"] == 8.0
+
+
+def test_analise_progresso_detects_rapid_loss_sleep_and_rhr_alerts():
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    db.ensure_schema(conn)
+    db.add_medicao(conn, data="2026-11-20", peso_kg=82.0)
+    db.add_medicao(conn, data="2026-11-29", peso_kg=79.5)
+
+    w_res = analise_progresso._analyze_weight(conn)
+    assert w_res["rate_pct_week" if "rate_pct_week" in w_res else "taxa_semanal_pct"] < -1.0
+    assert any("Perda rápida" in a for a in w_res["alertas"])
+
+    for dt, h, hr in [
+        ("2026-11-25", 7.8, 52),
+        ("2026-11-26", 7.5, 53),
+        ("2026-11-27", 6.1, 60),
+        ("2026-11-28", 5.8, 62),
+    ]:
+        db.add_sono(conn, data=dt, sono_horas=h, fc_repouso_bpm=hr, fonte="manual")
+
+    s_res = analise_progresso._analyze_sleep_recovery(conn)
+    assert any("Sono baixo" in a for a in s_res["alertas"])
+    assert any("FC de repouso elevada" in a for a in s_res["alertas"])
+    conn.close()
+
+
+def test_sync_custom_rejects_non_http_url(monkeypatch):
+    monkeypatch.setattr(profile, "load_integrations", lambda p: {"custom": {"url": "file:///etc/passwd"}})
+    monkeypatch.setattr(profile, "load_api_key", lambda *a, **kw: None)
+    with pytest.raises(sync.SyncError):
+        sync._sync_custom("teste", None, dry_run=True)
+
+
+def test_sync_from_app_imports_and_deduplicates(tmp_path: Path, monkeypatch):
+    db_path = tmp_path / "progress.sqlite"
+    monkeypatch.setattr(profile, "db_path_for", lambda p: db_path)
+
+    payload = {
+        "profile_id": "teste",
+        "weights": [
+            {"data": "2026-12-01", "peso_kg": 76.2, "notas": "manhã"},
+            {"data": "2026-12-02", "peso_kg": 76.0, "notas": ""},
+        ],
+        "sleep_log": [
+            {"data": "2026-12-02", "sono_horas": 7.5, "sono_score": 82, "fc_repouso_bpm": 54, "passos": 8900, "fonte": "intervals_icu"},
+        ],
+    }
+    monkeypatch.setattr(sync, "_http_json", lambda url, headers: payload)
+
+    ins1, pul1 = sync._sync_from_app("http://127.0.0.1:8090", "teste", None, dry_run=False)
+    assert (ins1, pul1) == (3, 0)
+
+    ins2, pul2 = sync._sync_from_app("http://127.0.0.1:8090", "teste", None, dry_run=False)
+    # Pesos são pulados (2); sono faz upsert sem duplicar linhas na tabela
+    assert pul2 == 2
+    conn = db.connect(db_path)
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM medicoes").fetchone()[0] == 2
+        assert conn.execute("SELECT COUNT(*) FROM sono_bemestar").fetchone()[0] == 1
+    finally:
+        conn.close()

@@ -153,7 +153,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/init.py` — cria workspace do perfil (`default` ou `--perfil <nome>`), schema SQLite, `perfil.json` vazio e pasta `keys/`.
 - `scripts/profile.py` — resolução de diretórios, `integrations.json` e chaves isoladas por perfil.
 - `scripts/api_config.py` — gerencia credenciais e APIs por perfil (`hevy`, `intervals_icu`, `strava`, `custom`).
-- `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio) para o SQLite local.
+- `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio + sono, e `--from-app` do web app) para o SQLite local.
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
 - `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `sono_bemestar`, `fotos`, `planos`.
 - `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso.

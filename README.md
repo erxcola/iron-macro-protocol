@@ -34,6 +34,9 @@ python3 scripts/sync.py --perfil joao --from-app http://<HOST_APP>:8090 --dry-ru
 # 4. Rodar suíte de testes automatizados
 pytest tests/
 
+# 5. Exemplo de agendamento diário (cron) para manter o SQLite sempre atualizado
+# 30 8 * * * python3 /caminho/nutri-personal/scripts/sync.py --perfil joao --from-app http://<HOST_APP>:8090 >/dev/null 2>&1
+
 # 4. Calcular TDEE + macros
 python3 scripts/macros.py --sexo m --idade 25 --altura 175 --peso 80 --atividade moderado --objetivo cutting
 

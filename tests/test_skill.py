@@ -15,6 +15,8 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 import analise_progresso  # noqa: E402
 import db  # noqa: E402
 import hevy_push  # noqa: E402
+import hevy_sync  # noqa: E402
+import lista_mercado  # noqa: E402
 import profile  # noqa: E402
 import sync  # noqa: E402
 
@@ -150,3 +152,57 @@ def test_sync_from_app_imports_and_deduplicates(tmp_path: Path, monkeypatch):
         assert conn.execute("SELECT COUNT(*) FROM sono_bemestar").fetchone()[0] == 1
     finally:
         conn.close()
+
+
+def test_lista_mercado_consolidates_sectors_and_prices():
+    plano = {
+        "refeicoes": [
+            {"ingredientes": [{"nome": "Peito de frango", "gramas": 600}, {"nome": "Banana", "gramas": 300}]},
+            {"ingredientes": [{"nome": "Peito de frango", "gramas": 500}]},
+        ]
+    }
+    agregado = lista_mercado.consolidar(plano)
+    md = lista_mercado.renderizar(agregado, precos={"peito de frango": 20.0})
+    assert "Peito de frango — 1.10 kg" in md
+    assert "R$ 22.00" in md
+    assert "## Hortifruti" in md
+    assert "## Açougue / Peixaria" in md
+
+
+def test_hevy_sync_maps_strength_and_cardio_and_skips_warmup(tmp_path: Path, monkeypatch):
+    workout = {
+        "id": "wk-1",
+        "title": "Push + Z2",
+        "start_time": "2026-12-07T14:00:00Z",
+        "exercises": [
+            {
+                "title": "Incline Dumbbell Bench Press",
+                "sets": [
+                    {"type": "warmup", "weight_kg": 14, "reps": 10},
+                    {"type": "normal", "weight_kg": 26, "reps": 9, "rpe": 8},
+                ],
+            },
+            {
+                "title": "Cycling",
+                "sets": [{"type": "normal", "duration_seconds": 1800, "distance_meters": 10500}],
+            },
+        ],
+    }
+    forca, cardio = hevy_sync._mapear_workout(workout)
+    assert len(forca) == 1
+    assert forca[0]["exercicio"] == "Incline Dumbbell Bench Press"
+    assert forca[0]["carga_kg"] == 26.0
+    assert len(cardio) == 1
+    assert cardio[0]["duracao_min"] == 30.0
+    assert cardio[0]["distancia_km"] == 10.5
+
+    db_path = tmp_path / "progress.sqlite"
+    monkeypatch.setattr(profile, "db_path_for", lambda p: db_path)
+    monkeypatch.setattr(hevy_sync, "_load_key", lambda p: "fake-key")
+    monkeypatch.setattr(hevy_sync, "_request", lambda path, key, params=None: {"workouts": [workout]})
+
+    ins1, pul1 = hevy_sync.sincronizar(paginas=1, desde=None, dry_run=False, perfil="teste")
+    assert (ins1, pul1) == (2, 0)
+    ins2, pul2 = hevy_sync.sincronizar(paginas=1, desde=None, dry_run=False, perfil="teste")
+    assert (ins2, pul2) == (0, 2)
+

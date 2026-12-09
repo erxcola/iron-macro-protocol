@@ -314,3 +314,60 @@ def test_gerar_dieta_calcula_macros_e_checa_volume(tmp_path: Path):
     proc = subprocess.run([sys.executable, str(SCRIPTS_DIR / "gerar_dieta.py"), "--perfil", "x",
                            "--spec", str(path), "--estrito"], capture_output=True, text=True)
     assert proc.returncode == 1 and "AVISO volume" in proc.stderr
+
+
+def _perfil_teste(**kw):
+    cfg = {"basico": {"peso_inicial_kg": 80, "altura_cm": 180, "idade": 30, "sexo": "M"},
+           "objetivo": {"principal": "hipertrofia"}, "calculo_inicial": {"tdee_kcal": 2800},
+           "disponibilidade": {"minutos_por_sessao": 60}}
+    cfg.update(kw)
+    return cfg
+
+
+def test_auditoria_abne_faixas_folga_e_excecoes():
+    import auditoria
+
+    cfg = _perfil_teste()
+    ok = auditoria.auditar({"treino": (150, 400, 80, 2920), "descanso": (150, 300, 80, 2520)}, cfg, 80)
+    assert not [a for a in ok if a[0] == "AVISO"]
+
+    ruim = {"treino": (100, 150, 30, 1270), "descanso": (100, 200, 30, 1470)}
+    chaves = " ".join(m for _, m in auditoria.auditar(ruim, cfg, 80))
+    for termo in ("proteína 1.2", "carbo 1.9", "disponibilidade", "abaixo da manutenção", "déficit", "folga"):
+        assert termo in chaves
+
+    exc = {"carbo": "volume", "proteina": "x", "ea": "x", "hipertrofia": "x", "deficit": "x",
+           "folga_maior": "x", "gordura": "x"}
+    assert all(n == "INFO" for n, _ in auditoria.auditar(ruim, cfg, 80, exc))
+
+    cfg_med = _perfil_teste(saude={"medicacoes": ["isrs"]})
+    assert any("interacoes.md" in m for _, m in auditoria.auditar({"treino": (150, 400, 80, 2920)}, cfg_med, 80))
+
+
+def test_gerar_dieta_markdown_e_mercado():
+    import gerar_dieta
+
+    spec = {"dias": {"treino": [{"id": "r1", "time": "12:00", "name": "Almoço", "itens": [
+                {"txt": "Arroz 200g", "alimento": "arroz", "g": 200},
+                {"txt": "Frango 150g", "alimento": "frango", "g": 150},
+                {"txt": "Ovos", "alimento": "ovo", "g": 100}]}],
+             "descanso": [{"id": "r1", "time": "12:00", "name": "Almoço", "itens": [
+                {"txt": "Frango 150g", "alimento": "frango", "g": 150}]}]}}
+    md = gerar_dieta.markdown(spec, [("AVISO", "teste-achado")])
+    assert "Almoço" in md and "teste-achado" in md
+    lista = gerar_dieta.mercado(spec, 4)
+    assert "arroz" in lista and "1.40 kg" in lista  # frango 150 g x 7 dias x 1,33 cru
+    assert "— 8 un" in lista  # 4 treinos x 100 g de ovo / 50 g
+
+
+def test_ajuste_kcal_semanal_por_objetivo():
+    aj = analise_progresso.ajuste_kcal_semanal
+    cut = {"objetivo": {"principal": "emagrecimento"}}
+    assert aj(-1.5, 14, cut)["kcal"] == 150
+    assert aj(-0.1, 21, cut)["kcal"] == -125
+    assert aj(-0.1, 10, cut)["kcal"] == 0  # platô só depois de 14 dias
+    assert aj(-0.6, 21, cut)["kcal"] == 0
+    assert "médico" in aj(-0.1, 21, {**cut, "saude": {"medicacoes": ["x"]}})["motivo"]
+    bulk = {"objetivo": {"principal": "hipertrofia"}}
+    assert aj(-0.2, 14, bulk)["kcal"] == 150 and aj(0.8, 14, bulk)["kcal"] == -100
+    assert aj(None, 0, bulk) is None

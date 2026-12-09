@@ -31,7 +31,7 @@ def _parse_date(s: str) -> date | None:
         return None
 
 
-def _analyze_weight(conn) -> dict:
+def _analyze_weight(conn, perfil_cfg: dict | None = None) -> dict:
     rows = conn.execute(
         "SELECT data, peso_kg FROM medicoes WHERE peso_kg IS NOT NULL ORDER BY data ASC, id ASC"
     ).fetchall()
@@ -80,8 +80,42 @@ def _analyze_weight(conn) -> dict:
         "ultima_data": latest_date,
         "media_movel_7": avg7,
         "taxa_semanal_pct": rate_pct_week,
+        "ajuste_kcal_sugerido": ajuste_kcal_semanal(rate_pct_week, days, perfil_cfg),
         "alertas": alerts,
     }
+
+
+def ajuste_kcal_semanal(taxa_pct: float | None, dias: int, perfil_cfg: dict | None = None) -> dict | None:
+    """Sugere ajuste de kcal pela taxa real de peso (%/sem) e objetivo do perfil.
+
+    Faixas: emagrecimento 0,5–1 %/sem; hipertrofia 0–0,5 %/sem; manutenção ±0,5 %/sem.
+    Platô só conta com >=14 dias de registro.
+    """
+    if taxa_pct is None:
+        return None
+    cfg = perfil_cfg or {}
+    o = cfg.get("objetivo", "")
+    obj = str(o.get("principal", "") if isinstance(o, dict) else o).lower()
+    meds = (cfg.get("saude") or {}).get("medicacoes") or []
+    sug = None
+    if any(k in obj for k in ("emagrec", "cutting", "perda")):
+        if taxa_pct < -1.0:
+            sug = (150, f"perda {taxa_pct}%/sem > 1% — subir ~150 kcal (carbo) para proteger massa magra")
+        elif taxa_pct > -0.25 and dias >= 14:
+            sug = (-125, f"perda {taxa_pct}%/sem < 0,25% há >=14 dias — conferir aderência/sono e reduzir 100–150 kcal")
+    elif any(k in obj for k in ("hipertrof", "ganho", "bulk")):
+        if taxa_pct < 0:
+            sug = (150, f"peso caindo ({taxa_pct}%/sem) com objetivo de ganho — subir ~150 kcal")
+        elif taxa_pct > 0.5:
+            sug = (-100, f"ganho {taxa_pct}%/sem > 0,5% — excesso vira gordura; reduzir ~100 kcal")
+    elif abs(taxa_pct) > 0.5 and dias >= 14:
+        sug = (-100 if taxa_pct > 0 else 100, f"manutenção saindo da faixa ({taxa_pct}%/sem) — ajustar ~100 kcal")
+    if not sug:
+        return {"kcal": 0, "motivo": f"taxa {taxa_pct}%/sem dentro da faixa do objetivo — manter"}
+    motivo = sug[1]
+    if sug[0] < 0 and meds:
+        motivo += " (há medicação contínua: alinhar corte com o médico/psiquiatra)"
+    return {"kcal": sug[0], "motivo": motivo}
 
 
 def _analyze_sleep_recovery(conn) -> dict:
@@ -289,7 +323,7 @@ def analyze(perfil: str | None = None) -> dict:
         return {
             "perfil": perfil or "default",
             "data_analise": date.today().isoformat(),
-            "peso": _analyze_weight(conn),
+            "peso": _analyze_weight(conn, perfil_cfg),
             "sono_recuperacao": _analyze_sleep_recovery(conn),
             "treino_cardio": _analyze_training(conn, perfil_cfg=perfil_cfg),
         }
@@ -313,6 +347,9 @@ def main() -> int:
     print(f"[Peso] registros={peso.get('registros', 0)} | último={peso.get('ultimo_peso_kg', '-')}kg | média7={peso.get('media_movel_7', '-')}kg")
     for a in peso.get("alertas", []):
         print(f"  ! {a}")
+    aj = peso.get("ajuste_kcal_sugerido")
+    if aj:
+        print(f"  → ajuste semanal: {aj['kcal']:+d} kcal — {aj['motivo']}")
 
     sono = report["sono_recuperacao"]
     print(f"[Sono/Recuperação] registros={sono.get('registros', 0)} | média={sono.get('media_sono_h', '-')}h | última FC rep={sono.get('ultima_fc_repouso_bpm', '-')} bpm | passos médios={sono.get('media_passos', '-')}")

@@ -147,6 +147,8 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/nutricao/padroes-clinicos.md` — padrões de planos de nutricionista que deram resultado (estrutura do dia, substituições, doce planejado, marmitas, o que fazer quando é "comida demais").
 - `references/nutricao/diretriz-abne-2025.md` — diretriz brasileira de nutrição esportiva (ABNE 2025, GRADE): carbo por volume de treino, proteína 1,6–2,2 g/kg, gordura ≥20%, disponibilidade energética/REDs, creatina e cafeína.
 - `references/nutricao/estudos-brasileiros.md` — estudos de periódicos brasileiros por tema (RBNE, Rev. Nutrição, Demetra etc.) para citar; corpus completo fica local em `~/.nutri-personal/estudos/`.
+- `references/nutricao/red-s-triagem.md` — triagem de REDs: fórmula e faixas de disponibilidade energética, domínios a perguntar (mulher/homem), sinais de alerta e encaminhamento.
+- `references/suplementos/interacoes.md` — medicações × dieta/suplementos por classe (lítio, IMAO, ISRS, bupropiona, clozapina, estimulantes, levotiroxina, varfarina…) e o campo `saude.medicacoes` do perfil.
 - `references/receitas/{cafe,almoco,jantar,lanches}.md` — receitas com macros calculados.
 - `references/receitas/por-objetivo/{alta-proteina,low-carb,bulk}.md`.
 - `references/mercado/template-semanal.md` — formato da lista.
@@ -160,13 +162,14 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio + sono, e `--from-app` do web app) para o SQLite local.
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
 - `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `sono_bemestar`, `fotos`, `planos`.
-- `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso.
+- `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso. Sugere **ajuste semanal de kcal** pela taxa real de peso × objetivo (emagrecimento 0,5–1 %/sem; platô ≥ 14 dias → −100 a −150 kcal; perda > 1 %/sem → +150; hipertrofia 0–0,5 %/sem) e pede alinhamento com o médico se houver medicação.
 - `scripts/busca_estudos.py` — busca estudos científicos comprovados no PubMed (Meta-análises, Revisões Sistemáticas e ECRs) e na base local `references/`.
 - `scripts/hevy_sync.py` — puxa treinos executados (força + sets de cardio) do Hevy Pro (`GET /v1/workouts`) para o SQLite do perfil.
 - `scripts/hevy_push.py` — envia rotinas (`POST /v1/routines` ou `PUT /v1/routines/{id}` via `--routine-id`) e sessões de cardio (`--push-cardio` → `POST /v1/workouts`) para o Hevy usando a chave do perfil.
 - `scripts/lista_mercado.py` — consolida receitas de um plano em lista agrupada.
-- `scripts/alimentos.py` — tabela de macros por 100 g (alimento pronto) usada para calcular receitas e cardápios.
-- `scripts/gerar_dieta.py` — gera o cardápio (JSON do IronMacro) a partir de `~/.nutri-personal/profiles/<p>/dieta_spec.json`, calcula macros de cada refeição e faz o check "dá para comer?" (máx. itens/gramas por refeição; `--estrito` falha se passar).
+- `scripts/alimentos.py` — tabela de macros por 100 g (alimento pronto; TACO 4ª ed./TBCA e rótulos) usada para calcular receitas e cardápios.
+- `scripts/gerar_dieta.py` — gera o cardápio (JSON do IronMacro) a partir de `~/.nutri-personal/profiles/<p>/dieta_spec.json`, calcula macros de cada refeição e faz o check "dá para comer?" (máx. itens/gramas por refeição) e roda a auditoria ABNE. `--markdown <arq>` gera o plano legível e `--mercado <arq>` a lista de compras da semana (pesos crus por fator de cocção, dias de treino × folga), tudo do mesmo spec que vai para o app. `--estrito` falha com AVISO de volume ou ABNE.
+- `scripts/auditoria.py` — confere os totais contra a Diretriz ABNE 2025: proteína 1,6–2,2 g/kg, carbo ≥ 3 g/kg no treino (peso-meta em cut), gordura ≥ 20 % kcal, disponibilidade energética ≥ 30 kcal/kg MLG (INFO de triagem REDs em mulher < 45), déficit ≤ 25 % do TDEE, hipertrofia sem déficit no treino, folga nunca com mais kcal que treino, e aviso de medicação. Exceções justificadas no spec rebaixam AVISO para INFO: `"excecoes_abne": {"carbo": "motivo"}` (chaves: proteina, carbo, gordura, ea, deficit, hipertrofia, folga_maior).
 
 Schema SQLite proposto:
 

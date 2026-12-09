@@ -143,6 +143,8 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/nutricao/calculo-macros.md` — Mifflin-St Jeor, fatores de atividade, ajustes.
 - `references/nutricao/estrategias.md` — cutting/bulking/recomp, quando trocar.
 - `references/nutricao/suplementacao.md` — só com evidência.
+- `references/nutricao/evidencia.md` — números com referência (proteína, déficit/superávit, pico glicêmico, IG/CG, fibra, densidade energética, proteína pré-sono, refeição livre).
+- `references/nutricao/padroes-clinicos.md` — padrões de planos de nutricionista que deram resultado (estrutura do dia, substituições, doce planejado, marmitas, o que fazer quando é "comida demais").
 - `references/receitas/{cafe,almoco,jantar,lanches}.md` — receitas com macros calculados.
 - `references/receitas/por-objetivo/{alta-proteina,low-carb,bulk}.md`.
 - `references/mercado/template-semanal.md` — formato da lista.

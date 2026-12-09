@@ -161,11 +161,97 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 
 ---
 
-## 10. Lacunas conhecidas / pendências
+## 10. Índice glicêmico vs carga glicêmica — como achar o "pico"
+
+### 10.1 Tabelas internacionais de IG/CG (Atkinson, Brand-Miller et al., 2021)
+- **Força:** forte como dado de referência (revisão sistemática, >4.000 itens, ~2.100 medidos pelo método ISO 26642:2010).
+- **Achado:**
+  - **IG** compara a curva de glicose de 50 g de carboidrato disponível do alimento com a de glicose pura. Ele diz *quão rápido* o carboidrato chega.
+  - **CG = IG × g de carboidrato da porção ÷ 100**. Ela diz *quanto* pico a porção real causa. Baixa ≤10, média 11–19, alta ≥20.
+  - Melancia tem IG alto mas CG baixa por porção. Uma porção grande de arroz branco tem IG e CG altos.
+- **Uso na skill:**
+  - Para reduzir pico glicêmico, mexer primeiro na **porção** (CG), depois no tipo de carboidrato (IG).
+  - Trocas práticas de CG menor: arroz branco → arroz + feijão no mesmo prato; pão branco → pão integral/fermentação natural; batata inglesa → batata-doce ou mandioca em porção controlada; suco → fruta inteira.
+  - IG muda com preparo: cozimento longo, purê e fruta muito madura sobem o IG; amido resfriado (arroz/batata cozidos e esfriados) e acidez (vinagre, limão) baixam.
+- **Ref:** Atkinson FS, Brand-Miller JC, Foster-Powell K, Buyken AE, Goletzke J. International tables of glycemic index and glycemic load values 2021: a systematic review. *Am J Clin Nutr*. 2021;114(5):1625-1632. [DOI:10.1093/ajcn/nqab233](https://doi.org/10.1093/ajcn/nqab233)
+
+### 10.2 Qualidade do carboidrato e desfechos duros (Reynolds et al., 2019)
+- **Força:** moderada para fibra; baixa–muito baixa para IG/CG como preditores de desfecho.
+- **Achado:** meta-análise de coortes e ECRs (*Lancet*, encomendada pela OMS). Maior redução de mortalidade, doença cardiovascular, diabetes tipo 2 e câncer colorretal com **25–29 g/dia de fibra**, com benefício adicional acima disso. Grãos integrais na mesma direção. IG/CG baixos tiveram associação fraca com desfechos duros.
+- **Uso na skill:**
+  - Meta padrão de **≥25 g de fibra/dia** (feijão, legumes, verduras, fruta com casca, aveia, integrais).
+  - IG/CG servem para **conforto e saciedade** (menos pico e queda, menos fome reativa). Não vender como "previne doença" sozinho; o que tem evidência mais forte é a fibra.
+- **Ref:** Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. *Lancet*. 2019;393(10170):434-445. [DOI:10.1016/S0140-6736(18)31809-9](https://doi.org/10.1016/S0140-6736(18)31809-9)
+
+### 10.3 Ordem prática para montar o prato de menor pico (síntese §6 + §10)
+1. Começar por salada/legumes (fibra) e proteína; carboidrato por último (Shukla 2015, §6).
+2. Carboidrato em porção de CG média, de preferência junto com feijão.
+3. Vinagre ou limão na salada (Östman 2005, §6).
+4. Caminhada de 10–15 min depois da refeição principal (Reynolds 2016 / Buffey 2022, §6).
+
+---
+
+## 11. Densidade energética, volume e "comida demais"
+
+### 11.1 Densidade energética e saciedade (Rolls)
+- **Força:** moderada (ECRs de laboratório consistentes e alguns ECRs de longo prazo; efeito em vida livre menor).
+- **Achado:** kcal/g é determinada principalmente pela **água** do alimento. Pessoas tendem a comer um **peso de comida** parecido entre refeições. Primeiro prato de baixa densidade (sopa, salada, fruta) reduz o total ingerido na refeição.
+- **Uso na skill — nos dois sentidos:**
+  - **Cutting com fome:** subir volume com alimentos de baixa densidade (legumes, salada, fruta, sopa) para a mesma kcal.
+  - **Usuário relata que é "comida demais" e não consegue comer o plano** (queixa comum em recomposição e bulking): fazer o **contrário**. Manter a proteína e reduzir o volume:
+    1. Cortar primeiro o volume de carboidrato e gordura (arroz, pão, oleaginosas em excesso). **Não cortar proteína** se o objetivo é hipertrofia.
+    2. Trocar parte da proteína sólida por formas densas ou líquidas: whey em água, claras, iogurte proteico, atum/frango desfiado em sanduíche.
+    3. Menos itens por refeição (2–4 componentes) e porções que caibam num prato só.
+    4. Conferir o plano pelo **peso total de comida por refeição**, não só pelos macros.
+- **Refs:**
+  - Rolls BJ. The relationship between dietary energy density and energy intake. *Physiol Behav*. 2009;97(5):609-615. [DOI:10.1016/j.physbeh.2009.03.011](https://doi.org/10.1016/j.physbeh.2009.03.011) — [PubMed 19303887](https://pubmed.ncbi.nlm.nih.gov/19303887/)
+  - Rolls BJ. Dietary energy density: applying behavioural science to weight management. *Nutr Bull*. 2017;42(3):246-253. [PMC5687574](https://pmc.ncbi.nlm.nih.gov/articles/PMC5687574)
+
+---
+
+## 12. Tamanho do superávit para hipertrofia
+
+### 12.1 Off-season / ganho de massa (Iraki, Fitschen, Espinar & Helms, 2019)
+- **Força:** moderada (revisão narrativa baseada em ECRs e estudos de caso em atletas treinados).
+- **Achado:**
+  - Superávit de **~10–20% acima da manutenção** para iniciantes/intermediários, mirando ganho de **0,25–0,5% do peso corporal por semana**. Avançados devem ser mais conservadores (pontas mais baixas).
+  - Em treinados, superávit menor (~+200–300 kcal) tende a dar ganho de massa magra parecido com menos gordura que +500 kcal ou mais.
+  - Proteína de **1,6–2,2 g/kg/dia**; gordura 0,5–1,5 g/kg; o restante em carboidrato conforme volume de treino.
+- **Uso na skill:**
+  - Recomposição / ganho limpo: começar em manutenção a +10%, proteína alta (até ~2,2–2,4 g/kg de peso atual em quem tem gordura alta e treina pesado), e ajustar pela tendência de peso de 2–4 semanas.
+  - Se o usuário não consegue comer o plano, preferir superávit pequeno com proteína preservada a forçar volume (ver §11.1).
+- **Ref:** Iraki J, Fitschen P, Espinar S, Helms E. Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review. *Sports (Basel)*. 2019;7(7):154. [DOI:10.3390/sports7070154](https://doi.org/10.3390/sports7070154)
+
+---
+
+## 13. Proteína antes de dormir
+
+### 13.1 Snijders et al., 2015 e revisões posteriores
+- **Força:** moderada (um ECR de 12 semanas positivo; revisões favoráveis para síntese proteica noturna; resultados mistos para força no dia seguinte).
+- **Achado:** **27,5 g de proteína + 15 g de carboidrato** antes de dormir, por 12 semanas de treino resistido em homens jovens, deram mais força (1RM, +164 vs +130 kg somados) e mais área de secção do quadríceps (+8,4 vs +4,8 cm²) que placebo. Revisões apontam **~40 g** (caseína ou fonte de digestão lenta) para estimular a síntese durante a noite. Parte do efeito pode ser só proteína total diária maior.
+- **Uso na skill:** opcional, não obrigatório. Útil para **fechar a meta de proteína do dia** em quem tem fome à noite: iogurte/skyr, queijo cottage, leite sem lactose com whey ou caseína, 25–40 g de proteína.
+- **Refs:**
+  - Snijders T, Res PT, Smeets JS, et al. Protein Ingestion before Sleep Increases Muscle Mass and Strength Gains during Prolonged Resistance-Type Exercise Training in Healthy Young Men. *J Nutr*. 2015;145(6):1178-1184. [DOI:10.3945/jn.114.208371](https://doi.org/10.3945/jn.114.208371)
+  - Trommelen J, van Loon LJC. Pre-Sleep Protein Ingestion to Improve the Skeletal Muscle Adaptive Response to Exercise Training. *Nutrients*. 2016;8(12):763. [PMC5188418](https://pmc.ncbi.nlm.nih.gov/articles/PMC5188418)
+
+---
+
+## 14. Refeição livre semanal
+
+- **Força:** fraca–moderada (sem ECR específico de "refeição livre"; apoia-se em §9 sobre flexibilidade/refeeds e em literatura de restrição rígida vs flexível).
+- **Uso na skill:**
+  - 1 refeição livre por semana, **não um dia livre**. Não pular refeições antes para "compensar".
+  - Dar faixas de porção em vez de proibir: pizza 2–3 fatias (massa fina, ~200–270 kcal/fatia nas versões leves vs até ~400 nas mais calóricas), sushi ~10 peças priorizando sashimi/nigiri e evitando hot roll, churrasco com cortes magros ~250 g, açaí puro 300 ml com fruta, cerveja/vinho limitados.
+  - Evitar combo completo (lanche + batata + refrigerante + sobremesa).
+
+---
+
+## 15. Lacunas conhecidas / pendências
 
 - Checar o paper primário Refalo 2024/2025 em *Sports Medicine* para confirmar o número ≤0.5% peso/semana.
 - Checar Nunes 2025 em *Advances in Nutrition* para confirmar as inclinações 0.39 vs 0.12 kg LBM/0.1 g/kg/dia.
 - Revisão específica de proteína em usuários de GLP-1 — literatura muito nova, ainda dominada por 2026.
+- Efeito real da proteína pré-sono em treinados quando a proteína diária total já é igualada (§13).
 - Ritmo circadiano e composição macros: evidência insuficiente para prescrição além de "não dormir com fome extrema".
 
 ---

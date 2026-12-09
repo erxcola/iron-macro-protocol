@@ -131,7 +131,7 @@ Gerada por `scripts/lista_mercado.py` a partir das receitas da semana:
 - **Se tem lesão séria ou dor persistente, falar para procurar fisio/médico antes do treino.** A skill continua montando o plano para o resto, mas marca a região em espera.
 - **Sem romantizar déficit extremo.** Déficit >25% só com justificativa (prazo específico) e por janela curta (≤4 semanas) com re-feeds.
 
-## Arquivos de referência (criados em sessões futuras)
+## Arquivos de referência
 
 Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conforme a skill for usada — na primeira sessão real, criar o que o pedido exige; não tentar preencher tudo antecipadamente.
 
@@ -142,7 +142,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/treinos/progressao.md` — regras de progressão de carga (double progression, RPE, deload).
 - `references/nutricao/calculo-macros.md` — Mifflin-St Jeor, fatores de atividade, ajustes.
 - `references/nutricao/estrategias.md` — cutting/bulking/recomp, quando trocar.
-- `references/nutricao/suplementacao.md` — só com evidência.
+- `references/suplementos/evidencia.md` — suplementação, só com evidência.
 - `references/nutricao/evidencia.md` — números com referência (proteína, déficit/superávit, pico glicêmico, IG/CG, fibra, densidade energética, proteína pré-sono, refeição livre).
 - `references/nutricao/padroes-clinicos.md` — padrões de planos de nutricionista que deram resultado (estrutura do dia, substituições, doce planejado, marmitas, o que fazer quando é "comida demais").
 - `references/receitas/{cafe,almoco,jantar,lanches}.md` — receitas com macros calculados.
@@ -163,6 +163,8 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/hevy_sync.py` — puxa treinos executados (força + sets de cardio) do Hevy Pro (`GET /v1/workouts`) para o SQLite do perfil.
 - `scripts/hevy_push.py` — envia rotinas (`POST /v1/routines` ou `PUT /v1/routines/{id}` via `--routine-id`) e sessões de cardio (`--push-cardio` → `POST /v1/workouts`) para o Hevy usando a chave do perfil.
 - `scripts/lista_mercado.py` — consolida receitas de um plano em lista agrupada.
+- `scripts/alimentos.py` — tabela de macros por 100 g (alimento pronto) usada para calcular receitas e cardápios.
+- `scripts/gerar_dieta.py` — gera o cardápio (JSON do IronMacro) a partir de `~/.nutri-personal/profiles/<p>/dieta_spec.json`, calcula macros de cada refeição e faz o check "dá para comer?" (máx. itens/gramas por refeição; `--estrito` falha se passar).
 
 Schema SQLite proposto:
 

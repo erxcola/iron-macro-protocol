@@ -1,0 +1,58 @@
+# Estratégias: Cutting, Bulking, Recomposição
+
+Números de taxa e proteína: `evidencia.md`. Cálculo: `calculo-macros.md`.
+
+## 1. Qual escolher
+| Perfil | Estratégia padrão |
+|---|---|
+| Iniciante ou voltando a treinar, gordura média/alta | **Recomp** ou cutting leve — ganha músculo mesmo em déficit pequeno |
+| Gordura alta (homem >20–25 %, mulher >30–35 %) | **Cutting** |
+| Magro, quer massa, treina bem há >1 ano | **Bulking** controlado |
+| Treinado, gordura moderada, sem pressa | Recomp/manutenção com progressão de carga |
+| Saindo de cutting longo | **Manutenção 2–6 semanas** antes do próximo bloco |
+
+## 2. Cutting
+- Déficit 15–25 %, perda 0,5–1 %/sem; proteína 2,2–2,6 g/kg; treino resistido obrigatório.
+- Duração típica 8–16 semanas; depois pausa de manutenção (diet break, `evidencia.md` §9).
+- Sinais para parar/pausar: cargas caindo por 2+ semanas, sono ruim, fome que derruba a adesão, ciclo menstrual irregular.
+
+## 3. Bulking
+- Superávit pequeno (+5–15 %), ganho 0,25–0,5 %/sem; mais que isso vira gordura sem acelerar músculo.
+- Se a pessoa não consegue comer o volume: aumentar **densidade** (azeite, pasta de amendoim, shakes, carbo líquido) antes de aumentar porções (`receitas/por-objetivo/bulk.md`).
+- Encerrar quando a gordura passar do teto combinado (ex.: homem ~15–18 %) e fazer mini-cut.
+
+## 4. Recomposição
+- Manutenção ou déficit leve (−5 a −10 %), proteína ≥2,0 g/kg, progressão de carga como métrica principal.
+- Medir por circunferências, fotos e cargas — a balança pode ficar parada por semanas.
+
+## 5. Quando trocar de estratégia
+Revisar a cada 4 semanas (calibração em `calculo-macros.md` §5):
+- Cutting atingiu meta ou adesão quebrou → manutenção.
+- Bulking ganhou rápido demais ou cintura subiu desproporcionalmente → reduzir superávit ou mini-cut.
+- Recomp parada há 8+ semanas (cargas e medidas estáveis) → escolher um lado (cut ou bulk).
+
+## 6. Estilos de dieta
+Com kcal e proteína iguais, low-carb, low-fat, jejum intermitente e refeições frequentes dão perda de gordura semelhante. Escolher pelo que a pessoa **sustenta**:
+- Fome de manhã fraca → jejum/café leve funciona.
+- Muita fome à noite → guardar mais kcal para o jantar e ceia proteica.
+- Vontade de doce → doce planejado no plano (`padroes-clinicos.md`).
+
+## 7. Mulheres — ajustes específicos
+**Ciclo menstrual**
+- Fase lútea (≈ semana antes da menstruação): retenção hídrica de 0,5–2 kg é comum, apetite e vontade de doce sobem. Comparar peso **com a mesma fase do mês anterior**, não com a semana passada.
+- Estratégia prática: deixar 100–150 kcal de "folga" planejada nessa semana (doce planejado, carbo um pouco maior) e compensar na média do mês, em vez de deixar a fome quebrar o plano.
+- Treino: ver `treinos/evidencia.md` §5.4 (RIR mais conservador nos dias de sintoma).
+- **Ciclo sumiu ou ficou irregular em déficit** = sinal de disponibilidade energética baixa (< ~30 kcal/kg de massa magra): subir kcal e encaminhar a médico/nutricionista.
+
+**Ferro**
+- Recomendação 19–50 anos: **18 mg/dia** (vs. 8 mg em homens), por causa da menstruação.
+- Fontes: carne vermelha magra (patinho), feijão, lentilha, grão-de-bico, folhas escuras. Ferro vegetal: comer junto com **vitamina C** (laranja, acerola, tomate) e afastar café/chá/leite em ~1 h dessa refeição.
+- Cansaço fora do normal, queda de cabelo, unhas fracas → pedir ferritina ao médico. Suplementar só com exame.
+
+**Cálcio e vitamina D**
+- Cálcio: **1.000 mg/dia** (19–50 anos), 1.200 mg após os 50. Fontes: leite, iogurte, queijos (≈ 3 porções/dia de laticínios), sardinha, brócolis.
+- Em dietas restritivas ou sem laticínios, checar se o cardápio chega lá; vitamina D conforme exame.
+- Treino resistido + cálcio/proteína adequados são a base da saúde óssea a longo prazo.
+
+**Proteína e kcal mínimas**
+- Mesmo critério em g/kg dos homens; não descer kcal abaixo de ~1.200–1.300 sem acompanhamento.

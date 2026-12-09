@@ -281,3 +281,36 @@ def test_busca_estudos_pubmed_and_local_refs(monkeypatch):
 
 
 
+
+
+def test_gerar_dieta_calcula_macros_e_checa_volume(tmp_path: Path):
+    import gerar_dieta
+
+    spec = {
+        "limites": {"max_itens": 3, "max_gramas": 300},
+        "dias": {"treino": [
+            {"id": "r1", "time": "08:00", "name": "Café", "itens": [
+                {"txt": "Ovos — 2 un", "alimento": "ovo", "g": 100},
+                {"alimento": "azeite", "g": 5},
+                {"txt": "Café preto"}]},
+            {"id": "r2", "time": "12:00", "name": "Almoço", "itens": [
+                {"txt": "Arroz 200g", "alimento": "arroz", "g": 200},
+                {"txt": "Frango 150g", "alimento": "frango", "g": 150},
+                {"txt": "Salada"}, {"txt": "Suco"}]},
+        ]},
+        "substituicoes": [{"prefixo": "R1", "nome": "Op 1", "desc": "x", "itens": {"clara": 100}}],
+    }
+    dieta = gerar_dieta.gerar(spec)
+    r1 = dieta["treino"][0]
+    assert r1["items"] == ["Ovos — 2 un", "Café preto"]  # item sem txt não aparece
+    assert r1["macros"] == "P 13g • C 1g • G 14g • 187 kcal"
+    assert dieta["substituicoes"] == ["R1 — Op 1: x (P 11g • C 1g • G 0g • 48 kcal)"]
+
+    avisos = gerar_dieta.checar_volume(spec)
+    assert len(avisos) == 2 and all("r2" in a for a in avisos)
+
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    proc = subprocess.run([sys.executable, str(SCRIPTS_DIR / "gerar_dieta.py"), "--perfil", "x",
+                           "--spec", str(path), "--estrito"], capture_output=True, text=True)
+    assert proc.returncode == 1 and "AVISO volume" in proc.stderr

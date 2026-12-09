@@ -145,6 +145,8 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/suplementos/evidencia.md` — suplementação, só com evidência.
 - `references/nutricao/evidencia.md` — números com referência (proteína, déficit/superávit, pico glicêmico, IG/CG, fibra, densidade energética, proteína pré-sono, refeição livre).
 - `references/nutricao/padroes-clinicos.md` — padrões de planos de nutricionista que deram resultado (estrutura do dia, substituições, doce planejado, marmitas, o que fazer quando é "comida demais").
+- `references/nutricao/diretriz-abne-2025.md` — diretriz brasileira de nutrição esportiva (ABNE 2025, GRADE): carbo por volume de treino, proteína 1,6–2,2 g/kg, gordura ≥20%, disponibilidade energética/REDs, creatina e cafeína.
+- `references/nutricao/estudos-brasileiros.md` — estudos de periódicos brasileiros por tema (RBNE, Rev. Nutrição, Demetra etc.) para citar; corpus completo fica local em `~/.nutri-personal/estudos/`.
 - `references/receitas/{cafe,almoco,jantar,lanches}.md` — receitas com macros calculados.
 - `references/receitas/por-objetivo/{alta-proteina,low-carb,bulk}.md`.
 - `references/mercado/template-semanal.md` — formato da lista.

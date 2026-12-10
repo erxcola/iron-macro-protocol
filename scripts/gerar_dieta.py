@@ -51,7 +51,7 @@ from alimentos import TABELA, rotulo, somar  # noqa: E402
 
 LIMITES_PADRAO = {"max_itens": 6, "max_gramas": 650}
 # líquidos sem caloria relevante não contam como "comida no prato"
-NAO_CONTA_VOLUME = {"leite_d"}
+NAO_CONTA_VOLUME = {"leite_d", "leite_sl"}
 
 
 def gerar(spec: dict) -> dict:
@@ -106,7 +106,7 @@ MERCADO = {
     "tilapia": ("tilápia (crua)", 1.3), "bdoce": ("batata-doce", 1.0), "batata": ("batata inglesa", 1.0),
     "mandioca": ("mandioca", 1.0), "brocolis": ("brócolis", 1.0), "legumes": ("abobrinha/cenoura (legumes)", 1.0),
     "tomate_alf": ("tomate e alface", 1.0), "pao_fr": ("pão francês", 1.0), "pao_int": ("pão integral", 1.0),
-    "rap10": ("pão folha (rap10)", 1.0), "leite_d": ("leite desnatado", 1.0), "req_l": ("requeijao light", 1.0),
+    "rap10": ("pão folha (rap10)", 1.0), "leite_d": ("leite desnatado", 1.0), "leite_sl": ("leite desnatado zero lactose", 1.0), "req_l": ("requeijao light", 1.0),
     "minas": ("queijo minas", 1.0), "whey": ("whey", 1.0), "whey_iso": ("whey isolado", 1.0),
     "pasta": ("pasta de amendoim", 1.0), "azeite": ("azeite", 1.0), "mel": ("mel", 1.0),
     "aveia": ("aveia", 1.0), "tapioca": ("tapioca (goma)", 0.6), "banana": ("banana", 1.0),

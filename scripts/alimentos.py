@@ -19,7 +19,7 @@ TABELA: dict[str, tuple[float, float, float]] = {
     "sobrecoxa": (26, 0, 9), "tilapia": (26, 0, 2.7), "atum": (26, 0, 1), "peru": (17, 2, 2),
     "whey_iso": (85, 3, 1), "whey": (78, 8, 6), "sardinha": (32.2, 0, 12.7), "acem_moido": (26.7, 0, 10.9),
     # laticínios
-    "leite_d": (3.4, 5, 0.1), "iog_nat": (4, 6, 0.2), "iog_sl": (4, 6, 1.5), "req_l": (10, 3, 15),
+    "leite_d": (3.4, 5, 0.1), "leite_sl": (3.4, 5, 0.1), "iog_nat": (4, 6, 0.2), "iog_sl": (4, 6, 1.5), "req_l": (10, 3, 15),
     "minas": (17, 3, 20), "mussarela": (23, 3, 24), "cottage": (11, 3.4, 4.3),
     # carboidratos
     "arroz": (2.5, 28, 0.2), "feijao": (4.8, 13.6, 0.5), "bdoce": (0.6, 18.4, 0.1), "batata": (1.2, 12, 0.1),
@@ -43,7 +43,7 @@ MICRO: dict[str, tuple[float, float, float, float]] = {
     "sobrecoxa": (0, 80, 10, 1.0), "tilapia": (0, 50, 10, 0.4), "atum": (0, 300, 10, 1.0), "peru": (0, 900, 10, 0.5),
     "whey_iso": (0, 200, 100, 0.5), "whey": (0, 200, 300, 1.0), "sardinha": (0, 660, 550, 3.5),
     "acem_moido": (0, 60, 5, 2.7),
-    "leite_d": (0, 51, 134, 0.1), "iog_nat": (0, 52, 143, 0.1), "iog_sl": (0, 50, 120, 0.1),
+    "leite_d": (0, 51, 134, 0.1), "leite_sl": (0, 51, 134, 0.1), "iog_nat": (0, 52, 143, 0.1), "iog_sl": (0, 50, 120, 0.1),
     "req_l": (0, 500, 260, 0.1), "minas": (0, 31, 579, 0.2), "mussarela": (0, 580, 875, 0.3),
     "cottage": (0, 400, 80, 0.1),
     "arroz": (1.6, 1, 4, 0.1), "feijao": (8.5, 2, 27, 1.3), "bdoce": (2.2, 3, 17, 0.2), "batata": (1.3, 2, 4, 0.2),

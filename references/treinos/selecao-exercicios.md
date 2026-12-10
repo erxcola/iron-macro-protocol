@@ -32,7 +32,7 @@ Como escolher **qual** exercício entra no treino. Volume, RIR e descanso ficam 
 | Costas (dorsal) | puxada/barra com alongamento total no topo; remada com escápula indo à frente | remada apoiada no peito | puxada parcial, sem estender o braço | Wolf 2023 |
 | Deltoide lateral | elevação lateral no cabo (tensão embaixo) ou com halter inclinado | elevação com halter | só desenvolvimento | perfil de resistência |
 | Deltoide posterior | crucifixo invertido na máquina, face pull | remadas | — | — |
-| Bíceps | **rosca inclinada** (ombro estendido), **rosca Scott** com braço esticado | rosca martelo (braquial/braquiorradial) | só rosca martelo ou "rosca 21 de cima" | Sato 2021: 0–50° > 80–130°; Pinto 2012 |
+| Bíceps | **rosca Scott** com braço esticado, **rosca no cabo com braço atrás do corpo** | rosca inclinada com halter (pico de carga no meio do movimento), rosca martelo (braquial/braquiorradial) | só rosca martelo ou "rosca 21 de cima" | Sato 2021: 0–50° > 80–130°; Pinto 2012; Zabaleta-Korta 2023 (evidencia §6.2) |
 | Tríceps | **extensão acima da cabeça** (cabo/halter) | tríceps testa, pushdown | **só pushdown** | Maeo 2023: overhead > pushdown, mesmo com menos carga |
 | Quadríceps | **agachamento profundo** / hack / leg press com joelho bem flexionado | **cadeira extensora** (reto femoral) | só meio agachamento | Kubo 2019, Bloomquist 2013; Burke 2024: a extensora cresceu ~2× mais o reto femoral, o leg press ~3× mais o vasto lateral |
 | Posteriores de coxa | **flexora sentada** (quadril flexionado) + **stiff/RDL** | flexora deitada | só flexora deitada | Maeo 2021: sentada > deitada |

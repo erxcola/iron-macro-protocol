@@ -201,15 +201,26 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Força:** moderada–forte. Revisão sistemática/meta-análise (2023) + ECR em indivíduos treinados (2025).
 - **Achado:**
   - Treinar em **comprimentos musculares alongados** (ROM completa ou *lengthened partials* na porção alongada) gera adaptações hipertróficas superiores a parciais encurtadas e equivalentes/ligeiramente favoráveis em regiões distais vs. ROM completa.
-- **Uso na skill:** priorizar exercícios que carregam o músculo em posição alongada (ex.: *incline dumbbell curl*, *overhead triceps extension*, *seated leg curl*, agachamento profundo/leg press com boa flexão de joelho, crucifixo/supino com alongamento controlado).
+- **Uso na skill:** priorizar exercícios que carregam o músculo em posição alongada (ex.: *rosca Scott* ou rosca no cabo com braço atrás do corpo (ver §6.2), *overhead triceps extension*, *seated leg curl*, agachamento profundo/leg press com boa flexão de joelho, crucifixo/supino com alongamento controlado).
 - **Refs:**
   - Wolf M, Androulakis-Korakakis P, Fisher JP, Schoenfeld BJ, Steele J. Partial Vs Full Range of Motion Resistance Training: A Systematic Review and Meta-Analysis. *Int J Strength Cond*. 2023;3(1). [DOI:10.47206/ijsc.v3i1.182](https://doi.org/10.47206/ijsc.v3i1.182)
   - Wolf M et al. Lengthened partial repetitions elicit similar muscular adaptations as full range of motion repetitions during resistance training in trained individuals. *PeerJ*. 2025. [DOI:10.7717/peerj.18904](https://doi.org/10.7717/peerj.18904)
+
+### 6.2 Zabaleta-Korta et al., 2023 — perfil de resistência e hipertrofia regional (mulheres)
+- **Força:** baixa. ECR pequeno (38 mulheres treinadas recreacionalmente, 9 sem, 4×12 até a falha, 3×/sem), abaixo do poder estatístico calculado (precisava de 49) e com 6 desistências no grupo da rosca inclinada.
+- **Achado:**
+  - **Rosca Scott** (mais difícil com o cotovelo esticado, músculo alongado): a região **distal** do braço cresceu ~10% (espessura 2,70 → 2,94 cm).
+  - **Rosca inclinada com halter** (banco 45°, mais difícil perto de 90° de cotovelo): nenhuma região cresceu de forma significativa.
+  - Sem diferença estatística entre grupos.
+- **Leitura:** o que conta é **onde o exercício fica mais pesado** (perfil de resistência), não só a postura. Na rosca inclinada com halter o ombro fica estendido, mas o pico de carga é no meio do movimento. Na Scott e na rosca no cabo por trás do corpo o pico é na posição alongada.
+- **Uso na skill:** para bíceps, preferir **Scott com descida completa** ou **rosca no cabo com o braço atrás do corpo**. A rosca inclinada com halter continua válida, mas não é a "rosca alongada" por excelência.
+- **Ref:** Zabaleta-Korta A et al. Regional Hypertrophy: The Effect of Exercises at Long and Short Muscle Lengths in Recreationally Trained Women. *J Hum Kinet*. 2023;88:259-270. [DOI:10.5114/jhk/163561](https://doi.org/10.5114/jhk/163561)
 
 ---
 
 ## 6b. ACSM Position Stand 2026 — treino resistido
 - **Força:** forte. Currier BS et al. (incl. Schoenfeld, Phillips), *Med Sci Sports Exerc* 58(4):851-872, 2026 — revisão de 137 revisões sistemáticas, >30 mil participantes.
+- **Confirmação independente:** a umbrella review de Bernárdez-Vázquez 2022 (14 meta-análises, 178 estudos, 4.784 participantes) chegou ao mesmo quadro: **≥10 séries/músculo/semana**, fase excêntrica importa, **evitar repetições muito lentas (≥10 s)**, BFR pode servir para alguns casos (ex.: lesão, carga baixa obrigatória), e ordem dos exercícios, horário do treino e tipo de periodização não mudam diretamente a hipertrofia. Ref: Bernárdez-Vázquez R et al. *Front Sports Act Living*. 2022;4:949021. [DOI:10.3389/fspor.2022.949021](https://doi.org/10.3389/fspor.2022.949021)
 - **Hipertrofia:** melhora com ≥10 séries/músculo/semana e com sobrecarga excêntrica. Frequência, carga, falha, descanso, ordem, tempo sob tensão e periodização **não** mudam o resultado quando o volume é igual. Máquina × peso livre, mono × multiarticular e ROM: dados insuficientes no nível de revisão guarda-chuva (ver §6 e `selecao-exercicios.md` para os ECRs).
 - **Força:** ≥80 % 1RM, ROM completa, 2–3 séries, exercício no início da sessão, ≥2 sessões/semana.
 - **Uso:** piso de 10 séries/músculo/semana na `auditoria_treino.py`; escolha de exercício fica com os ECRs regionais de `selecao-exercicios.md`.

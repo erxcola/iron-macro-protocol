@@ -325,7 +325,7 @@ def _sync_custom(perfil: str | None, desde: date | None, dry_run: bool) -> tuple
 
 
 def _sync_from_app(base_url: str, perfil: str | None, desde: date | None, dry_run: bool) -> tuple[int, int]:
-    """Importa histórico de peso, sono e passos de um iron-macro-app (/api/export/{perfil})."""
+    """Importa peso, sono, passos e aderência às refeições de um iron-macro-app (/api/export/{perfil})."""
     parsed = urlparse(base_url.strip())
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         raise SyncError(f"URL inválida para --from-app (esperado http/https): {base_url}")
@@ -388,6 +388,24 @@ def _sync_from_app(base_url: str, perfil: str | None, desde: date | None, dry_ru
                     notas=s.get("notas"),
                 )
             inseridos += 1
+
+        for a in data.get("aderencia") or []:
+            if not isinstance(a, dict) or not a.get("data"):
+                continue
+            dt_str = str(a["data"])[:10]
+            try:
+                if desde and datetime.strptime(dt_str, "%Y-%m-%d").date() < desde:
+                    continue
+                feitas, previstas = int(a["feitas"]), int(a["previstas"])
+            except (ValueError, TypeError, KeyError):
+                continue
+            if dry_run:
+                print(f"[dry-app-aderencia] {dt_str} {feitas}/{previstas} ({a.get('tipo')})")
+            else:
+                conn.execute("INSERT OR REPLACE INTO aderencia (data, tipo, feitas, previstas) VALUES (?, ?, ?, ?)",
+                             (dt_str, a.get("tipo"), feitas, previstas))
+            inseridos += 1
+        conn.commit()
 
     return inseridos, pulados
 

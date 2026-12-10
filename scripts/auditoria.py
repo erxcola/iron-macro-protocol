@@ -5,13 +5,17 @@ Ver references/nutricao/diretriz-abne-2025.md. Cada achado é (nível, mensagem)
 O spec pode rebaixar uma checagem para INFO com justificativa:
   "excecoes_abne": {"carbo": "cliente reclamou de volume; subir aos poucos"}
 Checagens: proteina, carbo, gordura, ea (disponibilidade energética), deficit, hipertrofia, folga_maior.
+auditar_micros (fibra, sódio, cálcio, ferro) e auditar_exames (saude.exames) só emitem INFO.
 """
 
 from __future__ import annotations
 
 import re
 import sqlite3
+from datetime import date
 from pathlib import Path
+
+import alimentos
 
 MET_LIQUIDO_TREINO = 4.0  # musculação + aquecimento, MET 5 menos o repouso (Ainsworth 2011)
 
@@ -114,4 +118,66 @@ def auditar(totais: dict[str, tuple[float, float, float, float]], perfil_cfg: di
         nomes = ", ".join(m if isinstance(m, str) else m.get("nome", "?") for m in meds)
         achados.append(("INFO", f"medicações ({nomes}): conferir references/suplementos/interacoes.md "
                                 "antes de cafeína, pré-treino ou corte maior"))
+    return achados
+
+
+def _feminino(perfil_cfg: dict) -> bool:
+    return str(perfil_cfg.get("basico", {}).get("sexo", "")).upper().startswith("F")
+
+
+def auditar_micros(itens_por_dia: dict[str, dict[str, float]], perfil_cfg: dict) -> list[tuple[str, str]]:
+    """Triagem de fibra, sódio, cálcio e ferro (valores aproximados TACO; sódio sem o sal de preparo)."""
+    fem = _feminino(perfil_cfg)
+    idade = perfil_cfg.get("basico", {}).get("idade") or 30
+    ferro_min = 18 if fem and idade < 51 else 8
+    achados = []
+    for dia, itens in itens_por_dia.items():
+        fib, na, ca, fe = alimentos.somar_micro(itens)
+        if fib < 25:
+            achados.append(("INFO", f"{dia}: fibra ≈{fib:.0f} g < 25 g (DRI 25 F / 38 M) — feijão, aveia, fruta com casca, legumes"))
+        if na > 2000:
+            achados.append(("INFO", f"{dia}: sódio ≈{na:.0f} mg só dos alimentos (> 2000 mg OMS, antes do sal) — "
+                                    "trocar embutidos/pão/queijo salgado"))
+        if ca < 1000:
+            achados.append(("INFO", f"{dia}: cálcio ≈{ca:.0f} mg < 1000 mg — laticínio, sardinha, brócolis ou leite vegetal fortificado"))
+        if fe < ferro_min:
+            achados.append(("INFO", f"{dia}: ferro ≈{fe:.0f} mg < {ferro_min} mg — carne vermelha, feijão/lentilha com vitamina C"))
+    return achados
+
+
+# limites de triagem (não diagnóstico): ver references/nutricao/exames.md
+EXAMES = {
+    "vitamina_d": ("<", 20, "vitamina D {v} ng/mL < 20 (deficiência; 20–30 só é meta em grupo de risco)"),
+    "ferritina": ("<", 30, "ferritina {v} ng/mL < 30 (estoque de ferro baixo; em atleta mulher, olhar com 35)"),
+    "b12": ("<", 200, "B12 {v} pg/mL < 200 (deficiência provável)"),
+    "glicemia": (">=", 100, "glicemia de jejum {v} mg/dL ≥ 100 (faixa de pré-diabetes — médico)"),
+    "hba1c": (">=", 5.7, "HbA1c {v}% ≥ 5,7 (faixa de pré-diabetes — médico)"),
+    "ldl": (">=", 160, "LDL {v} mg/dL ≥ 160 (gordura saturada < 10% das kcal; médico)"),
+    "triglicerides": (">=", 150, "triglicerídeos {v} mg/dL ≥ 150 (rever açúcar/álcool)"),
+}
+
+
+def auditar_exames(perfil_cfg: dict, hoje: date | None = None) -> list[tuple[str, str]]:
+    """Lê saude.exames = [{"data": "AAAA-MM-DD", "vitamina_d": 25, ...}] e emite INFO."""
+    hoje = hoje or date.today()
+    saude = perfil_cfg.get("saude") or {}
+    exames = sorted((e for e in saude.get("exames") or [] if e.get("data")), key=lambda e: e["data"])
+    meds = " ".join(m if isinstance(m, str) else m.get("nome", "") for m in saude.get("medicacoes") or []).lower()
+    if not exames:
+        return [("INFO", "sem exames de sangue registrados (saude.exames) — pedir glicemia, perfil lipídico, "
+                         "ferritina, vitamina D, B12 e TSH antes de suplementar")]
+    ult = exames[-1]
+    achados = []
+    idade_dias = (hoje - date.fromisoformat(ult["data"][:10])).days
+    if idade_dias > 365:
+        achados.append(("INFO", f"último exame de {ult['data']} tem mais de 12 meses — pedir novos"))
+    for chave, (op, lim, msg) in EXAMES.items():
+        v = ult.get(chave)
+        if v is not None and (v < lim if op == "<" else v >= lim):
+            achados.append(("INFO", f"exame {ult['data']}: " + msg.format(v=v)))
+    tsh = ult.get("tsh")
+    if tsh is not None and not 0.4 <= tsh <= 4.5:
+        achados.append(("INFO", f"exame {ult['data']}: TSH {tsh} fora de 0,4–4,5 — tireoide mexe no gasto; médico antes de ajustar kcal"))
+    if "metformina" in meds and ult.get("b12") is None:
+        achados.append(("INFO", "usa metformina e o exame não tem B12 — pedir (a metformina reduz a absorção)"))
     return achados

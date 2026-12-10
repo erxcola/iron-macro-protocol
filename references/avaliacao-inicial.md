@@ -10,7 +10,7 @@ Roteiro padrão para a primeira sessão (quando `perfil.json` ainda está vazio)
 2. **Objetivo principal:** `hipertrofia`, `emagrecimento` / `cutting`, `recomp`, `manutencao`, `forca`, `saude_geral`.
 3. **Treino:** nível (`iniciante` <1 ano, `intermediario` 1–3 anos, `avancado` >3 anos), dias disponíveis na semana, minutos/sessão, equipamento (`academia_completa`, `academia_limitada`, `casa`).
 4. **Cardio:** modalidade preferida (bike, esteira, corrida, elíptico, remo), dias/min disponíveis, se usa relógio/frequencímetro, FC de repouso/máxima (se souber).
-5. **Saúde & Lesões:** dores atuais, lesões passadas, cirurgias, condições clínicas (hipertensão, diabetes, tireoide) e medicações contínuas (registrar em `saude.medicacoes` e conferir `suplementos/interacoes.md`). Em mulheres e em quem treina muito com pouca comida, aplicar `nutricao/red-s-triagem.md`.
+5. **Saúde & Lesões:** dores atuais, lesões passadas, cirurgias, condições clínicas (hipertensão, diabetes, tireoide) e medicações contínuas (registrar em `saude.medicacoes` e conferir `suplementos/interacoes.md`). Em mulheres e em quem treina muito com pouca comida, aplicar `nutricao/red-s-triagem.md`. Pedir os exames de sangue mais recentes com data e registrar em `saude.exames` (ver `nutricao/exames.md`).
 6. **Alimentação:** número máximo de refeições/dia, alergias, intolerâncias, aversões (o que não come de jeito nenhum), orçamento semanal (R$).
 7. **Rotina:** horas médias de sono, tipo de trabalho (`sedentario`, `em_pe`, `fisico`), nível de estresse (1–10).
 

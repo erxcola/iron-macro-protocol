@@ -39,13 +39,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import sqlite3
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import auditoria  # noqa: E402
 import lista_mercado  # noqa: E402
-from alimentos import rotulo, somar  # noqa: E402
+from alimentos import TABELA, rotulo, somar  # noqa: E402
 
 LIMITES_PADRAO = {"max_itens": 6, "max_gramas": 650}
 # líquidos sem caloria relevante não contam como "comida no prato"
@@ -114,10 +116,47 @@ MERCADO = {
 PESO_OVO, PESO_CLARA = 50, 33
 
 
-def dias_treino_semana(perfil_cfg: dict) -> int:
+def dias_treino_semana(perfil_cfg: dict, db_path: Path | None = None) -> int:
+    """Dias de treino/semana: média real das últimas 4 semanas (Hevy → treinos_executados); senão o perfil."""
+    if db_path and db_path.exists():
+        conn = sqlite3.connect(db_path)
+        try:
+            n = conn.execute("SELECT COUNT(DISTINCT data) FROM treinos_executados "
+                             "WHERE data >= date('now', '-28 days')").fetchone()[0]
+        except sqlite3.Error:
+            n = 0
+        finally:
+            conn.close()
+        if n:
+            return max(1, min(7, round(n / 4)))
     d = perfil_cfg.get("disponibilidade", {}).get("dias_semana")
     t = perfil_cfg.get("treino", {})
     return len(d) if d else int(t.get("dias_por_semana") or len(t.get("dias_disponiveis", [])) or 4)
+
+
+def _carbo_ajustavel(chave: str) -> bool:
+    p, c, g = TABELA[chave]
+    return c >= 15 and 4 * c > max(4 * p, 9 * g)
+
+
+def ajustar_carbo(spec: dict, kcal: float) -> list[str]:
+    """Muda `kcal` por dia escalando só os itens de carbo (arroz, batata, aveia...). Altera o spec."""
+    mudancas = []
+    for dia, refeicoes in spec["dias"].items():
+        alvo = [it for r in refeicoes for it in r["itens"] if "alimento" in it and _carbo_ajustavel(it["alimento"])]
+        base = sum(somar({it["alimento"]: it["g"]})[3] for it in alvo)
+        if not base:
+            mudancas.append(f"{dia}: sem item de carbo para ajustar")
+            continue
+        fator = max(0.0, 1 + kcal / base)
+        for it in alvo:
+            novo = round(it["g"] * fator / 5) * 5
+            if novo != it["g"]:
+                if "txt" in it:
+                    it["txt"] = re.sub(rf"\b{int(it['g'])}(\s?)g\b", f"{novo}\\1g", it["txt"], count=1)
+                mudancas.append(f"{dia}: {it['alimento']} {it['g']:g} → {novo} g")
+                it["g"] = novo
+    return mudancas
 
 
 def _itens_dia(refeicoes: list) -> dict[str, float]:
@@ -129,7 +168,7 @@ def _itens_dia(refeicoes: list) -> dict[str, float]:
     return tot
 
 
-def mercado(spec: dict, n_treino: int) -> str:
+def mercado(spec: dict, n_treino: int, precos: dict | None = None, orcamento: float | None = None) -> str:
     """Lista semanal em peso de compra (cru), agrupada por setor via lista_mercado."""
     semana: dict[str, float] = {}
     for dia, refeicoes in spec["dias"].items():
@@ -141,9 +180,23 @@ def mercado(spec: dict, n_treino: int) -> str:
     ovos = semana.pop("ovo", 0) / PESO_OVO + semana.pop("clara", 0) / PESO_CLARA
     ingredientes = [{"nome": MERCADO.get(k, (k, 1.0))[0], "gramas": round(g * MERCADO.get(k, (k, 1.0))[1])}
                     for k, g in semana.items()]
+    precos = {lista_mercado._norm(k): float(v) for k, v in (precos or {}).items()}
     texto = lista_mercado.renderizar(lista_mercado.consolidar({"refeicoes": [{"ingredientes": ingredientes}]}))
     if ovos:
         texto += f"\n- Ovos — {ovos:.0f} un (inclui os usados só pela clara)\n"
+    if precos:
+        custo = sum(i["gramas"] / 1000 * precos[lista_mercado._norm(i["nome"])] for i in ingredientes
+                    if lista_mercado._norm(i["nome"]) in precos) + ovos * precos.get("ovo", 0)
+        sem = [i["nome"] for i in ingredientes if lista_mercado._norm(i["nome"]) not in precos]
+        if ovos and "ovo" not in precos:
+            sem.append("ovo (preço por unidade)")
+        texto += f"\n**Custo da semana: R$ {custo:.2f}**"
+        if sem:
+            texto += f" — sem preço em precos.json: {', '.join(sem)}"
+        texto += "\n"
+        if orcamento and custo > orcamento:
+            texto += (f"\n> ⚠ Passa do orçamento semanal (R$ {orcamento:.0f}) em R$ {custo - orcamento:.2f} — "
+                      "trocar a proteína mais cara por ovo/frango/sardinha ou comprar no atacado.\n")
     return texto + "\n_Pesos crus estimados por fator de cocção; arredonde para a embalagem._\n"
 
 
@@ -180,9 +233,16 @@ def main() -> int:
     ap.add_argument("--perfil-json", type=Path, help="padrão: perfil.json ao lado do spec")
     ap.add_argument("--markdown", type=Path, help="escreve o plano legível aqui")
     ap.add_argument("--mercado", type=Path, help="escreve a lista de mercado semanal aqui")
+    ap.add_argument("--precos", type=Path, default=Path.home() / ".nutri-personal" / "precos.json",
+                    help="{ingrediente: R$/kg, 'ovo': R$/un} para custo vs alimentacao.orcamento_semanal_brl")
+    ap.add_argument("--ajuste-kcal", type=float, help="soma/subtrai kcal por dia nos itens de carbo")
+    ap.add_argument("--salvar-spec", action="store_true", help="grava o ajuste no spec (backup .bak)")
     a = ap.parse_args()
     spec_path = a.spec or Path.home() / ".nutri-personal" / "profiles" / a.perfil / "dieta_spec.json"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    if a.ajuste_kcal:
+        for m in ajustar_carbo(spec, a.ajuste_kcal):
+            print("ajuste:", m, file=sys.stderr)
     dieta = gerar(spec)
     for dia, (p, c, g, kcal) in totais(spec).items():
         print(f"{dia}: P {p:.0f}g C {c:.0f}g G {g:.0f}g {kcal:.0f} kcal", file=sys.stderr)
@@ -195,6 +255,8 @@ def main() -> int:
     if perfil_cfg.get("basico"):
         peso = auditoria.peso_atual(perfil_cfg, spec_path.parent / "progress.sqlite")
         achados = auditoria.auditar(totais(spec), perfil_cfg, peso, spec.get("excecoes_abne"))
+        achados += auditoria.auditar_micros({d: _itens_dia(r) for d, r in spec["dias"].items()}, perfil_cfg)
+        achados += auditoria.auditar_exames(perfil_cfg)
         for nivel, msg in achados:
             print(f"{nivel} ABNE:", msg, file=sys.stderr)
             if nivel == "AVISO":
@@ -202,7 +264,17 @@ def main() -> int:
     if a.markdown:
         a.markdown.write_text(markdown(spec, achados), encoding="utf-8")
     if a.mercado:
-        a.mercado.write_text(mercado(spec, dias_treino_semana(perfil_cfg)), encoding="utf-8")
+        precos = json.loads(a.precos.read_text(encoding="utf-8")) if a.precos.exists() else None
+        orc = perfil_cfg.get("alimentacao", {}).get("orcamento_semanal_brl")
+        n = dias_treino_semana(perfil_cfg, spec_path.parent / "progress.sqlite")
+        a.mercado.write_text(mercado(spec, n, precos, orc), encoding="utf-8")
+    if a.salvar_spec and a.ajuste_kcal:
+        if a.estrito and avisos:
+            print("spec NÃO salvo: auditoria com AVISO", file=sys.stderr)
+        else:
+            spec_path.with_suffix(".json.bak").write_text(spec_path.read_text(encoding="utf-8"), encoding="utf-8")
+            spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"spec salvo em {spec_path} (backup .json.bak)", file=sys.stderr)
     texto = json.dumps(dieta, ensure_ascii=False, indent=2)
     if a.saida:
         a.saida.write_text(texto + "\n", encoding="utf-8")

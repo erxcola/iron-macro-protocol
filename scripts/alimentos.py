@@ -10,6 +10,9 @@ kcal = 4P + 4C + 9G. Chaves curtas usadas pelos specs de dieta (gerar_dieta.py).
 
 from __future__ import annotations
 
+import argparse
+import sys
+
 TABELA: dict[str, tuple[float, float, float]] = {
     # proteínas
     "ovo": (13, 1.1, 9.5), "clara": (11, 0.7, 0.1), "frango": (32, 0, 2.5), "patinho": (35.9, 0, 7.3),
@@ -33,6 +36,58 @@ TABELA: dict[str, tuple[float, float, float]] = {
     "choc70": (7.8, 46, 43),
 }
 
+# Micronutrientes por 100 g: (fibra g, sódio mg, cálcio mg, ferro mg). Aproximados da TACO/TBCA;
+# o sódio NÃO inclui o sal de preparo. Servem para triagem do cardápio, não para prescrição.
+MICRO: dict[str, tuple[float, float, float, float]] = {
+    "ovo": (0, 146, 49, 1.5), "clara": (0, 166, 6, 0.1), "frango": (0, 50, 5, 0.3), "patinho": (0, 49, 5, 3.0),
+    "sobrecoxa": (0, 80, 10, 1.0), "tilapia": (0, 50, 10, 0.4), "atum": (0, 300, 10, 1.0), "peru": (0, 900, 10, 0.5),
+    "whey_iso": (0, 200, 100, 0.5), "whey": (0, 200, 300, 1.0), "sardinha": (0, 660, 550, 3.5),
+    "acem_moido": (0, 60, 5, 2.7),
+    "leite_d": (0, 51, 134, 0.1), "iog_nat": (0, 52, 143, 0.1), "iog_sl": (0, 50, 120, 0.1),
+    "req_l": (0, 500, 260, 0.1), "minas": (0, 31, 579, 0.2), "mussarela": (0, 580, 875, 0.3),
+    "cottage": (0, 400, 80, 0.1),
+    "arroz": (1.6, 1, 4, 0.1), "feijao": (8.5, 2, 27, 1.3), "bdoce": (2.2, 3, 17, 0.2), "batata": (1.3, 2, 4, 0.2),
+    "mandioca": (1.6, 1, 19, 0.1), "macarrao": (1.5, 2, 7, 0.5), "cuscuz": (2.1, 247, 2, 0.2),
+    "aveia": (9.1, 5, 48, 4.4), "tapioca": (0, 1, 10, 0.5), "pao_fr": (2.3, 648, 16, 1.0),
+    "pao_int": (6.9, 506, 132, 3.0), "rap10": (3, 600, 50, 2.0), "granola": (7, 100, 50, 3.0),
+    "bolo": (1, 300, 60, 1.0), "mel": (0, 6, 10, 0.3), "lentilha": (7.9, 2, 16, 1.5),
+    "grao_bico": (7.6, 5, 49, 2.9), "abobora": (2.5, 1, 9, 0.2),
+    "banana": (2, 0, 8, 0.4), "maca": (1.3, 0, 2, 0.1), "morango": (1.7, 0, 11, 0.3), "fruta": (1.8, 1, 15, 0.2),
+    "mamao": (1.0, 2, 22, 0.2), "laranja": (0.8, 1, 31, 0.1),
+    "brocolis": (3.4, 2, 51, 0.5), "legumes": (2, 5, 20, 0.3), "tomate_alf": (1.5, 5, 20, 0.3),
+    "molho": (1, 400, 15, 1.0),
+    "azeite": (0, 0, 0, 0.1), "pasta": (6, 150, 50, 2.0), "castanha": (7, 5, 150, 2.3), "abacate": (6.3, 0, 8, 0.2),
+    "amendoim": (8, 5, 40, 2.5), "choc70": (11, 20, 70, 11),
+}
+
+
+def somar_micro(itens: dict[str, float]) -> tuple[float, float, float, float]:
+    """Soma fibra (g), sódio (mg), cálcio (mg) e ferro (mg) de {alimento: gramas}."""
+    tot = [0.0, 0.0, 0.0, 0.0]
+    for nome, gramas in itens.items():
+        for i, v in enumerate(MICRO[nome]):
+            tot[i] += v * gramas / 100
+    return tot[0], tot[1], tot[2], tot[3]
+
+
+MACROS = {"p": 0, "c": 1, "g": 2}
+
+
+def equivalente(de: str, para: str, gramas: float, macro: str | None = None) -> float:
+    """Gramas de `para` com o mesmo macro principal de `gramas` de `de` (arredonda a 5 g).
+
+    macro: "p", "c", "g" ou "kcal"; padrão = o macro que mais dá kcal em `de`.
+    """
+    if macro is None:
+        p, c, g = TABELA[de]
+        macro = max((4 * p, "p"), (4 * c, "c"), (9 * g, "g"))[1]
+    idx = MACROS.get(macro)
+    alvo = somar({de: gramas})[3] if idx is None else somar({de: gramas})[idx]
+    por_g = somar({para: 1})[3] if idx is None else somar({para: 1})[idx]
+    if por_g <= 0:
+        raise ValueError(f"{para} não tem {macro} para substituir {de}")
+    return round(alvo / por_g / 5) * 5
+
 
 def somar(itens: dict[str, float]) -> tuple[float, float, float, float]:
     """Soma P, C, G e kcal de {alimento: gramas}."""
@@ -50,3 +105,23 @@ def somar(itens: dict[str, float]) -> tuple[float, float, float, float]:
 def rotulo(itens: dict[str, float]) -> str:
     p, c, g, kcal = somar(itens)
     return f"P {round(p)}g • C {round(c)}g • G {round(g)}g • {round(kcal)} kcal"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Substituição equivalente: arroz:150:mandioca")
+    ap.add_argument("troca", help="de:gramas:para (chaves da TABELA)")
+    ap.add_argument("--macro", choices=["p", "c", "g", "kcal"], help="padrão: macro principal do alimento de origem")
+    a = ap.parse_args()
+    try:
+        de, gramas, para = a.troca.split(":")
+        g = equivalente(de, para, float(gramas), a.macro)
+    except (ValueError, KeyError) as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 2
+    print(f"{float(gramas):.0f} g {de} ({rotulo({de: float(gramas)})})")
+    print(f"≈ {g:.0f} g {para} ({rotulo({para: g})})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

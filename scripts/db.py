@@ -106,6 +106,13 @@ CREATE TABLE IF NOT EXISTS cardio_executado (
   notas TEXT
 );
 
+CREATE TABLE IF NOT EXISTS aderencia (
+  data DATE PRIMARY KEY,
+  tipo TEXT,
+  feitas INTEGER NOT NULL,
+  previstas INTEGER NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_medicoes_data ON medicoes(data);
 CREATE INDEX IF NOT EXISTS idx_treinos_data ON treinos_executados(data);
 CREATE INDEX IF NOT EXISTS idx_treinos_exercicio ON treinos_executados(exercicio);
@@ -117,7 +124,7 @@ CREATE INDEX IF NOT EXISTS idx_fotos_data ON fotos(data);
 CREATE INDEX IF NOT EXISTS idx_planos_inicio ON planos(data_inicio);
 """
 
-TABLES = ("medicoes", "treinos_executados", "cardio_executado", "sono_bemestar", "fotos", "planos")
+TABLES = ("medicoes", "treinos_executados", "cardio_executado", "sono_bemestar", "fotos", "planos", "aderencia")
 
 
 def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:

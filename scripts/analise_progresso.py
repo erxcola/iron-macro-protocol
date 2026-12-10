@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -80,16 +80,26 @@ def _analyze_weight(conn, perfil_cfg: dict | None = None) -> dict:
         "ultima_data": latest_date,
         "media_movel_7": avg7,
         "taxa_semanal_pct": rate_pct_week,
-        "ajuste_kcal_sugerido": ajuste_kcal_semanal(rate_pct_week, days, perfil_cfg),
+        "aderencia_14d_pct": (ader := aderencia_pct(conn, latest_d)),
+        "ajuste_kcal_sugerido": ajuste_kcal_semanal(rate_pct_week, days, perfil_cfg, ader),
         "alertas": alerts,
     }
 
 
-def ajuste_kcal_semanal(taxa_pct: float | None, dias: int, perfil_cfg: dict | None = None) -> dict | None:
+def aderencia_pct(conn, ate: date, dias: int = 14) -> float | None:
+    """% de refeições marcadas no app nos últimos `dias` (só dias registrados; sem registro = desconhecido)."""
+    desde = (ate - timedelta(days=dias - 1)).isoformat()
+    row = conn.execute("SELECT SUM(feitas), SUM(previstas) FROM aderencia WHERE data BETWEEN ? AND ?",
+                       (desde, ate.isoformat())).fetchone()
+    return round(100 * row[0] / row[1]) if row and row[1] else None
+
+
+def ajuste_kcal_semanal(taxa_pct: float | None, dias: int, perfil_cfg: dict | None = None,
+                        aderencia: float | None = None) -> dict | None:
     """Sugere ajuste de kcal pela taxa real de peso (%/sem) e objetivo do perfil.
 
     Faixas: emagrecimento 0,5–1 %/sem; hipertrofia 0–0,5 %/sem; manutenção ±0,5 %/sem.
-    Platô só conta com >=14 dias de registro.
+    Platô só conta com >=14 dias de registro. Corte com aderência < 80% vira "resolver aderência".
     """
     if taxa_pct is None:
         return None
@@ -113,6 +123,10 @@ def ajuste_kcal_semanal(taxa_pct: float | None, dias: int, perfil_cfg: dict | No
     if not sug:
         return {"kcal": 0, "motivo": f"taxa {taxa_pct}%/sem dentro da faixa do objetivo — manter"}
     motivo = sug[1]
+    if sug[0] < 0 and aderencia is not None and aderencia < 80:
+        return {"kcal": 0, "motivo": f"aderência {aderencia:.0f}% nos últimos 14 dias — resolver antes de cortar ({motivo})"}
+    if sug[0] < 0 and aderencia is None:
+        motivo += " (sem registro de aderência no app: confirmar que o cardápio está sendo seguido)"
     if sug[0] < 0 and meds:
         motivo += " (há medicação contínua: alinhar corte com o médico/psiquiatra)"
     return {"kcal": sug[0], "motivo": motivo}
@@ -347,6 +361,8 @@ def main() -> int:
     print(f"[Peso] registros={peso.get('registros', 0)} | último={peso.get('ultimo_peso_kg', '-')}kg | média7={peso.get('media_movel_7', '-')}kg")
     for a in peso.get("alertas", []):
         print(f"  ! {a}")
+    if peso.get("aderencia_14d_pct") is not None:
+        print(f"  aderência 14 dias: {peso['aderencia_14d_pct']}% das refeições marcadas")
     aj = peso.get("ajuste_kcal_sugerido")
     if aj:
         print(f"  → ajuste semanal: {aj['kcal']:+d} kcal — {aj['motivo']}")

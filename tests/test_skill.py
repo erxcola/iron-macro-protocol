@@ -371,3 +371,75 @@ def test_ajuste_kcal_semanal_por_objetivo():
     bulk = {"objetivo": {"principal": "hipertrofia"}}
     assert aj(-0.2, 14, bulk)["kcal"] == 150 and aj(0.8, 14, bulk)["kcal"] == -100
     assert aj(None, 0, bulk) is None
+
+
+def test_aderencia_importada_trava_corte(tmp_path: Path, monkeypatch):
+    db_path = tmp_path / "progress.sqlite"
+    monkeypatch.setattr(profile, "db_path_for", lambda p: db_path)
+    payload = {"aderencia": [{"data": "2026-12-01", "tipo": "treino", "feitas": 2, "previstas": 5},
+                             {"data": "2026-12-02", "tipo": "descanso", "feitas": 3, "previstas": 5},
+                             {"data": "ruim"}]}
+    monkeypatch.setattr(sync, "_http_json", lambda url, headers: payload)
+    assert sync._sync_from_app("http://127.0.0.1:8090", "teste", None, dry_run=False) == (2, 0)
+    sync._sync_from_app("http://127.0.0.1:8090", "teste", None, dry_run=False)  # reimportar não duplica
+    conn = db.connect(db_path)
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM aderencia").fetchone()[0] == 2
+        from datetime import date
+        pct = analise_progresso.aderencia_pct(conn, date(2026, 12, 2))
+    finally:
+        conn.close()
+    assert pct == 50
+    cut = {"objetivo": {"principal": "emagrecimento"}}
+    travado = analise_progresso.ajuste_kcal_semanal(-0.1, 21, cut, pct)
+    assert travado["kcal"] == 0 and "aderência 50%" in travado["motivo"]
+    assert analise_progresso.ajuste_kcal_semanal(-0.1, 21, cut, 90)["kcal"] == -125
+    assert "sem registro" in analise_progresso.ajuste_kcal_semanal(-0.1, 21, cut, None)["motivo"]
+
+
+def test_equivalente_micros_e_exames():
+    import alimentos
+    import auditoria
+    from datetime import date
+
+    assert set(alimentos.MICRO) == set(alimentos.TABELA)
+    assert alimentos.equivalente("arroz", "mandioca", 150) == 140  # mesmo carbo
+    assert alimentos.equivalente("frango", "tilapia", 120, "p") == 150
+    fib, na, ca, fe = alimentos.somar_micro({"feijao": 100})
+    assert fib == 8.5 and ca == 27
+
+    cfg = _perfil_teste(basico={"peso_inicial_kg": 60, "altura_cm": 165, "idade": 28, "sexo": "F"})
+    micros = " ".join(m for _, m in auditoria.auditar_micros({"treino": {"frango": 200, "arroz": 200}}, cfg))
+    assert "fibra" in micros and "cálcio" in micros and "< 18 mg" in micros
+
+    assert "sem exames" in auditoria.auditar_exames(cfg)[0][1]
+    cfg["saude"] = {"medicacoes": ["metformina 850"],
+                    "exames": [{"data": "2025-01-10", "vitamina_d": 15, "ferritina": 20, "tsh": 6}]}
+    ex = " ".join(m for _, m in auditoria.auditar_exames(cfg, date(2026, 12, 10)))
+    for termo in ("12 meses", "vitamina D 15", "ferritina 20", "TSH 6", "metformina"):
+        assert termo in ex
+
+
+def test_ajuste_carbo_custo_e_dias_reais(tmp_path: Path):
+    import gerar_dieta
+
+    spec = {"dias": {"treino": [{"id": "r1", "time": "12:00", "name": "Almoço", "itens": [
+                {"txt": "Arroz — 200g", "alimento": "arroz", "g": 200},
+                {"txt": "Frango 150g", "alimento": "frango", "g": 150}]}]}}
+    mud = gerar_dieta.ajustar_carbo(spec, -124)  # 200 g arroz ≈ 248 kcal → metade
+    assert mud == ["treino: arroz 200 → 100 g"]
+    assert spec["dias"]["treino"][0]["itens"][0]["txt"] == "Arroz — 100g"
+    assert spec["dias"]["treino"][0]["itens"][1]["g"] == 150  # proteína intocada
+
+    lista = gerar_dieta.mercado(spec, 4, {"arroz (cru)": 10, "peito de frango (cru)": 30}, 20)
+    assert "Custo da semana: R$ 44.68" in lista and "orçamento" in lista  # 0,28 kg×10 + 1,396 kg×30
+
+    db_path = tmp_path / "progress.sqlite"
+    conn = db.connect(db_path)
+    db.ensure_schema(conn)
+    conn.executemany("INSERT INTO treinos_executados (data, exercicio) VALUES (date('now', ?), 'agacho')",
+                     [(f"-{d} days",) for d in range(0, 28, 2)])  # 14 dias em 4 semanas
+    conn.commit()
+    conn.close()
+    assert gerar_dieta.dias_treino_semana({"treino": {"dias_por_semana": 5}}, db_path) == 4
+    assert gerar_dieta.dias_treino_semana({"treino": {"dias_por_semana": 5}}, tmp_path / "x.sqlite") == 5

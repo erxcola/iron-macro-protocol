@@ -9,7 +9,7 @@ Números: `evidencia.md` (volume §1, RIR §2, descanso §3, reps §4). Progress
 | Frequência por músculo | 2×/sem | 2×/sem (≥18 séries → dividir em 2–3) |
 | Reps | 8–15 | compostos 6–10, isoladores 10–20 |
 | RIR | 2–3 | segue mesociclo (S1 2–3 → S4 0–1) |
-| Descanso | compostos 2–3 min, isoladores 60–90 s | idem |
+| Descanso | compostos 2–3 min, isoladores ~90 s (60 s se faltar tempo) | idem |
 
 ## Divisões por disponibilidade
 **3×/sem — Full body A/B/A** (alternar B/A/B na semana seguinte)

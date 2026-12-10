@@ -144,6 +144,15 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
   - **Regra de ouro em cutting:** se o sono cair abaixo de **6,5 h/noite** por ≥3 dias seguidos (ou $\text{FC}_{\text{repouso}}$ subir +5 bpm), **não cortar mais calorias** — priorizar ajuste de sono/recuperação primeiro.
 - **Ref:** Nedeltcheva AV et al. Insufficient sleep undermines dietary efforts to reduce adiposity. *Ann Intern Med*. 2010;153(7):435-441. [DOI:10.7326/0003-4819-153-7-201010050-00006](https://doi.org/10.7326/0003-4819-153-7-201010050-00006)
 
+### 8.2 Uma noite sem dormir e síntese proteica (Lamon et al., 2021)
+- **Força:** baixa–moderada. ECR cruzado pequeno (n=13, 7 homens e 6 mulheres), desfecho agudo.
+- **Achado:** uma noite de privação total de sono reduziu a **síntese proteica muscular pós-refeição em 18%**, subiu o **cortisol 21%** e baixou a **testosterona 24%** no dia seguinte. Marcadores de degradação muscular não mudaram.
+- **Uso na skill:**
+  - Mecanismo que ajuda a explicar §8.1: sono ruim deixa o músculo "resistente" à proteína.
+  - Depois de noite muito ruim: manter a proteína do dia, não compensar com volume extra e preferir sessão mais leve (`2–3 RIR`).
+  - É efeito agudo de privação **total**. Não extrapolar números para uma noite de 6 h.
+- **Ref:** Lamon S et al. The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment. *Physiol Rep*. 2021;9(1):e14660. [DOI:10.14814/phy2.14660](https://doi.org/10.14814/phy2.14660)
+
 ---
 
 ## 9. Refeed e Diet Break em cutting prolongado

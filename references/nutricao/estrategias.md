@@ -24,6 +24,10 @@ Números de taxa e proteína: `evidencia.md`. Cálculo: `calculo-macros.md`.
 ## 4. Recomposição
 - Manutenção ou déficit leve (−5 a −10 %), proteína ≥2,0 g/kg, progressão de carga como métrica principal.
 - Medir por circunferências, fotos e cargas — a balança pode ficar parada por semanas.
+- **Funciona também em treinados**, não só em iniciantes ou com sobrepeso (Barakat 2020). Quanto mais treinado e mais magro, menor o ritmo.
+- Base: musculação progressiva **≥3×/semana**, sono priorizado e acompanhamento de cargas e recuperação.
+- Proteína: os estudos com recomposição em treinados usaram ~2,0–3,4 g/kg. A revisão sugere **2,6–3,5 g/kg de massa magra** como faixa que pode ajudar; na prática, ≥2,0 g/kg de peso já cobre a maioria. Não passar disso à custa de carboidrato do treino.
+- Ref: Barakat C et al. Body Recomposition: Can Trained Individuals Build Muscle and Lose Fat at the Same Time? *Strength Cond J*. 2020;42(5):7-21. [DOI:10.1519/SSC.0000000000000584](https://doi.org/10.1519/SSC.0000000000000584). Revisão narrativa, estudos heterogêneos.
 
 ## 5. Quando trocar de estratégia
 Revisar a cada 4 semanas (calibração em `calculo-macros.md` §5):

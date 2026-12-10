@@ -87,8 +87,21 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Uso na skill:**
   - Compostos pesados (agachamento, deadlift, supino, remada): **2–3 min**.
   - Compostos leves + isoladores de músculos grandes: **90 s – 2 min**.
-  - Isoladores pequenos (bíceps, panturrilha, lateral): **60–90 s**.
+  - Isoladores pequenos (bíceps, panturrilha, lateral): **~90 s** (60 s só se faltar tempo, ver §3.2).
 - **Ref:** Schoenfeld BJ et al. Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men. *J Strength Cond Res*. 2016;30(7):1805-12. [DOI:10.1519/JSC.0000000000001272](https://doi.org/10.1519/JSC.0000000000001272)
+
+### 3.2 Singer et al., 2024 — meta-análise bayesiana de descanso e hipertrofia
+- **Força:** moderada–baixa. 9 ECRs, 19 medidas, heterogeneidade alta.
+- **Achado:**
+  - Hipertrofia acontece com qualquer descanso. Há **pequena vantagem para >60 s** (braço SMD 0.13, coxa 0.17 a favor do descanso maior, intervalos cruzando zero), provavelmente porque descanso curto derruba o volume de carga.
+  - **Acima de ~90 s não apareceu ganho extra** de hipertrofia.
+  - Treinar até a falha ou não **não mudou** essa relação.
+  - Contradiz a recomendação clássica da NSCA de 30–90 s para hipertrofia.
+- **Uso na skill:**
+  - Piso de **≥90 s** em quase tudo. Não usar descanso curto como "técnica de hipertrofia".
+  - Os 2–3 min nos compostos pesados (§3.1) continuam valendo para manter reps e carga, não por haver mais hipertrofia depois de 90 s.
+  - Se o tempo de treino for o gargalo, encurtar descanso de isolador para 60–90 s é aceitável. Melhor do que cortar séries.
+- **Ref:** Singer A et al. Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy. *Front Sports Act Living*. 2024;6:1429789. [DOI:10.3389/fspor.2024.1429789](https://doi.org/10.3389/fspor.2024.1429789)
 
 ---
 
@@ -146,6 +159,7 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Força:** baixa–moderada. Revisões sistemáticas e meta-análises (McNulty KL et al., 2020, *Sports Medicine*, [DOI:10.1007/s40279-020-01319-3](https://doi.org/10.1007/s40279-020-01319-3)).
 - **Achado:**
   - McNulty 2020 (78 estudos, 51 na meta-análise pareada): performance **trivialmente menor na fase folicular inicial** (ES −0.06, CrI −0.16 a 0.04); maior diferença folicular inicial vs folicular tardia (ES −0.14). Qualidade da evidência **baixa** e alta heterogeneidade. Os autores dizem que **não dá para fazer diretriz geral por fase**, e recomendam abordagem individual.
+  - Colenso-Semple 2023 (umbrella review de revisões sistemáticas): achados muito variáveis e métodos fracos para confirmar a fase do ciclo. Conclusão dos autores: é **prematuro** dizer que a fase do ciclo muda de forma relevante a força aguda ou a hipertrofia/força a longo prazo. Ref: Colenso-Semple LM et al. *Front Sports Act Living*. 2023;5:1054542. [DOI:10.3389/fspor.2023.1054542](https://doi.org/10.3389/fspor.2023.1054542)
   - Anticoncepcional oral: efeito médio sobre performance ≈ trivial (Elliott-Sale KJ et al., 2020, *Sports Med* 50:1785-1812, [DOI:10.1007/s40279-020-01317-5](https://doi.org/10.1007/s40279-020-01317-5)).
   - Sintomas (fadiga, retenção hídrica, cólica) variam muito de pessoa para pessoa, e é isso que deve guiar o ajuste.
 - **Uso na skill:** **não periodizar o treino por fase** (não há base para "treino pesado só na folicular"). Registrar fase do ciclo quando a pessoa quiser; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.

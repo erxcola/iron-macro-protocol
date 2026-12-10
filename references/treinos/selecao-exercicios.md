@@ -44,11 +44,56 @@ Posições próximas no ranking quase empatam. O que manda é volume e progress�
 | Quadríceps (vastos) | **leg press / hack / agachamento profundo** | búlgaro | — | meio agachamento | A | Burke 2024: o leg press cresceu ~3× mais o vasto lateral que a extensora; Kubo 2019: agachamento completo > meio |
 | Quadríceps (reto femoral) | **cadeira extensora** | — | — | só composto | A | Burke 2024: a extensora cresceu ~2× mais o reto femoral que o leg press |
 | Posteriores de coxa | **flexora sentada** (quadril flexionado) | stiff / RDL | flexora deitada | só flexora deitada | A | Maeo 2021: sentada +14% vs deitada +9% no volume total. Frouin 2024: o crescimento entre as cabeças varia de pessoa para pessoa, então combine flexão de joelho e extensão de quadril |
-| Glúteo máximo | **hip thrust ≈ agachamento profundo** (empate) | búlgaro, RDL | abdução (glúteo médio) | só abdução ou hip thrust curto | A | Plotkin 2023 e Krause Neto 2025 (meta-análise): os dois crescem o glúteo igual; o agachamento ainda cresce quadríceps e adutores, ou seja, rende mais por série |
+| Glúteo máximo | **hip thrust ≈ agachamento profundo** (empate) + **abdução** (parte de cima) | búlgaro, RDL | extensão de quadril no cabo | só abdução ou hip thrust curto | A | Plotkin 2023 e Krause Neto 2025 (meta-análise): os dois crescem o glúteo igual; o agachamento ainda cresce quadríceps e adutores, ou seja, rende mais por série. Attarieh 2026 (ressonância): a extensão cresce mais a parte de baixo; a abdução, a parte de cima (ver "Maximizar volume") |
 | Panturrilha | **em pé** com pausa no alongamento | leg press "toe press" com joelho esticado | sentada | só sentada | A | Kinoshita 2023: gastrocnêmio +9–12% em pé vs ~1–2% sentada; sóleo cresceu **igual** nas duas |
 | Abdômen | **abdominal (crunch) com carga** no cabo, flexão completa da coluna | elevação de pernas | prancha (estabilidade) | só prancha, ou contar com agachamento/terra | C | Sem ensaio de hipertrofia comparando exercícios. Gomirato 2023 (ultrassom + EMG agudos): o crunch engrossou o reto abdominal ~36% mais que a elevação de pernas. Agachamento e terra ativam pouco o reto abdominal |
 
 **Por que o ranking prioriza alongar o músculo, mas sem exagero.** A meta-análise de Varovic et al. 2025 (12 estudos) mostra que treinar em comprimento longo dá vantagem regional **trivial**: SMD ≈ 0,05–0,09, com todos os intervalos cruzando zero. A posição alongada desempata a escolha, mas não substitui volume e progressão.
+
+## Maximizar volume por região (peito, glúteo, deltoides, costas, abdômen)
+
+Regra geral: o volume visual vem de **séries duras suficientes + progressão de carga + ROM completa + gordura baixa o bastante para aparecer**. A escolha do exercício ajusta *onde* cresce; raramente muda *quanto*.
+
+### Peito (aspecto "cheio" e porção esternocostal)
+
+- **A esternocostal (meio/baixo) é a maior parte do peitoral** e cresce com qualquer supino reto, crucifixo ou peck-deck:
+  - Pinto 2025 (ultrassom, 12 sem, destreinados): o peck-deck cresceu clavicular ~17–18% e esternocostal ~21%. **1 série rendeu igual a 3**, e não houve crescimento regional preferencial.
+  - Dell'Avanzi 2026: supino com halter ≈ crucifixo com halter nas 3 regiões.
+  - Fitas 2026: o peitoral cresceu igual nas regiões distal, média e proximal com treino por velocidade ou por percentual.
+- **Porção clavicular ("peito de cima", que dá o aspecto cheio perto da clavícula):** supino inclinado 30–45° (Chaves 2020). É a única região com sinal de crescimento preferencial.
+- **Para enfatizar a esternocostal baixa** (grau C, só EMG/biomecânica): pegada mais aberta (150–200% da largura biacromial; **não passar de 200%**, risco no ombro), supino reto ou declinado leve, crossover de cima para baixo e paralelas com tronco inclinado à frente. Não existe ensaio de hipertrofia declinado vs reto.
+- **Receita prática:** 1 inclinado + 1 reto (barra ou halter) + 1 isolador (peck-deck/crossover) com descida completa, 10–20 séries/semana somadas.
+
+### Glúteo
+
+- Attarieh 2026 (ressonância, 10 sem, 1 perna de cada lado, ~10 séries/sem, 8–12RM):
+  - **extensão de quadril** no cabo cresceu mais o glúteo máximo total (**9% vs 5%**), sobretudo a parte de **baixo** (proximal 5%, média 8%, distal 14%);
+  - **abdução** cresceu a parte de **cima** do glúteo máximo (proximal 10%, média 4%, distal 1%) e um pouco o médio + mínimo (4%).
+  - Para "glúteo redondo", combine os dois padrões. Primeira evidência direta de que o exercício muda a região que cresce.
+- Kassiano 2024 (ultrassom, mulheres destreinadas): acrescentar hip thrust a leg press + stiff deu **+9,3% vs +6,0%** de espessura do glúteo máximo.
+- Hip thrust ≈ agachamento profundo no glúteo como um todo (Plotkin 2023; Barbalho 2020 em mulheres treinadas: ganhos parecidos). Agachamento completo > meio (Kubo 2019).
+- **Receita prática:** hip thrust **ou** agachamento profundo + RDL/búlgaro + abdução (máquina/cabo), 10–20 séries/semana.
+
+### Deltoides (ombro "largo")
+
+- A largura vem do **deltoide lateral**: a elevação lateral é a ferramenta principal (cabo ≈ halter, Larsen 2025). Jones 2025 (preprint): o deltoide lateral cresceu ~18–20%, sem diferença entre viés alongado e encurtado.
+- O desenvolvimento trabalha mais o **anterior** (EMG), que já recebe muito estímulo de supinos. Coratella 2020 (EMG): variações da elevação lateral mudam pouco o lateral.
+- O posterior dá profundidade lateral e "3D": crucifixo invertido (Jones 2025).
+- Não há ensaio de hipertrofia desenvolvimento vs elevação lateral (grau C).
+- **Receita prática:** elevação lateral 2–3×/semana (dá para fazer muitas séries, baixo custo de recuperação) + crucifixo invertido; o desenvolvimento é opcional se já há supino.
+
+### Costas (largura e espessura)
+
+- Sem ensaio de hipertrofia puxada vs remada nem de crescimento regional do latíssimo (NCT07360236 em andamento). Paoli 2016 mostrou hipertrofia de fibras do latíssimo com programa de puxada + remada (sem grupo controle).
+- EMG (Di Fonza 2026): a largura da pegada muda pouco a ativação do latíssimo.
+- **Receita prática:** 1 puxada vertical (barra fixa/puxada) + 1 remada, ROM completa com alongamento no topo, 10–20 séries/semana. Pegada é preferência e conforto.
+
+### Abdômen
+
+- Não há ensaio de hipertrofia do reto abdominal com exercício (grau C). O dado mais forte é agudo: o crunch engrossa o reto ~36% mais que a elevação de pernas (Gomirato 2023).
+- Agachamento e terra não substituem o treino direto.
+- **Receita prática:** crunch com carga (cabo/máquina), 8–15 reps, flexão completa da coluna, progressão de carga.
+- **Visibilidade depende do % de gordura**, e não existe redução localizada: o déficit calórico é que "mostra" o abdômen.
 
 ## Trocas rápidas (quando a auditoria acusar)
 
@@ -88,4 +133,12 @@ Posições próximas no ranking quase empatam. O que manda é volume e progress�
 - Nunes JP et al. 2020, *IJERPH* — rosca Scott no cabo vs barra (perfil de resistência) ([10.3390/ijerph17165859](https://doi.org/10.3390/ijerph17165859)).
 - Jones et al. 2025, SportRxiv (preprint) — viés de torque alongado vs encurtado com crucifixo invertido ([10.51224/srxiv.660](https://doi.org/10.51224/srxiv.660)).
 - Gomirato AP, Grenier SG 2023, *Int J Exerc Sci* — crunch vs elevação de pernas, ultrassom e EMG ([10.70252/bzwn2771](https://doi.org/10.70252/bzwn2771)).
+- Pinto MD et al. 2025, *J Strength Cond Res* — peck-deck 1 vs 3 séries, clavicular e esternocostal ([10.1519/JSC.0000000000005045](https://doi.org/10.1519/JSC.0000000000005045)).
+- Fitas A et al. 2026, *Eur J Appl Physiol* — treino por velocidade e morfologia do peitoral ([10.1007/s00421-026-06428-x](https://doi.org/10.1007/s00421-026-06428-x)).
+- Attarieh P et al. 2026, *J Strength Cond Res* — extensão vs abdução de quadril, hipertrofia regional do glúteo ([10.1519/JSC.0000000000005701](https://doi.org/10.1519/JSC.0000000000005701)).
+- Kassiano W et al. 2024, *Int J Strength Cond* 4(1) — acréscimo de hip thrust e glúteo máximo ([10.47206/ijsc.v4i1.284](https://doi.org/10.47206/ijsc.v4i1.284)).
+- Barbalho M et al. 2020, *Int J Sports Med* — agachamento vs hip thrust em mulheres treinadas ([10.1055/a-1082-1126](https://doi.org/10.1055/a-1082-1126)).
+- Coratella G et al. 2020, *IJERPH* — EMG de variações da elevação lateral ([10.3390/ijerph17176015](https://doi.org/10.3390/ijerph17176015)).
+- Paoli A et al. 2016, *Nutrients* — hipertrofia de fibras do latíssimo ([10.3390/nu8060331](https://doi.org/10.3390/nu8060331)).
+- Di Fonza et al. 2026, *J Funct Morphol Kinesiol* — revisão de EMG do latíssimo ([10.3390/jfmk11030315](https://doi.org/10.3390/jfmk11030315)).
 - Ensaio registrado NCT07360236 — puxada vs remada, ressonância, em andamento ([ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT07360236)).

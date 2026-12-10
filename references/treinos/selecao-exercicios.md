@@ -66,13 +66,26 @@ Regra geral: o volume visual vem de **séries duras suficientes + progressão de
 
 ### Glúteo
 
-- Attarieh 2026 (ressonância, 10 sem, 1 perna de cada lado, ~10 séries/sem, 8–12RM):
-  - **extensão de quadril** no cabo cresceu mais o glúteo máximo total (**9% vs 5%**), sobretudo a parte de **baixo** (proximal 5%, média 8%, distal 14%);
-  - **abdução** cresceu a parte de **cima** do glúteo máximo (proximal 10%, média 4%, distal 1%) e um pouco o médio + mínimo (4%).
-  - Para "glúteo redondo", combine os dois padrões. Primeira evidência direta de que o exercício muda a região que cresce.
-- Kassiano 2024 (ultrassom, mulheres destreinadas): acrescentar hip thrust a leg press + stiff deu **+9,3% vs +6,0%** de espessura do glúteo máximo.
-- Hip thrust ≈ agachamento profundo no glúteo como um todo (Plotkin 2023; Barbalho 2020 em mulheres treinadas: ganhos parecidos). Agachamento completo > meio (Kubo 2019).
-- **Receita prática:** hip thrust **ou** agachamento profundo + RDL/búlgaro + abdução (máquina/cabo), 10–20 séries/semana.
+Estudos de hipertrofia (dez/2026), do mais direto ao mais indireto:
+
+| Estudo | Desenho | Achado |
+|---|---|---|
+| Attarieh 2026 | Ressonância, 10 sem, extensão de quadril numa perna e abdução na outra, ~10 séries/sem, 8–12RM | **Extensão** cresceu mais o glúteo máximo total (**9% vs 5%**), sobretudo a parte de **baixo** (proximal 5%, média 8%, distal 14%). **Abdução** cresceu a parte de **cima** (proximal 10%, média 4%, distal 1%) e um pouco o médio + mínimo (4% vs 2%) |
+| Plotkin 2023 | Ressonância, 9 sem, destreinados, hip thrust × agachamento | Glúteo máximo cresceu igual nos dois; o agachamento cresceu mais o quadríceps. **Glúteo médio + mínimo quase não cresceu em nenhum.** A correção de out/2026 só mudou a declaração de conflito de interesse e o registro (feito depois); os dados continuam válidos |
+| Krause Neto 2025 | Meta-análise | Hip thrust ≈ agachamento para o glúteo máximo |
+| Kubo 2019 | Ressonância, 10 sem, agachamento completo × meio | Glúteo máximo **+6,7% vs +2,2%**; adutores +6,2% vs +2,7%. Descer fundo faz diferença |
+| Barbalho 2020 | 12 sem, mulheres treinadas, agachamento × hip thrust | Ganhos parecidos de glúteo |
+| Kassiano 2024 | Ultrassom, mulheres destreinadas | Acrescentar hip thrust a leg press + stiff: **+9,3% vs +6,0%** de espessura do glúteo máximo |
+| Bartolomei 2025 | Ultrassom, 6 sem, treinados, exercícios horizontais (hip thrust) × verticais (agachamento) | Glúteo engrossou igual; cada grupo ficou mais forte no próprio exercício |
+| Wei 2023 | Ultrassom, 6 sem, mulheres sedentárias, peso do corpo progressivo × agachamento com barra | Glúteo cresceu igual: para iniciante, até o peso do corpo com progressão funciona |
+| Koch 2022 | Ressonância, pacientes com dor na virilha | Fortalecimento com abdução aumentou o volume do glúteo médio (população clínica) |
+
+O que isso significa na prática:
+- **Glúteo máximo:** um exercício de extensão de quadril pesado com amplitude grande (agachamento profundo **ou** hip thrust) é a base. Os dois empatam, mas o agachamento ainda treina quadríceps e adutores.
+- **Glúteo médio/mínimo e a parte de cima do máximo:** só crescem bem com **abdução** direta. Hip thrust e agachamento quase não pegam o médio (Plotkin 2023, Attarieh 2026).
+- **Para "glúteo redondo":** combine extensão (parte de baixo) e abdução (parte de cima). É a primeira evidência direta de que o exercício escolhido muda a região que cresce.
+- **Stiff/RDL, búlgaro e afundo:** não há ensaio de hipertrofia do glúteo com eles isolados; entram como complemento (grau C para o glúteo).
+- **Receita prática:** agachamento profundo **ou** hip thrust + abdução (máquina/cabo) + RDL/búlgaro, 10–20 séries/semana para o glúteo.
 
 ### Deltoides (ombro "largo")
 
@@ -155,6 +168,11 @@ O que existe de estudo, do mais forte ao mais fraco (dez/2026):
 - Fitas A et al. 2026, *Eur J Appl Physiol* — treino por velocidade e morfologia do peitoral ([10.1007/s00421-026-06428-x](https://doi.org/10.1007/s00421-026-06428-x)).
 - Attarieh P et al. 2026, *J Strength Cond Res* — extensão vs abdução de quadril, hipertrofia regional do glúteo ([10.1519/JSC.0000000000005701](https://doi.org/10.1519/JSC.0000000000005701)).
 - Kassiano W et al. 2024, *Int J Strength Cond* 4(1) — acréscimo de hip thrust e glúteo máximo ([10.47206/ijsc.v4i1.284](https://doi.org/10.47206/ijsc.v4i1.284)).
+- Kubo K et al. 2019, *Eur J Appl Physiol* — agachamento completo vs meio, volume por ressonância ([10.1007/s00421-019-04181-y](https://doi.org/10.1007/s00421-019-04181-y)).
+- Bartolomei S et al. 2025, *J Sports Med Phys Fitness* — exercícios horizontais vs verticais ([10.23736/S0022-4707.24.16218-4](https://doi.org/10.23736/S0022-4707.24.16218-4)).
+- Wei W et al. 2023, *Sci Rep* — peso do corpo progressivo vs agachamento com barra em mulheres ([10.1038/s41598-023-40319-x](https://doi.org/10.1038/s41598-023-40319-x)).
+- Koch K et al. 2022, *J Orthop Res* — volume do glúteo médio após fortalecimento ([10.1002/jor.25158](https://doi.org/10.1002/jor.25158)).
+- Plotkin DL et al. 2026, *Front Physiol* — correção (conflito de interesse e registro retroativo NCT07760220; dados inalterados) ([10.3389/fphys.2026.1987823](https://doi.org/10.3389/fphys.2026.1987823)).
 - Barbalho M et al. 2020, *Int J Sports Med* — agachamento vs hip thrust em mulheres treinadas ([10.1055/a-1082-1126](https://doi.org/10.1055/a-1082-1126)).
 - Coratella G et al. 2020, *IJERPH* — EMG de variações da elevação lateral ([10.3390/ijerph17176015](https://doi.org/10.3390/ijerph17176015)).
 - Paoli A et al. 2016, *Nutrients* — hipertrofia de fibras do latíssimo ([10.3390/nu8060331](https://doi.org/10.3390/nu8060331)).

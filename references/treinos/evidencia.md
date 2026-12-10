@@ -144,8 +144,11 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 
 ### 5.4 Autoregulação Feminina (Fases do Ciclo Menstrual)
 - **Força:** baixa–moderada. Revisões sistemáticas e meta-análises (McNulty KL et al., 2020, *Sports Medicine*, [DOI:10.1007/s40279-020-01319-3](https://doi.org/10.1007/s40279-020-01319-3)).
-- **Achado:** diferenças médias de performance entre fases são triviais em média populacional, mas variam individualmente (fadiga percebida, retenção hídrica e desconforto na fase lútea tardia/menstrual inicial).
-- **Uso na skill:** registrar fase do ciclo quando desejado; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.
+- **Achado:**
+  - McNulty 2020 (78 estudos, 51 na meta-análise pareada): performance **trivialmente menor na fase folicular inicial** (ES −0.06, CrI −0.16 a 0.04); maior diferença folicular inicial vs folicular tardia (ES −0.14). Qualidade da evidência **baixa** e alta heterogeneidade. Os autores dizem que **não dá para fazer diretriz geral por fase**, e recomendam abordagem individual.
+  - Anticoncepcional oral: efeito médio sobre performance ≈ trivial (Elliott-Sale KJ et al., 2020, *Sports Med* 50:1785-1812, [DOI:10.1007/s40279-020-01317-5](https://doi.org/10.1007/s40279-020-01317-5)).
+  - Sintomas (fadiga, retenção hídrica, cólica) variam muito de pessoa para pessoa, e é isso que deve guiar o ajuste.
+- **Uso na skill:** **não periodizar o treino por fase** (não há base para "treino pesado só na folicular"). Registrar fase do ciclo quando a pessoa quiser; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.
 
 ### 5.5 Seleção de Exercícios, Hipertrofia Regional & Anti-Redundância
 - **Força:** moderada–forte. ECRs comparando variação vs exercício fixo e revisão sistemática específica.
@@ -207,6 +210,28 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Revisão narrativa:** a maioria dos estudos favorece aquecer, de preferência com carga mais alta e poucas repetições (Neves et al. 2021, IntechOpen, doi:10.5772/intechopen.96075). Um questionário mostra que ~95 % aquecem, mas só ~17 % re-aquecem (Neves et al. 2025, *Open Sports Sci J* 18); é só descritivo e não serve de evidência de eficácia.
 - **Uso:** regra de `progressao.md` §5 e INFO de aquecimento na `auditoria_treino.py`.
 
+## 6d. Tendinopatia de Aquiles — carga em vez de repouso
+
+- **Força:** moderada. ECRs pequenos + network MA + guideline clínico (JOSPT 2024).
+- **Achados:**
+  - **Silbernagel 2007** (ECR, n=38): seguir treinando/correndo guiado por **modelo de monitoramento de dor** deu resultado igual a parar a atividade. Regras do modelo:
+    1. Dor **durante** a atividade até **5/10** é aceitável (0–2 seguro, 3–5 aceitável, >5 alto risco).
+    2. Dor/rigidez **depois** precisa voltar ao basal **até a manhã seguinte**.
+    3. Dor/rigidez **não pode piorar de semana a semana**.
+    - Ref: Silbernagel KG et al. *Am J Sports Med* 2007;35(6):897-906. [DOI:10.1177/0363546506298279](https://doi.org/10.1177/0363546506298279)
+  - **Beyer 2015** (ECR, n=58, 12 sem, tendinopatia de porção média): **Heavy Slow Resistance (HSR)** = excêntrico de Alfredson em função, dor, espessura do tendão e neovascularização, mantido em 52 sem. Adesão maior no HSR (92% vs 78%). HSR: 3×/sem, 3 s subida + 3 s descida, carga progressiva de ~15RM até 6RM.
+    - Ref: Beyer R et al. *Am J Sports Med* 2015;43(7):1704-1711. [DOI:10.1177/0363546515584760](https://doi.org/10.1177/0363546515584760)
+  - **van der Vlist 2021** (network MA): sem diferença clinicamente relevante entre protocolos de carga (excêntrico, HSR, combinados). Certeza baixa. O que importa é **carregar progressivamente**, não o protocolo exato.
+    - Ref: van der Vlist AC et al. *Br J Sports Med* 2021;55(5):249-256. [DOI:10.1136/bjsports-2019-101872](https://doi.org/10.1136/bjsports-2019-101872)
+  - **Chimenti 2024** (CPG JOSPT): exercício de carga é a intervenção de primeira linha. Educação sobre dor e carga junto.
+    - Ref: Chimenti RL et al. *J Orthop Sports Phys Ther* 2024;54(12):CPG1-CPG32. [DOI:10.2519/jospt.2024.0302](https://doi.org/10.2519/jospt.2024.0302)
+- **Uso na skill (pessoa com tendinite no tornozelo/Aquiles):**
+  - Não zerar panturrilha. Incluir elevação de panturrilha **sentada e em pé**, cadência 3 s/3 s, 3–4 séries, 2–3×/sem, subindo carga quando a dor obedecer às 3 regras acima.
+  - **Insercional** (dor no ponto onde o tendão encosta no calcanhar): fazer a elevação **do chão**, sem deixar o calcanhar descer abaixo do degrau (dorsiflexão profunda comprime a inserção).
+  - Trocas da tabela em `../biomecanica-comum.md` continuam valendo enquanto a dor passar de 5/10 ou piorar no dia seguinte.
+  - Pedir para a pessoa anotar dor 0–10 durante e na manhã seguinte. Piorou 2 semanas seguidas → reduzir carga e indicar fisioterapeuta.
+  - Fora do escopo: diagnóstico, dor aguda forte, inchaço/ruptura suspeita → encaminhar.
+
 ## 7. Cardio, Treino Concorrente e Longevidade
 
 ### 7.1 Treino concorrente (Schumann et al., 2022)
@@ -215,7 +240,14 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Cardio combinado com musculação **não prejudica hipertrofia muscular global** (SMD ≈ -0.01) nem **força máxima** (SMD ≈ -0.06).
   - **Potência/força explosiva** sofre atenuação moderada (SMD ≈ -0.28), especialmente quando aeróbio e força ocorrem na mesma sessão.
   - Em nível celular/fibra, há pequeno efeito atenuador quando o volume/impacto aeróbio é alto.
-- **Uso na skill:** priorizar baixo impacto (bike, caminhada inclinada, elíptico), separar cardio de treino pesado de pernas por **≥4–6h** (ou dias alternados) e evitar HIIT antes de força/potência.
+  - Na mesma sessão a perda de força explosiva foi maior (p=0.043) do que com sessões separadas por ≥3 h. Modalidade (bike vs corrida), frequência, nível de treino e idade **não** moderaram o efeito nessa MA.
+  - Wilson 2012 (MA mais antiga): **corrida** atrapalhou hipertrofia e força mais do que **bike** ([DOI:10.1519/JSC.0b013e31823a3e2d](https://doi.org/10.1519/JSC.0b013e31823a3e2d)). Schumann 2022 não reproduziu essa diferença, mas bike segue sendo a escolha de menor impacto articular.
+  - Eddens 2018: na mesma sessão, **força antes do aeróbio** deu mais ganho de força de membros inferiores; hipertrofia igual ([DOI:10.1007/s40279-017-0784-1](https://doi.org/10.1007/s40279-017-0784-1)).
+  - Petré 2021: em treinados, o concorrente atenuou ganho de 1RM de membros inferiores, principalmente com aeróbio e força na mesma sessão ([DOI:10.1007/s40279-021-01426-9](https://doi.org/10.1007/s40279-021-01426-9)).
+- **Uso na skill:**
+  - Para hipertrofia e força máxima, cardio moderado **não é inimigo**. Não cortar cardio por medo de "perder músculo".
+  - Se for na mesma sessão: **musculação primeiro, cardio depois**. Se der, separar por **≥3–6 h** ou fazer em dias diferentes, principalmente para quem treina potência/salto ou é treinado avançado.
+  - Priorizar baixo impacto (bike, caminhada inclinada, elíptico) e evitar HIIT de pernas antes de treino pesado de pernas.
 - **Refs:**
   - Schumann M et al. Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(3). [DOI:10.1007/s40279-021-01587-7](https://doi.org/10.1007/s40279-021-01587-7)
   - Schumann M et al. The Effects of Concurrent Aerobic and Strength Training on Muscle Fiber Hypertrophy: A Systematic Review and Meta-Analysis. *Sports Medicine*. 2022;52(10). [DOI:10.1007/s40279-022-01688-x](https://doi.org/10.1007/s40279-022-01688-x)

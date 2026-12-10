@@ -140,6 +140,8 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Manter carga até atingir o teto da faixa em todos os sets com 1–2 RIR.
   - Subir carga (2–5% em compostos, 2.5–5 kg em compostos pesados, 1–2.5 kg em isoladores), voltar ao piso da faixa, recomeçar.
 - **Uso na skill:** padrão para iniciante e intermediário. Avançado precisa de blocos ondulatórios e deload.
+- **Evidência direta (Plotkin et al., 2022):** ECR, 43 treinados (≥1 ano), 8 sem, 4 exercícios de perna, 4 séries, 2×/sem. Subir carga com reps fixas vs subir reps com carga fixa deu **resultado praticamente igual**: reto femoral levemente a favor de reps (2,8 mm, IC90% −0,5 a 5,8), força (1RM) levemente a favor de carga (2,0 kg, IC −2,4 a 7,8), resto <1 mm / <1%. Sustenta a progressão dupla: somar reps **é** sobrecarga progressiva, útil quando o salto de anilha/halter é grande demais (isoladores, mulheres com cargas baixas).
+  - Ref: Plotkin D, Coleman M, Van Every D, et al. Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations. *PeerJ*. 2022;10:e14142. [DOI:10.7717/peerj.14142](https://doi.org/10.7717/peerj.14142)
 
 ### 5.2 Deload
 - **Força:** moderada. Prática consolidada + evidência sobre overreaching.
@@ -204,12 +206,14 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Parcial em **comprimento longo** vs ROM completa, hipertrofia: SMD −0,28 a favor da parcial, mas **IC −0,81 a 0,16 cruza o zero** (subgrupo exploratório, poucos estudos). Parcial em **comprimento curto**: 0,08 a favor da completa.
   - **Especificidade:** a força cresce mais na amplitude treinada (SMD 0,32 quando o teste se parecia com o treino de ROM completa).
   - Sem diferença clara entre membros superiores e inferiores.
-- **Achado (ECR 2025):** parciais alongadas ≈ ROM completa em treinados (hipertrofia e força).
+- **Achado (ECR 2025):** 30 treinados, 8 sem, membros superiores, desenho intra-participante (um braço parcial alongada, outro ROM completa), 4 exercícios × 4 séries, 2×/sem. Espessura de flexores e extensores do cotovelo e 10RM no pulldown **iguais**; Bayes factors 0,16–0,3 = suporte moderado para "sem diferença". É o resultado do protocolo OSF 86v2h, financiado por Jeff Nippard (coautor).
 - **Conclusão prática:** ROM completa é o padrão. Parcial alongada é alternativa equivalente (variação, preferência, lesão que limita o fim da amplitude), **não** uma vantagem comprovada. O que evitar é parcial **encurtada** como estratégia principal.
 - **Uso na skill:** priorizar exercícios que carregam o músculo em posição alongada (ex.: *rosca Scott* ou rosca no cabo com braço atrás do corpo (ver §6.2), *overhead triceps extension*, *seated leg curl*, agachamento profundo/leg press com boa flexão de joelho, crucifixo/supino com alongamento controlado).
 - **Refs:**
   - Wolf M, Androulakis-Korakakis P, Fisher JP, Schoenfeld BJ, Steele J. Partial Vs Full Range of Motion Resistance Training: A Systematic Review and Meta-Analysis. *Int J Strength Cond*. 2023;3(1). [DOI:10.47206/ijsc.v3i1.182](https://doi.org/10.47206/ijsc.v3i1.182)
-  - Wolf M et al. Lengthened partial repetitions elicit similar muscular adaptations as full range of motion repetitions during resistance training in trained individuals. *PeerJ*. 2025. [DOI:10.7717/peerj.18904](https://doi.org/10.7717/peerj.18904)
+  - Wolf M, Androulakis Korakakis P, Piñero A, et al. Lengthened partial repetitions elicit similar muscular adaptations as full range of motion repetitions during resistance training in trained individuals. *PeerJ*. 2025;13:e18904. [DOI:10.7717/peerj.18904](https://doi.org/10.7717/peerj.18904)
+  - Pedrosa GF, Lima FV, Schoenfeld BJ, et al. Partial range of motion training elicits favorable improvements in muscular adaptations when carried out at long muscle lengths. *Eur J Sport Sci*. 2022;22(8):1250-1260. [DOI:10.1080/17461391.2021.1927199](https://doi.org/10.1080/17461391.2021.1927199)
+- **Pedrosa 2022 (cadeira extensora, 45 mulheres não treinadas):** parcial **inicial** (100°→65° de flexão, quadríceps alongado) cresceu mais que ROM completa (100°→30°) e que parcial final nas regiões 50–70% do fêmur (reto femoral e vasto lateral). Parcial **final** (encurtada) ficou igual ao controle em 60–70%. Força: cada grupo ganhou mais na amplitude treinada; alternar as duas parciais deu ganho de 1RM igual em todas as amplitudes. Limite: iniciantes, amostra pequena por grupo. Na prática: na cadeira extensora, não cortar a parte de cima (joelho bem dobrado); se for fazer parcial, que seja essa.
 
 ### 6.2 Zabaleta-Korta et al., 2023 — perfil de resistência e hipertrofia regional (mulheres)
 - **Força:** baixa. ECR pequeno (38 mulheres treinadas recreacionalmente, 9 sem, 4×12 até a falha, 3×/sem), abaixo do poder estatístico calculado (precisava de 49) e com 6 desistências no grupo da rosca inclinada.
@@ -314,7 +318,7 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 - Boutagy & McKean 2026 (frequência) ainda é preprint; conferir a versão revisada em *Communications in Kinesiology* quando sair.
 - Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada): até aqui ≈ ROM completa, não superior (§6.1).
 - Protocolos pré-registrados no OSF ainda **sem resultado incorporado** (conferir publicação antes de citar):
-  - 86v2h (2024): ROM completa vs parcial alongada em membros superiores, morfologia e força. Financiado por um influenciador de treino; ler com atenção a conflito de interesse.
+  - ~~86v2h (2024)~~ **publicado** como Wolf 2025 *PeerJ* (§6.1): parcial alongada ≈ ROM completa.
   - mwzc4 (2021): série de 3 estudos sobre ROM, hipertrofia e força.
   - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais.
   - 4w92y (2026): mecanismos seletivos e dose-resposta da fadiga aguda (queda de força vs velocidade).

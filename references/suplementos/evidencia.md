@@ -22,6 +22,8 @@ Convenção: **forte / moderada / fraca**. Se força = fraca, a skill **não** r
   - **Atleta pesado (>100 kg) ou urgência de saturação:** opção de loading de 20 g/dia × 7 dias, depois 5 g/dia.
   - **Sem recomendação de marca específica** — monoidratado puro (Creapure selo é bom indicador, mas qualquer monoidratado USP serve).
 - **Ref:** Antonio J, Candow DG, Forbes SC, et al. Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show? *J Int Soc Sports Nutr*. 2021;18:13 (release update ISSN fev 2025). [DOI:10.1186/s12970-021-00412-w](https://doi.org/10.1186/s12970-021-00412-w)
+- **Mulheres (Smith-Ryan et al., 2021):** revisão narrativa. Mulheres têm estoques de creatina 70–80% menores; na pré-menopausa a suplementação melhora força e desempenho; na pós-menopausa, doses altas (0,3 g/kg/dia) + treino resistido mostram ganho de músculo/função e efeito favorável em osso; sinais de benefício em humor e cognição. Para mulher treinando: mesma regra (3–5 g/dia, sem loading obrigatório). Retenção de água inicial é intramuscular; avisar para não confundir com ganho de gordura na balança.
+  - Ref: Smith-Ryan AE, Cabre HE, Eckerson JM, Candow DG. Creatine Supplementation in Women's Health: A Lifespan Perspective. *Nutrients*. 2021;13(3):877. [DOI:10.3390/nu13030877](https://doi.org/10.3390/nu13030877)
 - Posição ISSN original: Kreider RB et al. *J Int Soc Sports Nutr*. 2017;14:18. [DOI:10.1186/s12970-017-0173-z](https://doi.org/10.1186/s12970-017-0173-z)
 
 ---

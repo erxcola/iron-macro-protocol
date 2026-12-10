@@ -31,6 +31,7 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Primeiro fixar as séries semanais por músculo, depois dividir.
   - Até 12 séries/semana por músculo: 1× ou 2× tanto faz.
   - Acima de ~10 séries por músculo numa só sessão, dividir em 2–3× por **prática** (qualidade das últimas séries, duração do treino), não porque a frequência em si faça crescer mais.
+- **Reanálise (Boutagy & McKean, SportRxiv 2026):** com os dados de Pelland 2026 (220 efeitos, 35 ECRs, 926 pessoas), o volume semanal previu hipertrofia (b = 0,177 por ln de série; IC95 0,084–0,270), e **dividir o mesmo volume em mais sessões não acrescentou nada** (−0,049; IC95 −0,165 a 0,067; nos ensaios com volume igualado, 0,016). Para força houve sinal nominal a favor de dividir (0,161; IC 0,030–0,292), que some dentro dos estudos (0,074; IC −0,014 a 0,162). Amostra majoritariamente masculina, 1–4 sessões por músculo, até ~12 séries por sessão. Preprint. Ref: Boutagy AG, McKean M. Weekly volume, not its division into sessions, predicts hypertrophy: a re-analysis of a published dose-response dataset. *SportRxiv*. 2026. [DOI:10.51224/sportrxiv.1100](https://doi.org/10.51224/sportrxiv.1100)
 - **Ref:** Boutagy AG, McKean M. Resistance Training Frequency and Muscle Hypertrophy: A Systematic Review and Meta-Analysis of Volume-Equated Trials. *medRxiv* preprint v4, nov 2026. [DOI:10.64898/2026.10.07.26365015](https://doi.org/10.64898/2026.10.07.26365015)
 
 ### 1.3 Schoenfeld, Ogborn & Krieger (2017) — meta-análise clássica de volume
@@ -47,6 +48,12 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Força:** forte. Network meta-análise de **192 estudos** publicada no *British Journal of Sports Medicine*.
 - **Achado:** protocolos **multissérie** superam consistentemente série única para hipertrofia e força, e combinar carga moderada-alta com **2–3×/semana** entrega o melhor equilíbrio prático entre adaptação e aderência.
 - **Ref:** Currier BS et al. Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis. *Br J Sports Med*. 2023;57(18):1211-1220. [DOI:10.1136/bjsports-2023-106807](https://doi.org/10.1136/bjsports-2023-106807)
+
+### 1.6 Steele et al. (2026) — 9 vs 36 séries fracionárias em treinados (contraponto)
+- **Força:** fraca–moderada. ECR multicêntrico pré-registrado (22 locais), 120 treinados randomizados, 87 terminaram, 12 semanas. Hipertrofia estimada por circunferência menos dobra cutânea (medida grosseira). **Preprint.**
+- **Achado:** 9 e 36 séries fracionárias/semana deram resultado **equivalente** no braço e na coxa (diferença 0,023; IC90 −0,044 a 0,091; teste de equivalência p = 0,032). O ganho no tempo foi pequeno nos dois grupos (0,087).
+- **Uso na skill:** reforça que o retorno de volume alto em treinados é incerto e pequeno. Não muda o piso de ~10 séries (§1.1), mas justifica **não empurrar acima de ~20** quando recuperação, tempo ou adesão estão apertados.
+- **Ref:** Steele J, Gschneidner N, Carlson L, Fisher JP. A test of higher and lower fractional volumes of resistance training upon arm and thigh muscle area: A multi-site randomised trial. *SportRxiv*. 2026. [DOI:10.51224/sportrxiv.810](https://doi.org/10.51224/sportrxiv.810)
 
 ---
 
@@ -165,6 +172,7 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Colenso-Semple 2023 (umbrella review de revisões sistemáticas): achados muito variáveis e métodos fracos para confirmar a fase do ciclo. Conclusão dos autores: é **prematuro** dizer que a fase do ciclo muda de forma relevante a força aguda ou a hipertrofia/força a longo prazo. Ref: Colenso-Semple LM et al. *Front Sports Act Living*. 2023;5:1054542. [DOI:10.3389/fspor.2023.1054542](https://doi.org/10.3389/fspor.2023.1054542)
   - Anticoncepcional oral: efeito médio sobre performance ≈ trivial (Elliott-Sale KJ et al., 2020, *Sports Med* 50:1785-1812, [DOI:10.1007/s40279-020-01317-5](https://doi.org/10.1007/s40279-020-01317-5)).
   - Sintomas (fadiga, retenção hídrica, cólica) variam muito de pessoa para pessoa, e é isso que deve guiar o ajuste.
+- **Hipertrofia por sexo (Refalo et al., 2025):** revisão sistemática com meta-análise bayesiana de 29 estudos (18–45 anos). Ganho **absoluto** levemente maior em homens (SMD 0,19; HDI 0,11–0,28), puxado pelos membros superiores; nos inferiores não houve diferença. Ganho **relativo** (%) igual (+0,69 %; HDI −1,50 a 2,88). Experiência de treino não mudou isso. Conclusão: mulheres têm o mesmo potencial relativo de hipertrofia; usar o mesmo volume, intensidade e progressão. Ref: Refalo MC, Nuckols G, Galpin AJ, Gallagher IJ, Hamilton DL, Fyfe JJ. Sex differences in absolute and relative changes in muscle size following resistance training in healthy adults: a systematic review with Bayesian meta-analysis. *PeerJ*. 2025;13:e19042. [DOI:10.7717/peerj.19042](https://doi.org/10.7717/peerj.19042)
 - **Uso na skill:** **não periodizar o treino por fase** (não há base para "treino pesado só na folicular"). Registrar fase do ciclo quando a pessoa quiser; na janela de sintomas altos, priorizar **RIR conservador (`2–3 RIR`)**, manter proteína/sono e nunca interpretar oscilação hídrica aguda como ganho de gordura ou falha de dieta.
 
 ### 5.5 Seleção de Exercícios, Hipertrofia Regional & Anti-Redundância
@@ -316,7 +324,7 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 
 ## 9. Lacunas conhecidas / pendências
 
-- Boutagy & McKean 2026 (frequência) ainda é preprint; conferir a versão revisada em *Communications in Kinesiology* quando sair.
+- Boutagy & McKean 2026 (frequência, meta-análise e reanálise) e Steele 2026 (9 vs 36 séries) ainda são preprints; conferir as versões revisadas quando saírem.
 - Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada): até aqui ≈ ROM completa, não superior (§6.1).
 - Protocolos pré-registrados no OSF ainda **sem resultado incorporado** (conferir publicação antes de citar):
   - ~~86v2h (2024)~~ **publicado** como Wolf 2025 *PeerJ* (§6.1): parcial alongada ≈ ROM completa.

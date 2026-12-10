@@ -14,16 +14,20 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 - **Uso na skill:** piso prático é 1.6 g/kg/dia para hipertrofia em superávit; teto superior fica em 2.2 g/kg/dia salvo cenário específico (cutting agressivo — ver 1.3).
 - **Ref:** Morton RW, Murphy KT, McKellar SR, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. *Br J Sports Med*. 2018;52(6):376-384. [DOI:10.1136/bjsports-2017-097608](https://doi.org/10.1136/bjsports-2017-097608)
 
-### 1.2 Dose-resposta abaixo de 1.3 g/kg (Nunes et al., 2025 — reforço recente)
-- **Força:** moderada–forte. Dose-resposta pooled.
-- **Achado:** ganho de ~**0.39 kg de massa magra por cada 0.1 g/kg/dia adicional** até ~1.3 g/kg; acima disso a inclinação cai para ~0.12 kg por 0.1 g/kg/dia. Confirma que o retorno marginal despenca próximo do breakpoint de Morton.
-- **Uso na skill:** se o usuário está abaixo de 1.3 g/kg (comum em dieta ocidental típica), priorizar correção dessa faixa antes de brigar por decimais acima de 2.
-- **Ref:** veja [Maximizing Muscle Retention With Protein — Biolayne (Nunes 2025 cover)](https://biolayne.com/reps/issue-34/maximizing-muscle-retention-with-protein/) e checar o artigo primário Nunes et al. 2025 em *Advances in Nutrition* antes de citar como autoritativo.
+### 1.2 Dose-resposta de proteína (Steele et al., 2026 — atualização mais ampla)
+- **Força:** moderada no tamanho da base, **baixa a muito baixa** na certeza (GRADE). Revisão sistemática com meta-análise de dose-resposta bayesiana (média de modelos): 119 estudos, 95 com dados (254 braços, 4.931 pessoas), busca até set/2026. A maioria dos ensaios tinha algum ou alto risco de viés. **Preprint.** Nunes (autor da análise que a skill citava antes) é coautor.
+- **Achado:**
+  - Associação positiva **modesta** entre proteína e massa magra/tamanho muscular/força, maior quando há treino resistido.
+  - Nenhum contraste entre doses foi conclusivamente relevante: mudar a ingestão em ±0,2–0,5 g/kg/dia foi **praticamente equivalente**.
+  - Não deu para achar uma dose "ótima". Pouco dado nas pontas: só 2 % dos braços abaixo de 0,8 g/kg e 8,3 % acima de 2,2 g/kg.
+- **Uso na skill:** manter 1,6 g/kg como piso prático (§1.1) e até 2,2 g/kg como faixa normal. Mirar mais alto é razoável, mas o ganho é incerto: **não brigar por decimais**. Se a pessoa está bem abaixo de 1,6, corrigir isso vale mais que qualquer ajuste fino acima.
+- **Ref:** Steele J, Nunes JP, Moore DR, Lees M, Roxburgh B, Viloria Medina J, Phillips SM. Protein intake and changes in whole-body lean/fat-free mass, measures of muscle size or mass, strength, and physical function in healthy adults: an updated systematic review and Bayesian model averaged dose-response meta-analysis. *SportRxiv* preprint, 2026. [DOI:10.51224/sportrxiv.1166](https://doi.org/10.51224/sportrxiv.1166)
 
 ### 1.3 Proteína em déficit agressivo
 - **Força:** moderada. Revisão narrativa 2025 sintetizando ECRs anteriores (Longland 2016, Helms 2014, Mettler 2010).
 - **Achado:** em déficit >25% com treino resistido, faixas de **2.2–3.1 g/kg/dia** (sobre FFM ou peso corporal, dependendo da fonte) protegem massa magra melhor do que 1.6–2.0 g/kg. Debate aberto: artigo em *Journal of Cachexia* 2025 argumenta que a disponibilidade energética total pode importar mais do que a proteína isoladamente — i.e., se o déficit é muito grande, nenhuma dose de proteína "salva" sem RT presente.
 - **Uso na skill:** para cutting agressivo (>20% déficit) por janela curta, subir proteína para **2.4–2.8 g/kg/dia** de peso corporal e **nunca sem treino resistido em paralelo**. Acima de 3.0 g/kg sem benefício documentado — mais custo culinário do que ganho mecânico.
+- **Atualização (Refalo, Trexler & Helms 2025):** meta-regressão de 29 estudos com pessoas não obesas, em restrição calórica e com ≥3 meses de treino resistido. Probabilidade de 97 % de relação linear positiva: cada +1 g/kg/dia de proteína ≈ menos perda (ou mais ganho) de massa livre de gordura (b = 0,07 por g/kg de peso, HDI −0,01 a 0,14; b = 0,06 por g/kg de MLG, HDI 0,01 a 0,12). Mas ir de 0,8 para 3,2 g/kg dá só diferença **pequena**. A relação é mais forte quando a proteína é contada por kg de MLG, em intervenções de >4 semanas, em homens e com % de gordura mais baixo. Os próprios autores chamam de exploratório (heterogeneidade alta) e dizem que um estímulo de treino forte provavelmente pesa mais que a proteína. Ref: Refalo MC, Trexler ET, Helms ER. Effect of Dietary Protein on Fat-Free Mass in Energy Restricted, Resistance-Trained Individuals: An Updated Systematic Review With Meta-Regression. *Strength Cond J*. 2025. [DOI:10.1519/SSC.0000000000000888](https://doi.org/10.1519/SSC.0000000000000888)
 - **Refs:** [Preserving Fat-Free Mass During Weight Loss — drdidwal.com (síntese 2025)](https://drdidwal.com/preserving-fat-free-mass-during-weight-loss-the-synergistic-role-of-resistance-exercise-and-nutrition); checar primária Helms AR et al. *Int J Sport Nutr Exerc Metab*. 2014;24(2):127-138 [DOI:10.1123/ijsnem.2013-0054](https://doi.org/10.1123/ijsnem.2013-0054).
 
 ### 1.4 Distribuição de proteína em refeições e "teto por refeição"
@@ -35,6 +39,12 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 - **Refs:**
   - Schoenfeld BJ, Aragon AA. *J Int Soc Sports Nutr*. 2018;15:10. [DOI:10.1186/s12970-018-0215-1](https://doi.org/10.1186/s12970-018-0215-1)
   - Trommelen J et al. The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans. *Cell Reports Medicine*. 2023;4(12):101324. [DOI:10.1016/j.xcrm.2023.101324](https://doi.org/10.1016/j.xcrm.2023.101324)
+
+### 1.5 Soja e isoflavonas — não é "estrogênica" na prática
+- **Força:** forte (certeza alta a moderada). Revisão sistemática com meta-análise de 40 ECRs, 3.285 mulheres pós-menopausa, mediana de 75 mg/dia de isoflavonas por 24 semanas.
+- **Achado:** sem efeito sobre espessura do endométrio, índice de maturação vaginal, FSH ou estradiol.
+- **Uso na skill:** soja, tofu e proteína de soja são fontes normais de proteína para qualquer sexo. Com ≥1,6 g/kg, soja = whey para hipertrofia (`diretriz-abne-2025.md`). Não restringir soja por medo de "hormônio".
+- **Ref:** Viscardi G et al. Effect of Soy Isoflavones on Measures of Estrogenicity: A Systematic Review and Meta-Analysis of Randomized Controlled Trials. *Adv Nutr*. 2025;16:100327. [DOI:10.1016/j.advnut.2024.100327](https://doi.org/10.1016/j.advnut.2024.100327)
 
 ---
 
@@ -260,8 +270,8 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 
 ## 15. Lacunas conhecidas / pendências
 
-- Checar o paper primário Refalo 2024/2025 em *Sports Medicine* para confirmar o número ≤0.5% peso/semana.
-- Checar Nunes 2025 em *Advances in Nutrition* para confirmar as inclinações 0.39 vs 0.12 kg LBM/0.1 g/kg/dia.
+- Checar o paper primário Refalo 2024/2025 em *Sports Medicine* para confirmar o número ≤0.5% peso/semana. Refalo SCJ 2025 (§1.3) cita uma meta-regressão anterior (52 estudos, 1.213 pessoas) em que déficits maiores levam a mais perda de MLG; provável fonte da regra, ainda não lida.
+- ~~Nunes 2025 (inclinações 0.39 vs 0.12)~~ substituído por Steele et al. 2026 (§1.2), que não confirma uma inclinação forte. Steele ainda é preprint: conferir versão revisada.
 - Revisão específica de proteína em usuários de GLP-1 — literatura muito nova, ainda dominada por 2026.
 - Efeito real da proteína pré-sono em treinados quando a proteína diária total já é igualada (§13).
 - Ritmo circadiano e composição macros: evidência insuficiente para prescrição além de "não dormir com fome extrema".

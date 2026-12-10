@@ -176,6 +176,16 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Força:** ≥80 % 1RM, ROM completa, 2–3 séries, exercício no início da sessão, ≥2 sessões/semana.
 - **Uso:** piso de 10 séries/músculo/semana na `auditoria_treino.py`; escolha de exercício fica com os ECRs regionais de `selecao-exercicios.md`.
 
+## 6c. Aquecimento e re-aquecimento no treino resistido
+- **Força:** moderada a fraca. ECRs cruzados pequenos (12–40 homens treinados, 3×6 a 80 % 1RM, velocidade medida com transdutor), uma revisão narrativa e uma revisão sistemática de esporte coletivo. Faltam mulheres e desfechos de hipertrofia a longo prazo.
+- **Aquecimento específico vale:** 2×6 a 40 % e 80 % da carga de trabalho aumentaram a velocidade nas primeiras repetições de agachamento e supino em relação a não aquecer (Ribeiro et al. 2021, *J Mens Health* 17(4):226-233, doi:10.31083/jomh.2021.069).
+- **A última série precisa ser pesada:** só série leve (6 × 40 %) não basta. No agachamento, 6 × 80 % da carga foi a melhor opção; no supino, 40 % → 80 % foi a melhor (Ribeiro et al. 2020, *IJERPH* 17:6882).
+- **Aquecimento geral (aeróbio) não soma:** 10 min de esteira + específico = só específico no supino e no agachamento (Neves et al. 2024, *Retos* 53:28-35). 20 min de bike antes do supino não aumentaram as repetições (Ushirooka et al. 2023, *J Trainol* 12:24-28). Pode usar 3–5 min se estiver frio ou se quiser, mas não é obrigatório.
+- **Re-aquecimento:** 2 séries leves antes do agachamento que vem depois do supino aumentaram velocidade e potência (d ≈ 0,5–0,6). No supino depois do agachamento, o efeito foi pequeno (Neves et al. 2025, *Sports* 13:142, doi:10.3390/sports13050142).
+- **Transição:** começar a parte principal em até ~3–10 min após o aquecimento. Depois de > 15 min parado, re-aquecer com 2 min de esforço curto e específico (Silva et al. 2018, *Sports Med* 48:2285, revisão sistemática; Silva et al. 2021, *JSCR*; ambos em esporte coletivo, transferência indireta).
+- **Revisão narrativa:** a maioria dos estudos favorece aquecer, de preferência com carga mais alta e poucas repetições (Neves et al. 2021, IntechOpen, doi:10.5772/intechopen.96075). Um questionário mostra que ~95 % aquecem, mas só ~17 % re-aquecem (Neves et al. 2025, *Open Sports Sci J* 18); é só descritivo e não serve de evidência de eficácia.
+- **Uso:** regra de `progressao.md` §5 e INFO de aquecimento na `auditoria_treino.py`.
+
 ## 7. Cardio, Treino Concorrente e Longevidade
 
 ### 7.1 Treino concorrente (Schumann et al., 2022)

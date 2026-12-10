@@ -56,5 +56,9 @@ Regras operacionais baseadas em `references/treinos/evidencia.md`.
   - 1º composto do treino: `50% × 6–8`, `70% × 3–4`, `85% × 1–2` (45–90s de pausa, **sem fadiga**).
   - Novo padrão muscular no mesmo treino (ex.: puxada após supino): 1 série de `~65% × 4–5`.
   - Isoladores depois do padrão aquecido: **0 séries preparatórias**.
+  - Mínimo do 1º composto: **2 séries de 6 a ~40 % e ~80 % da carga de trabalho**, com intenção de velocidade e sem fadiga. Só série leve não basta (`evidencia.md` §6c).
+  - Aquecimento geral (esteira/bike) é opcional, 3–5 min. 10–20 min de aeróbio antes não melhoram o desempenho na musculação.
+  - **Re-aquecimento:** composto de perna depois de exercício de membro superior (ex.: supino → agachamento) leva 2 séries leves antes. Ficou > 15 min parado: repetir 1–2 séries leves.
+  - Começar as séries de trabalho em até ~5–10 min após o aquecimento.
 - **Anti-redundância:** variar ângulo/comprimento muscular (ex.: `Flexora Sentada` + `Stiff/RDL`; `Tríceps Overhead` + `Pushdown`) e evitar 2 exercícios no mesmo perfil mecânico na mesma sessão.
 - **Myo-Reps (opcional em isoladores finais de S3–S4 ou treino corrido):** `12–15 reps @ 1–2 RIR` → pausa `15–20s` → mini-séries de `3–5 reps` (máx. 3–5 mini-séries); conta como ~2–3 séries efetivas. Nunca usar em compostos pesados.

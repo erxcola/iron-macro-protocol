@@ -462,3 +462,17 @@ def test_auditoria_treino_volume_selecao_e_lesao():
     _, achados = at.auditar_treino(rotinas, {"saude": {"lesoes": ["tendinite no tornozelo"]}})
     pant = [(n, m) for n, m in achados if m.startswith("Panturrilha")]
     assert pant and all(n == "INFO" and "lesão" in m for n, m in pant)
+
+
+def test_auditoria_treino_aquecimento():
+    import auditoria_treino as at
+
+    def ex(nome, aq, n=3):
+        return {"name": nome, "sets": [{"type": "warmup"}] * aq + [{"type": "normal"}] * n}
+
+    sem = [{"title": "Full", "exercises": [ex("Bench Press (Barbell)", 1), ex("Squat (Barbell)", 0)]}]
+    msgs = [m for _, m in at.auditar_aquecimento(sem)]
+    assert any("Bench Press" in m and "1 série" in m for m in msgs)
+    assert any("Squat" in m and "re-aquecimento" in m for m in msgs)
+    ok = [{"title": "Full", "exercises": [ex("Bench Press (Barbell)", 2), ex("Squat (Barbell)", 2)]}]
+    assert at.auditar_aquecimento(ok) == []

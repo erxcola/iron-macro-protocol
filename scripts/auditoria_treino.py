@@ -2,7 +2,8 @@
 
 Regras em references/treinos/selecao-exercicios.md. Cada achado é (nível, mensagem):
 "AVISO" = volume abaixo de 10 séries/sem (ACSM 2026) ou acima de 25; "INFO" = troca sugerida
-ou volume baixo justificado por lesão registrada em perfil.saude.lesoes.
+ou volume baixo justificado por lesão registrada em perfil.saude.lesoes, e aquecimento
+específico ausente (1º exercício da sessão e composto de perna depois de membro superior).
 Séries contam 1 no músculo-alvo e 0,5 no auxiliar (contagem fracionária, Pelland 2025).
 
 Uso: auditoria_treino.py --perfil <nome> [--dir pasta-com-rotinas]
@@ -61,6 +62,33 @@ def musculos(nome: str) -> dict[str, float]:
     return {}
 
 
+COMPOSTO_PERNA = ("squat", "leg press", "deadlift", "hip thrust", "lunge")
+SUPERIOR = {"Peito", "Costas", "Ombro", "Biceps", "Triceps", "Ombro posterior"}
+
+
+def aquecimentos(ex: dict) -> int:
+    return sum(1 for s in ex.get("sets") or [] if s.get("type") in ("warmup", "warm_up"))
+
+
+def auditar_aquecimento(rotinas: list[dict]) -> list[tuple[str, str]]:
+    """Ribeiro 2020/2021: 2 séries específicas (~40 % e ~80 % da carga de trabalho) antes do 1º exercício.
+    Neves 2025: re-aquecer composto de perna quando vem depois de exercício de membro superior."""
+    achados = []
+    for r in rotinas:
+        titulo = (r.get("title") or "?").split("(")[0].strip()
+        exs = [e for e in r.get("exercises") or [] if musculos(e.get("name") or "") and series_validas(e)]
+        if exs and aquecimentos(exs[0]) < 2:
+            achados.append(("INFO", f"Aquecimento: {titulo}: {exs[0]['name']} com {aquecimentos(exs[0])} série(s) "
+                                    "de aquecimento; usar 2 (~40 % e ~80 % da carga de trabalho, Ribeiro 2020)"))
+        for i, e in enumerate(exs[1:], 1):
+            nome = (e.get("name") or "").lower()
+            antes_superior = any(SUPERIOR & set(musculos(x.get("name") or "")) for x in exs[:i])
+            if any(k in nome for k in COMPOSTO_PERNA) and antes_superior and not aquecimentos(e):
+                achados.append(("INFO", f"Aquecimento: {titulo}: {e['name']} depois de membro superior sem "
+                                        "re-aquecimento; 2 séries leves antes (Neves 2025)"))
+    return achados
+
+
 def series_validas(ex: dict) -> int:
     return sum(1 for s in ex.get("sets") or []
                if s.get("type") not in ("warmup", "warm_up") and not s.get("duration_seconds")
@@ -109,7 +137,7 @@ def auditar_treino(rotinas: list[dict], perfil_cfg: dict | None = None) -> tuple
         if any(l in lesoes for l in liberam):
             msg += f" (mantido por lesão registrada: {lesoes})"
         achados.append(("INFO", f"{m}: {msg}"))
-    return volume, achados
+    return volume, achados + auditar_aquecimento(rotinas)
 
 
 def main() -> int:

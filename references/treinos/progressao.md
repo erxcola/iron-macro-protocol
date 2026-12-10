@@ -57,7 +57,8 @@ Regras operacionais baseadas em `references/treinos/evidencia.md`.
   - Novo padrão muscular no mesmo treino (ex.: puxada após supino): 1 série de `~65% × 4–5`.
   - Isoladores depois do padrão aquecido: **0 séries preparatórias**.
   - Mínimo do 1º composto: **2 séries de 6 a ~40 % e ~80 % da carga de trabalho**, com intenção de velocidade e sem fadiga. Só série leve não basta (`evidencia.md` §6c).
-  - Aquecimento geral (esteira/bike) é opcional, 3–5 min. 10–20 min de aeróbio antes não melhoram o desempenho na musculação.
+  - Aquecimento geral (esteira/bike) é opcional, 3–5 min. 10–20 min de aeróbio antes não melhoram o desempenho na musculação Exceção: dia de teste de 1RM, em que ~20 min de bike leve antes ajudaram (`evidencia.md` §5.6).
+  - Séries de aquecimento não contam no volume semanal. Série válida = série de trabalho a 0–3 RIR (`evidencia.md` §2.4).
   - **Re-aquecimento:** composto de perna depois de exercício de membro superior (ex.: supino → agachamento) leva 2 séries leves antes. Ficou > 15 min parado: repetir 1–2 séries leves.
   - Começar as séries de trabalho em até ~5–10 min após o aquecimento.
 - **Anti-redundância:** variar ângulo/comprimento muscular (ex.: `Flexora Sentada` + `Stiff/RDL`; `Tríceps Overhead` + `Pushdown`) e evitar 2 exercícios no mesmo perfil mecânico na mesma sessão.

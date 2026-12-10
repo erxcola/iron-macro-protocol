@@ -96,6 +96,14 @@ Publicado em *Sports Medicine* (dez 2026; [DOI:10.1007/s40279-026-02590-6](https
 - **Achado:** grupos 0–3 RIR e 0 RIR não superam 1–3 RIR em hipertrofia; grupo 4–6 RIR (longe demais da falha) fica atrás. "Sweet spot" prático = **1–3 RIR**.
 - **Ref:** [The Effect of Resistance Training Proximity to Failure on Muscular Adaptations and Longitudinal Fatigue in Trained Men (2025)](https://journal.iusca.org/index.php/Journal/article/download/393/507)
 
+### 2.4 O que conta como série válida (regra da skill)
+- **Conta (série cheia):** série de trabalho terminada a **0–3 reps da falha** (RIR 0–3), com amplitude completa ou parcial alongada (§6). É a faixa em que a §2.1–2.3 mostra quase todo o estímulo.
+- **Não conta:** séries de aquecimento e preparatórias (§5.6, §6c), e séries paradas a 4+ reps da falha (o grupo 4–6 RIR ficou atrás na §2.3).
+- **Conta como meia:** músculo trabalhado de forma indireta no exercício (ex.: tríceps no supino), como no modelo fracionário da §1.1.
+- **Técnicas de intensidade:** bloco de myo-reps = 2–3 séries (§5.7).
+- **Cautela:** estimar RIR é impreciso, principalmente longe da falha (Refalo 2022, §2.2). Na dúvida, a última série de cada exercício pode ir até 0–1 RIR para calibrar.
+- **Uso:** `scripts/auditoria_treino.py` soma só séries de trabalho; séries marcadas como aquecimento no Hevy ficam de fora.
+
 ---
 
 ## 3. Descanso entre séries
@@ -194,16 +202,19 @@ Publicado em *Sports Medicine* (dez 2026; [DOI:10.1007/s40279-026-02590-6](https
   - **Maeo et al. (2021 / 2022):** combinar ângulos com perfis biomecânicos distintos — ex.: flexora sentada vs deitada ([DOI:10.1249/MSS.0000000000002523](https://doi.org/10.1249/MSS.0000000000002523)) e tríceps *overhead* vs neutro ([DOI:10.1080/17461391.2022.2100279](https://doi.org/10.1080/17461391.2022.2100279)) — cobre todo o músculo sem redundância.
 - **Uso na skill:** limitar a 2–3 padrões complementares por grupo muscular na semana (um em posição alongada, um composto pesado, opcional um isolador de pico/encurtamento); nunca empilhar dois exercícios idênticos no mesmo ângulo na mesma sessão.
 
-### 5.6 Séries de Aquecimento e Preparatórias (Ramp-Up / Feeder Sets / PAPE)
-- **Força:** moderada–forte. Revisões fisiológicas e ECRs cruzados em treinados.
+### 5.6 Séries de Aquecimento e Preparatórias (Ramp-Up / Feeder Sets)
+- **Força:** moderada para o aquecimento específico; fraca para o aeróbio antes da musculação. Estudos cruzados pequenos (13–15 pessoas).
 - **Achado:**
-  - **Abad et al. (2011):** combinar aquecimento geral aeróbio leve + séries específicas progressivas elevou o 1RM do leg press (~8,4%) em comparação ao aquecimento específico isolado ([DOI:10.1519/JSC.0b013e3181e8611b](https://doi.org/10.1519/JSC.0b013e3181e8611b)).
-  - **McGowan et al. (2015)** & **Blazevich & Babault (2019):** elevar temperatura muscular, viscosidade sinovial e *Post-Activation Performance Enhancement* (PAPE) exige rampa progressiva rápida sem gerar fadiga metabólica ([DOI:10.1007/s40279-015-0376-x](https://doi.org/10.1007/s40279-015-0376-x) | [DOI:10.3389/fphys.2019.01359](https://doi.org/10.3389/fphys.2019.01359)).
-  - **Ribeiro et al. (2014):** o volume submáximo até a falha em hipertrofia é resiliente ao tipo de aquecimento — logo, séries preparatórias extras em isoladores tardios apenas desperdiçam tempo e glicogênio ([DOI:10.2466/25.29.PMS.119c17z7](https://doi.org/10.2466/25.29.PMS.119c17z7)).
+  - **Abad et al. (2011):** 20 min de bike a 60 % da FCmáx + aquecimento específico deram 1RM de leg press ~8,4 % maior que só o específico. Vale para **teste de 1RM**, não para séries de trabalho de hipertrofia ([DOI:10.1519/JSC.0b013e3181e8611b](https://doi.org/10.1519/JSC.0b013e3181e8611b)).
+  - **Ribeiro et al. (2014):** 4 séries até a falha a 80 % de 1RM (supino, agachamento, rosca) em 4 condições (sem aquecimento, específico, aeróbio, combinado). **Nenhuma diferença** no total de repetições nem na fadiga entre séries ([DOI:10.2466/25.29.PMS.119c17z7](https://doi.org/10.2466/25.29.PMS.119c17z7)).
+  - Os estudos mais novos da §6c vão no mesmo sentido: aquecimento específico melhora a velocidade das primeiras repetições; aeróbio antes não acrescenta.
+  - **McGowan et al. (2015)** e **Blazevich & Babault (2019)** são revisões de mecanismo (temperatura, PAPE). Explicam por que aquecer pode ajudar; não medem séries de hipertrofia ([DOI:10.1007/s40279-015-0376-x](https://doi.org/10.1007/s40279-015-0376-x) | [DOI:10.3389/fphys.2019.01359](https://doi.org/10.3389/fphys.2019.01359)).
+- **Conciliação:** aeróbio longo antes só se justifica no dia de **teste de 1RM**. No treino de hipertrofia, aeróbio é opcional (3–5 min se estiver frio); o que vale é o aquecimento específico do 1º composto.
 - **Uso na skill (protocolo *Feeder Sets*):**
-  - **1º composto pesado do dia:** 5 min cardio/mobilidade dinâmica + rampa `50% × 6–8 reps` → `70% × 3–4 reps` → `85% × 1–2 reps` (pausas curtas de 45–90s, zero falha).
+  - **1º composto pesado do dia:** mínimo 2 séries de ~6 reps a ~40 % e ~80 % da carga de trabalho (§6c). Opção mais longa: `50% × 6–8` → `70% × 3–4` → `85% × 1–2`, pausas de 45–90 s, longe da falha.
   - **2º padrão diferente na mesma sessão** (ex.: de supino para remada no Upper): 1 *feeder set* rápido `~65% × 4–5 reps`.
   - **Isoladores posteriores ao padrão já aquecido:** zero *warmup sets*; ir direto para as séries de trabalho.
+  - Séries de aquecimento **não contam** no volume semanal (§2.4).
 
 ### 5.7 Myo-Reps, Rest-Pause e Drop Sets (Eficiência Temporal)
 - **Força:** moderada. Revisão narrativa (*Sports Medicine*) + ECR longitudinal em treinados.

@@ -278,6 +278,47 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 
 ---
 
+## 16. Ultraprocessados, saciedade e ingestão
+
+### 16.1 Ensaios controlados
+- **Força:** moderada (2 ECRs de alimentação controlada + 1 ECR de laboratório; amostras pequenas, mas causais).
+- **Hall et al., 2019:** 20 adultos internados, 2 semanas de cada dieta (cruzado), refeições igualadas em kcal ofertada, densidade energética, macros, açúcar, sódio e fibra; comer à vontade. Na ultraprocessada comeram **+508 kcal/dia** (carbo e gordura, não proteína) e ganharam 0,9 kg; na não processada perderam 0,9 kg.
+- **Dicken et al., 2025:** 55 adultos com sobrepeso, 8 semanas de cada dieta, **as duas dentro do guia alimentar britânico**. Ambas emagreceram, mas a minimamente processada perdeu o dobro (−2,06% vs −1,05% do peso; diferença −1,0 pp, p = 0,024). Ou seja: mesmo com macros "certos", o grau de processamento pesou.
+- **Teo et al., 2022:** 50 adultos, 4 almoços à vontade. A **textura** (mais dura, mastigada mais devagar) reduziu a ingestão em ~26% kcal, tanto na comida minimamente processada quanto na ultraprocessada. Parte do efeito dos ultraprocessados vem de serem macios e rápidos de comer.
+- **Uso na skill:**
+  - Em cutting, preferir comida minimamente processada como base. Não é proibição: whey, iogurte e pão integral entram (são ferramentas de proteína/praticidade com quantidade fixa no plano).
+  - O risco é o ultraprocessado **à vontade** (biscoito, salgadinho, doce de pacote, fast food): ali a fome não freia.
+  - Para fome em cutting: alimentos que exigem mastigação (carne em pedaço em vez de moída quando possível, fruta inteira em vez de suco, legume crocante) e comer devagar.
+- **Refs:**
+  - Hall KD et al. Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake. *Cell Metab*. 2019;30(1):67-77.e3. [DOI:10.1016/j.cmet.2019.05.008](https://doi.org/10.1016/j.cmet.2019.05.008) — [PubMed 31105044](https://pubmed.ncbi.nlm.nih.gov/31105044/)
+  - Dicken SJ et al. Ultraprocessed or minimally processed diets following healthy dietary guidelines on weight and cardiometabolic health: a randomized, crossover trial. *Nat Med*. 2025;31(10):3297-3308. [DOI:10.1038/s41591-025-03842-0](https://doi.org/10.1038/s41591-025-03842-0) — [PubMed 40760353](https://pubmed.ncbi.nlm.nih.gov/40760353/)
+  - Teo PS et al. Texture-based differences in eating rate influence energy intake for minimally processed and ultra-processed meals. *Am J Clin Nutr*. 2022;116(1):244-254. [DOI:10.1093/ajcn/nqac068](https://doi.org/10.1093/ajcn/nqac068) — [PubMed 35285882](https://pubmed.ncbi.nlm.nih.gov/35285882/)
+
+---
+
+## 17. Absorção de ferro sem feijão
+
+### 17.1 O que aumenta e o que diminui (estudos com isótopo de ferro)
+- **Força:** moderada para o efeito agudo na absorção (isótopos estáveis, cruzados, n = 12–20); fraca para desfecho de ferritina a longo prazo.
+- **Vitamina C na refeição:** ácido ascórbico (razão molar 2:1 e 4:1 com o ferro) aumentou a absorção de uma refeição de arroz em **270–350%**, em mulheres com e sem anemia (Thankachan 2008). A EFSA considera estabelecida a relação causa-efeito.
+- **Chá junto da refeição:** 1–2 xícaras de chá preto reduziram a absorção em **49–67%** (Thankachan 2008). Tomar o chá **1 h depois** cortou o efeito inibidor pela metade (de 37% para 18%) (Ahmad Fuzi 2017). Café se comporta de forma parecida (polifenóis); a regra prática é a mesma.
+- **Carne na refeição:** em dieta de 5 dias, 60 g de carne por refeição aumentou a absorção do ferro **não heme** versus dieta vegetariana igualada em vitamina C e fitato (7,9% vs 5,3%) e a absorção total (Bach Kristensen 2005). Mas: nem a dieta com carne cobriu a necessidade estimada de ferro absorvido.
+- **Ressalva — "fator carne" com suplemento:** em mulheres com ferritina < 25 µg/L tomando 32 mg de ferro por 8 semanas, almoçar com carne bovina ou com carne vegetal deu a mesma melhora de ferritina e hemoglobina (Hennigar 2025). Quando há suplemento prescrito, a dose manda; a carne ajuda mais na dieta sem suplemento.
+- **Uso na skill (dieta sem feijão):**
+  1. Carne vermelha magra (patinho, acém, músculo) em 3–4 refeições por semana. É ferro heme e ainda melhora o não heme da refeição.
+  2. Toda refeição com fonte de ferro vegetal (aveia, pão integral, ovo, lentilha, grão-de-bico) leva **uma fonte de vitamina C**: laranja, acerola, kiwi, morango, goiaba, tomate, pimentão.
+  3. **Café e chá ≥ 1 h longe** das refeições principais e do café da manhã com aveia/ovo.
+  4. Lentilha e grão-de-bico substituem o feijão quando aceitos (menos volume/gases para algumas pessoas; testar 2–3 col. de sopa).
+  5. Mulher com ferro < 18 mg/dia no plano: pedir **ferritina** antes de pensar em suplemento. Suplemento só com prescrição (dose e esquema em `estrategias.md`, Ferro).
+- **Refs:**
+  - Thankachan P et al. Iron absorption in young Indian women: the interaction of iron status with the influence of tea and ascorbic acid. *Am J Clin Nutr*. 2008;87(4):881-886. [DOI:10.1093/ajcn/87.4.881](https://doi.org/10.1093/ajcn/87.4.881) — [PubMed 18400710](https://pubmed.ncbi.nlm.nih.gov/18400710/)
+  - Ahmad Fuzi SF et al. A 1-h time interval between a meal containing iron and consumption of tea attenuates the inhibitory effects on iron absorption. *Am J Clin Nutr*. 2017;106(6):1413-1421. [DOI:10.3945/ajcn.117.161364](https://doi.org/10.3945/ajcn.117.161364) — [PubMed 29046302](https://pubmed.ncbi.nlm.nih.gov/29046302/)
+  - Bach Kristensen M et al. Pork meat increases iron absorption from a 5-day fully controlled diet when compared to a vegetarian diet with similar vitamin C and phytic acid content. *Br J Nutr*. 2005;94(1):78-83. [DOI:10.1079/bjn20051417](https://doi.org/10.1079/bjn20051417) — [PubMed 16115336](https://pubmed.ncbi.nlm.nih.gov/16115336/)
+  - Hennigar SR et al. Effects of consuming an iron supplement with a meal containing animal or plant-based meat on indicators of iron status and anemia in women of reproductive age with iron deficiency. *Am J Clin Nutr*. 2025;122(3):859-865. [DOI:10.1016/j.ajcnut.2025.07.002](https://doi.org/10.1016/j.ajcnut.2025.07.002) — [PubMed 40633767](https://pubmed.ncbi.nlm.nih.gov/40633767/)
+  - EFSA NDA Panel. Scientific opinion on the substantiation of a health claim related to vitamin C and increasing non haem iron absorption. *EFSA J*. 2014;12(1):3514. [DOI:10.2903/j.efsa.2014.3514](https://doi.org/10.2903/j.efsa.2014.3514)
+
+---
+
 ## Como usar este arquivo
 
 1. Antes de escrever um número no plano do usuário, achar a seção aqui que o cobre.

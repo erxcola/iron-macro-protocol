@@ -60,7 +60,7 @@ Com kcal e proteína iguais, low-carb, low-fat, jejum intermitente e refeições
 
 **Ferro**
 - Recomendação 19–50 anos: **18 mg/dia** (vs. 8 mg em homens), por causa da menstruação.
-- Fontes: carne vermelha magra (patinho), feijão, lentilha, grão-de-bico, folhas escuras. Ferro vegetal: comer junto com **vitamina C** (laranja, acerola, tomate) e afastar café/chá/leite em ~1 h dessa refeição.
+- Fontes: carne vermelha magra (patinho), feijão, lentilha, grão-de-bico, folhas escuras. Ferro vegetal: comer junto com **vitamina C** (laranja, acerola, tomate) e afastar café/chá/leite em ~1 h dessa refeição. Sem feijão: carne vermelha magra 3–4×/semana, vitamina C em toda refeição com aveia/pão/ovo, lentilha ou grão-de-bico se aceitos (evidência em `evidencia.md` §17).
 - Cansaço fora do normal, queda de cabelo, unhas fracas → pedir ferritina ao médico. Suplementar só com exame.
 - **Se o médico prescrever ferro:** sugerir conversar sobre **dose em dias alternados**, de manhã em jejum. Uma dose sobe a hepcidina por ~24 h e derruba a absorção da dose do dia seguinte; em dias alternados a absorção fracionada foi 40–50% maior, com tendência a menos enjoo (Stoffel et al., *Haematologica* 2020;105(5):1232-1239, [DOI:10.3324/haematol.2019.220830](https://doi.org/10.3324/haematol.2019.220830); estudo de absorção, 19 mulheres com anemia ferropriva, não de desfecho clínico). A dose e o esquema são do médico; a skill só sinaliza.
 

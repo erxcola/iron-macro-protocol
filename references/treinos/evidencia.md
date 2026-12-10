@@ -346,7 +346,7 @@ Protocolo prático completo: `references/treinos/cardio.md`.
   - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais. Sem resultado próprio ainda, mas o tema já tem a meta-análise Tsartsapakis 2026 (§5.7).
   - 4w92y (2026): mecanismos seletivos e dose-resposta da fadiga aguda (queda de força vs velocidade).
   - r958n (2023) é o protocolo das meta-regressões de volume já usadas em §1.1; j96e7 é o protocolo de Wolf 2023 (§6.1).
-- Ranking de exercícios (`selecao-exercicios.md`): peito (supino ≈ crucifixo, Dell'Avanzi 2026) e bíceps (Scott distal × inclinada proximal, Kassiano 2025) já têm ensaio. Ainda faltam: costas (puxada vs remada; o NCT07360236 ainda nem começou a recrutar em dez/2026), deltoide posterior (crucifixo invertido vs remada; Jones 2025 é preprint) e abdômen (só dados agudos).
+- Ranking de exercícios (`selecao-exercicios.md`): peito (supino ≈ crucifixo, Dell'Avanzi 2026) e bíceps (Scott distal × inclinada proximal, Kassiano 2025) já têm ensaio. Ainda faltam: costas (puxada vs remada; o NCT07360236 ainda nem começou a recrutar em dez/2026), deltoide posterior (crucifixo invertido vs remada; Jones 2025 é preprint) e abdômen (só dados agudos e um ECR clínico, Gluppe 2023).
 - Recuperação (§10.2) e gasto (§11.2) são regras práticas derivadas, não fórmulas validadas. Calibrar pelo desempenho e pelo peso.
 - Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
 

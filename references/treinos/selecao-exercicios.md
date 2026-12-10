@@ -90,10 +90,21 @@ Regra geral: o volume visual vem de **séries duras suficientes + progressão de
 
 ### Abdômen
 
-- Não há ensaio de hipertrofia do reto abdominal com exercício (grau C). O dado mais forte é agudo: o crunch engrossa o reto ~36% mais que a elevação de pernas (Gomirato 2023).
-- Agachamento e terra não substituem o treino direto.
-- **Receita prática:** crunch com carga (cabo/máquina), 8–15 reps, flexão completa da coluna, progressão de carga.
-- **Visibilidade depende do % de gordura**, e não existe redução localizada: o déficit calórico é que "mostra" o abdômen.
+O que existe de estudo, do mais forte ao mais fraco (dez/2026):
+
+| Estudo | Desenho | Achado | Grau |
+|---|---|---|---|
+| Gluppe 2023 | ECR, 12 sem de curl-up (abdominal curto), mulheres pós-parto | Reto abdominal ~0,7 mm mais espesso que o controle; força abdominal subiu | B (população clínica) |
+| Asaka 2010 | Transversal, remadores idosos × sedentários | Músculos do tronco maiores em quem treina há anos | B (não é ensaio) |
+| Gomirato 2023 | Agudo, ultrassom + EMG | Crunch engrossa o reto ~36% mais que a elevação de pernas | C |
+| Escamilla 2006 | Agudo, EMG, 21 adultos | Rodinha (roll-out/pike), elevação de joelhos na barra com alça e crunch invertido inclinado: maior ativação do reto e oblíquos, mas também mais reto femoral (cuidado com a lombar) | C |
+| Yanagisawa 2015 | Agudo, RM de difusão | Abdominal com joelho dobrado recruta reto, laterais e psoas | C |
+
+- **Não há ensaio de hipertrofia do abdômen em adultos saudáveis que treinam** (buscas PubMed/Europe PMC, dez/2026). O único ECR com espessura do reto é clínico (Gluppe 2023), e mostrou que flexão de tronco com progressão faz o músculo crescer.
+- **Agachamento e terra não substituem o treino direto:** ativam pouco o reto abdominal e não há estudo mostrando que fazem o abdômen crescer.
+- **Escolha de exercício:** flexão de tronco com carga (crunch no cabo/máquina) é a base, por ser fácil de progredir. Para variar, elevação de joelhos na barra e rodinha ativam forte o reto e os oblíquos (Escamilla 2006).
+- **Receita prática:** 2 exercícios (1 de flexão de tronco com carga + 1 de elevação de pernas/rodinha), 6–10 séries/semana, 8–15 reps a 0–3 RIR, flexão completa da coluna, progressão de carga.
+- **Gordura localizada:** Vispute 2011 (6 sem) e Kordi 2015 (12 sem, mulheres obesas) não acharam perda de gordura abdominal extra com abdominais. Brobakken 2023 achou ~3% a mais de perda de gordura no tronco (16 homens, efeito pequeno). Conclusão: o efeito local, se existe, é mínimo; quem "mostra" o abdômen é o déficit calórico e o % de gordura.
 
 ## Trocas rápidas (quando a auditoria acusar)
 
@@ -132,6 +143,13 @@ Regra geral: o volume visual vem de **séries duras suficientes + progressão de
 - Kassiano W et al. 2025, *Int J Sports Med* — rosca Scott vs rosca inclinada ([10.1055/a-2517-0509](https://doi.org/10.1055/a-2517-0509)).
 - Nunes JP et al. 2020, *IJERPH* — rosca Scott no cabo vs barra (perfil de resistência) ([10.3390/ijerph17165859](https://doi.org/10.3390/ijerph17165859)).
 - Jones et al. 2025, SportRxiv (preprint) — viés de torque alongado vs encurtado com crucifixo invertido ([10.51224/srxiv.660](https://doi.org/10.51224/srxiv.660)).
+- Gluppe S et al. 2023, *J Physiother* — curl-up pós-parto, ECR ([10.1016/j.jphys.2023.05.017](https://doi.org/10.1016/j.jphys.2023.05.017)).
+- Asaka M et al. 2010, *Eur J Appl Physiol* — músculos do tronco em remadores idosos ([10.1007/s00421-009-1337-6](https://doi.org/10.1007/s00421-009-1337-6)).
+- Escamilla RF et al. 2006, *Phys Ther* — EMG de abdominais tradicionais e com aparelhos ([10.1093/ptj/86.5.656](https://doi.org/10.1093/ptj/86.5.656)).
+- Yanagisawa O et al. 2015, *Magn Reson Med Sci* — recrutamento do tronco por RM ([10.2463/mrms.2014-0073](https://doi.org/10.2463/mrms.2014-0073)).
+- Vispute SS et al. 2011, *J Strength Cond Res* — abdominal e gordura abdominal ([10.1519/JSC.0b013e3181fb4a46](https://doi.org/10.1519/JSC.0b013e3181fb4a46)).
+- Kordi R et al. 2015, *J Manipulative Physiol Ther* — abdominal com carga em mulheres obesas ([10.1016/j.jmpt.2014.12.004](https://doi.org/10.1016/j.jmpt.2014.12.004)).
+- Brobakken MF et al. 2023, *Physiol Rep* — redução localizada, ECR ([10.14814/phy2.15853](https://doi.org/10.14814/phy2.15853)).
 - Gomirato AP, Grenier SG 2023, *Int J Exerc Sci* — crunch vs elevação de pernas, ultrassom e EMG ([10.70252/bzwn2771](https://doi.org/10.70252/bzwn2771)).
 - Pinto MD et al. 2025, *J Strength Cond Res* — peck-deck 1 vs 3 séries, clavicular e esternocostal ([10.1519/JSC.0000000000005045](https://doi.org/10.1519/JSC.0000000000005045)).
 - Fitas A et al. 2026, *Eur J Appl Physiol* — treino por velocidade e morfologia do peitoral ([10.1007/s00421-026-06428-x](https://doi.org/10.1007/s00421-026-06428-x)).

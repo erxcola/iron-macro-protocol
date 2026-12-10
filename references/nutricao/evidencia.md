@@ -58,6 +58,7 @@ Convenção interna: quando a skill escreve "proteína 1.8–2.4 g/kg", a faixa 
 - **Força:** moderada. Meta-análise 2026 (publicação antecipada), 2026 em *Diabetes, Obesity and Metabolism*.
 - **Achado:** usuários de GLP-1 perdem ~**26%** do peso total como massa magra sem RT; com **RT + estilo de vida**, cai para **17.5% (IC 95%: 14.2–20.8)** — perfil composicional mais favorável.
 - **Uso na skill:** se o usuário está em semaglutida/tirzepatida, **proteína acima de 2.0 g/kg + RT 3–4× semana + 30–45 min pé/dia** são não-negociáveis. Sem isso, o emagrecimento vem roubando pernas e braços.
+- **Limite da evidência:** revisão de escopo de 129 ECRs com liraglutida, semaglutida e tirzepatida: só 36 coletaram dados de dieta e só 10 relataram o que os participantes comeram, quase sempre com uma refeição de teste única. Não há base de ensaio clínico para dizer quanta proteína o usuário de GLP-1 come de fato; a recomendação acima vem de extrapolação. Na prática, registre a ingestão real (o apetite cai muito) em vez de supor que o plano está sendo cumprido. Ref: Babazadeh D, Wyatt S, Steinberg FM. *Adv Nutr*. 2025;16:100491. [DOI:10.1016/j.advnut.2025.100491](https://doi.org/10.1016/j.advnut.2025.100491)
 - **Ref:** Eisa AF et al. Lean Mass Changes With Incretin Therapy Versus Lifestyle Intervention. *Diabetes Obes Metab*. 2026. [DOI:10.1111/dom.70666](https://doi.org/10.1111/dom.70666)
 
 ---

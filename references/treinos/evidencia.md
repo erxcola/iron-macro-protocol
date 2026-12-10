@@ -70,6 +70,7 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Perda de velocidade >25 % vs 20–25 %: **sem diferença** (ES = 0,08). Sugere relação não linear: chegar perto da falha basta, ir até ela acrescenta pouco.
   - Poucos estudos em treinados; custo de fadiga maior com falha.
 - **Uso na skill:** falha não é obrigatória para crescer. É ferramenta ocasional (última série de isolador), não protocolo.
+- **Complemento:** a revisão de escopo do mesmo grupo (protocolo pré-registrado no OSF, mzwkg) junta os dados de fadiga: ir até a falha aumenta a fadiga neuromuscular, o dano muscular e o desconforto em relação a parar perto dela, e a recuperação demora mais. Também aponta que a estimativa de RIR é imprecisa quando a série para longe da falha. Ref: Refalo MC, Helms ER, Hamilton DL, Fyfe JJ. *J Sports Sci*. 2022;40(12):1369-1391. [DOI:10.1080/02640414.2022.2080165](https://doi.org/10.1080/02640414.2022.2080165)
 - **Ref:** Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ. Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis. *Sports Med*. 2023;53:649-665. [DOI:10.1007/s40279-022-01784-y](https://doi.org/10.1007/s40279-022-01784-y)
 
 ### 2.3 Estudo 2025 — 4-6 RIR vs 1-3 RIR vs 0-3 RIR vs 0 RIR em treinados

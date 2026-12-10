@@ -26,6 +26,7 @@ Números: `evidencia.md` (volume §1, RIR §2, descanso §3, reps §4). Progress
 
 ## Regras
 - Cada músculo: pelo menos 1 exercício com carga na **posição alongada** (`evidencia.md` §6).
+- Qual exercício por músculo (e trocas rápidas): `selecao-exercicios.md`. Conferir a rotina com `scripts/auditoria_treino.py --perfil <p>`.
 - Anti-redundância e aquecimento: `progressao.md` §5.
 - Ênfase (ex.: glúteo, ombro): +4–6 séries no grupo prioritário, −2–4 em um grupo de manutenção, sem subir o total semanal.
 - Cardio: `cardio.md`, separado da perna por ≥6 h quando possível.

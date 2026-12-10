@@ -140,6 +140,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `references/biomecanica-comum.md` — mapa desvio → músculo encurtado/fraco → correção.
 - `references/treinos/{hipertrofia,emagrecimento,forca,mobilidade-corretivo,cardio}.md` — templates por objetivo e protocolo cardiovascular.
 - `references/treinos/progressao.md` — regras de progressão de carga (double progression, RPE, deload).
+- `references/treinos/selecao-exercicios.md` — melhor exercício por músculo (posição alongada, crescimento regional, máquina = peso livre) e trocas rápidas; lesão manda mais que evidência.
 - `references/nutricao/calculo-macros.md` — Mifflin-St Jeor, fatores de atividade, ajustes.
 - `references/nutricao/estrategias.md` — cutting/bulking/recomp, quando trocar.
 - `references/suplementos/evidencia.md` — suplementação, só com evidência.
@@ -173,6 +174,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/publicar_dieta.py` — `--perfil p --arquivo diet.json --ssh usuario@host` (ou `NUTRI_APP_SSH`): scp, backup do diet.json atual no container, `docker cp` e confere o sha256. `--dry-run` mostra os comandos. Host nunca fica no repositório.
 - `scripts/alimentos.py` — tabela TACO/TBCA de macros e de micronutrientes (fibra, sódio, cálcio, ferro). `alimentos.py arroz:150:mandioca [--macro p|c|g|kcal]` calcula a troca equivalente pelo macro principal.
 - `scripts/auditoria.py` — confere os totais contra a Diretriz ABNE 2025: proteína 1,6–2,2 g/kg, carbo ≥ 3 g/kg no treino (peso-meta em cut), gordura ≥ 20 % kcal, disponibilidade energética ≥ 30 kcal/kg MLG (INFO de triagem REDs em mulher < 45), déficit ≤ 25 % do TDEE, hipertrofia sem déficit no treino, folga nunca com mais kcal que treino, e aviso de medicação. Em INFO (não bloqueia): fibra < 25 g, sódio dos alimentos > 2000 mg, cálcio < 1000 mg, ferro < 18 mg (mulher < 51 anos) / 8 mg, e os exames de `saude.exames` (sem exame, exame > 12 meses, valores fora da faixa, metformina sem B12). Exceções justificadas no spec rebaixam AVISO para INFO: `"excecoes_abne": {"carbo": "motivo"}` (chaves: proteina, carbo, gordura, ea, deficit, hipertrofia, folga_maior).
+- `scripts/auditoria_treino.py --perfil <p>` — lê `hevy-routines/*.json`, soma séries válidas por músculo/semana (sem aquecimento; exercício auxiliar conta 0,5) e avisa < 10 ou > 25 séries (ACSM 2026). Em INFO: músculo sem exercício alongado/complementar (tríceps acima da cabeça, rosca inclinada/scott, flexora sentada, panturrilha em pé, extensora). Lesão em `saude.lesoes` rebaixa para INFO o que ela justifica. rc 1 se houver AVISO.
 
 Schema SQLite proposto:
 

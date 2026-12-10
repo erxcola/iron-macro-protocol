@@ -443,3 +443,22 @@ def test_ajuste_carbo_custo_e_dias_reais(tmp_path: Path):
     conn.close()
     assert gerar_dieta.dias_treino_semana({"treino": {"dias_por_semana": 5}}, db_path) == 4
     assert gerar_dieta.dias_treino_semana({"treino": {"dias_por_semana": 5}}, tmp_path / "x.sqlite") == 5
+
+
+def test_auditoria_treino_volume_selecao_e_lesao():
+    import auditoria_treino as at
+
+    def ex(nome, n):
+        return {"name": nome, "sets": [{"type": "warmup"}] + [{"type": "normal"}] * n}
+
+    rotinas = [{"title": "A", "exercises": [ex("Triceps Pushdown", 4), ex("Standing Calf Raise", 3),
+                                            ex("Lying Leg Curl", 6), ex("Seated Leg Curl", 6)]}]
+    volume, achados = at.auditar_treino(rotinas)
+    assert volume["Triceps"] == 4  # aquecimento não conta
+    assert any(n == "AVISO" and "Triceps" in m for n, m in achados)
+    assert ("INFO", "Triceps: falta extensão acima da cabeça (overhead no cabo/halter): Maeo 2023, overhead > pushdown") in achados
+    assert not any("Posterior" in m and n == "AVISO" for n, m in achados)
+
+    _, achados = at.auditar_treino(rotinas, {"saude": {"lesoes": ["tendinite no tornozelo"]}})
+    pant = [(n, m) for n, m in achados if m.startswith("Panturrilha")]
+    assert pant and all(n == "INFO" and "lesão" in m for n, m in pant)

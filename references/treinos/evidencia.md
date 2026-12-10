@@ -170,6 +170,12 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 
 ---
 
+## 6b. ACSM Position Stand 2026 — treino resistido
+- **Força:** forte. Currier BS et al. (incl. Schoenfeld, Phillips), *Med Sci Sports Exerc* 58(4):851-872, 2026 — revisão de 137 revisões sistemáticas, >30 mil participantes.
+- **Hipertrofia:** melhora com ≥10 séries/músculo/semana e com sobrecarga excêntrica. Frequência, carga, falha, descanso, ordem, tempo sob tensão e periodização **não** mudam o resultado quando o volume é igual. Máquina × peso livre, mono × multiarticular e ROM: dados insuficientes no nível de revisão guarda-chuva (ver §6 e `selecao-exercicios.md` para os ECRs).
+- **Força:** ≥80 % 1RM, ROM completa, 2–3 séries, exercício no início da sessão, ≥2 sessões/semana.
+- **Uso:** piso de 10 séries/músculo/semana na `auditoria_treino.py`; escolha de exercício fica com os ECRs regionais de `selecao-exercicios.md`.
+
 ## 7. Cardio, Treino Concorrente e Longevidade
 
 ### 7.1 Treino concorrente (Schumann et al., 2022)

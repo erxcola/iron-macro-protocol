@@ -198,9 +198,14 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 ## 6. Amplitude de Movimento e Posição Alongada (Stretch-Mediated Hypertrophy)
 
 ### 6.1 Wolf et al., 2023 & 2025 — ROM completa vs parciais alongadas
-- **Força:** moderada–forte. Revisão sistemática/meta-análise (2023) + ECR em indivíduos treinados (2025).
-- **Achado:**
-  - Treinar em **comprimentos musculares alongados** (ROM completa ou *lengthened partials* na porção alongada) gera adaptações hipertróficas superiores a parciais encurtadas e equivalentes/ligeiramente favoráveis em regiões distais vs. ROM completa.
+- **Força:** moderada para "ROM completa é um bom padrão"; baixa para "parcial alongada é superior". Meta-análise bayesiana pré-registrada (OSF j96e7, 2023) + ECR em treinados (2025).
+- **Achado (meta-análise 2023):**
+  - Geral: ROM completa levemente à frente, efeito **trivial** (SMD 0,12; IC95% −0,02 a 0,26; ~2,8% de diferença relativa). Todos os desfechos (força, hipertrofia, potência, gordura) entre 0,05 e 0,2.
+  - Parcial em **comprimento longo** vs ROM completa, hipertrofia: SMD −0,28 a favor da parcial, mas **IC −0,81 a 0,16 cruza o zero** (subgrupo exploratório, poucos estudos). Parcial em **comprimento curto**: 0,08 a favor da completa.
+  - **Especificidade:** a força cresce mais na amplitude treinada (SMD 0,32 quando o teste se parecia com o treino de ROM completa).
+  - Sem diferença clara entre membros superiores e inferiores.
+- **Achado (ECR 2025):** parciais alongadas ≈ ROM completa em treinados (hipertrofia e força).
+- **Conclusão prática:** ROM completa é o padrão. Parcial alongada é alternativa equivalente (variação, preferência, lesão que limita o fim da amplitude), **não** uma vantagem comprovada. O que evitar é parcial **encurtada** como estratégia principal.
 - **Uso na skill:** priorizar exercícios que carregam o músculo em posição alongada (ex.: *rosca Scott* ou rosca no cabo com braço atrás do corpo (ver §6.2), *overhead triceps extension*, *seated leg curl*, agachamento profundo/leg press com boa flexão de joelho, crucifixo/supino com alongamento controlado).
 - **Refs:**
   - Wolf M, Androulakis-Korakakis P, Fisher JP, Schoenfeld BJ, Steele J. Partial Vs Full Range of Motion Resistance Training: A Systematic Review and Meta-Analysis. *Int J Strength Cond*. 2023;3(1). [DOI:10.47206/ijsc.v3i1.182](https://doi.org/10.47206/ijsc.v3i1.182)
@@ -307,7 +312,13 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 ## 9. Lacunas conhecidas / pendências
 
 - Boutagy & McKean 2026 (frequência) ainda é preprint; conferir a versão revisada em *Communications in Kinesiology* quando sair.
-- Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada) — literatura 2024–2025 explodiu, com benefícios mais consistentes em músculo biarticular/alongado.
+- Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada): até aqui ≈ ROM completa, não superior (§6.1).
+- Protocolos pré-registrados no OSF ainda **sem resultado incorporado** (conferir publicação antes de citar):
+  - 86v2h (2024): ROM completa vs parcial alongada em membros superiores, morfologia e força. Financiado por um influenciador de treino; ler com atenção a conflito de interesse.
+  - mwzc4 (2021): série de 3 estudos sobre ROM, hipertrofia e força.
+  - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais.
+  - 4w92y (2026): mecanismos seletivos e dose-resposta da fadiga aguda (queda de força vs velocidade).
+  - r958n (2023) é o protocolo das meta-regressões de volume já usadas em §1.1; j96e7 é o protocolo de Wolf 2023 (§6.1).
 - Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
 
 ---

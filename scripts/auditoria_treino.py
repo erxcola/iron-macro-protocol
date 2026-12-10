@@ -43,7 +43,7 @@ SELECAO = {
     "Triceps": (("overhead", "skullcrusher", "lying triceps", "french"),
                 "falta extensão acima da cabeça (overhead no cabo/halter): Maeo 2023, overhead > pushdown", ()),
     "Biceps": (("incline curl", "preacher", "bayesian", "spider"),
-               "falta rosca em posição alongada (inclinada ou Scott): Sato 2021", ()),
+               "falta rosca em posição alongada: prefira Scott (barra W/máquina, descendo até o braço quase esticado); inclinada também serve. Sato 2021, Zabaleta-Korta 2023", ()),
     "Posterior": (("seated leg curl",),
                   "falta flexora sentada (quadril flexionado alonga o posterior): Maeo 2021, sentada > deitada", ()),
     "Panturrilha": (("standing calf",),

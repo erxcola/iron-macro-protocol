@@ -27,6 +27,16 @@ Números de taxa e proteína: `evidencia.md`. Cálculo: `calculo-macros.md`.
 - **Funciona também em treinados**, não só em iniciantes ou com sobrepeso (Barakat 2020). Quanto mais treinado e mais magro, menor o ritmo.
 - Base: musculação progressiva **≥3×/semana**, sono priorizado e acompanhamento de cargas e recuperação.
 - Proteína: os estudos com recomposição em treinados usaram ~2,0–3,4 g/kg. A revisão sugere **2,6–3,5 g/kg de massa magra** como faixa que pode ajudar; na prática, ≥2,0 g/kg de peso já cobre a maioria. Não passar disso à custa de carboidrato do treino.
+- **Teto do déficit:** em meta-regressão, déficit de **~500 kcal/dia já impediu ganho de massa magra** com musculação (força não foi afetada). Na recomp, ficar bem abaixo disso (Murphy & Koehler 2022).
+- **Mulheres treinadas:** 8 semanas de musculação com 2,5 g/kg de proteína deram +2,1 kg de massa magra e −1,1 kg de gordura, contra +0,6 kg com 0,9 g/kg (Campbell 2018; n=17, tem errata publicada em 2020).
+- **Protocolo prático:**
+  1. Média semanal de −5 a −10% do gasto. O carbo extra vai para os dias de treino.
+  2. Proteína 2,0–2,5 g/kg.
+  3. Pesar 3–4×/semana e usar a média semanal. Medir cintura, quadril, coxa e braço a cada 2 semanas. Fotos a cada 4 semanas. Cargas pelo Hevy.
+  4. A média de peso cai >0,3%/semana por 3 semanas e as cargas estão paradas → +100 kcal (carbo). A média sobe e a cintura também sobe → −100 kcal.
+  5. Às 8 semanas, se cintura e cargas não se moveram, escolher um lado (§5).
+- Ref: Murphy C, Koehler K. Energy deficiency impairs resistance training gains in lean mass but not strength: a meta-analysis and meta-regression. *Scand J Med Sci Sports*. 2022;32(1):125-137. [DOI:10.1111/sms.14075](https://doi.org/10.1111/sms.14075).
+- Ref: Campbell BI et al. Effects of High Versus Low Protein Intake on Body Composition and Maximal Strength in Aspiring Female Physique Athletes. *Int J Sport Nutr Exerc Metab*. 2018;28(6):580-585. [DOI:10.1123/ijsnem.2017-0389](https://doi.org/10.1123/ijsnem.2017-0389).
 - Ref: Barakat C et al. Body Recomposition: Can Trained Individuals Build Muscle and Lose Fat at the Same Time? *Strength Cond J*. 2020;42(5):7-21. [DOI:10.1519/SSC.0000000000000584](https://doi.org/10.1519/SSC.0000000000000584). Revisão narrativa, estudos heterogêneos.
 
 ## 5. Quando trocar de estratégia

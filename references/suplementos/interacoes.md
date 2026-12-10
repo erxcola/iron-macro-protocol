@@ -19,6 +19,8 @@ Se houver qualquer item, `auditoria.py` emite um INFO apontando para este arquiv
 | **Lítio** | Nível sérico sobe com desidratação, restrição de sódio ou mudança brusca de cafeína; cafeína em excesso tende a baixar o nível e a retirada súbita, a subir | Não fazer dieta low-sodium nem cortes de água; manter hidratação e consumo de café **estáveis**; avisar o psiquiatra antes de mudar cafeína |
 | **IMAO** (tranilcipromina, fenelzina) | Tiramina → crise hipertensiva | Evitar queijos curados, embutidos fermentados, shoyu, extrato de levedura, chope; sem pré-treino/estimulante |
 | **ISRS / IRSN** (sertralina, escitalopram, venlafaxina) | Cafeína piora ansiedade e sono; alguns mudam apetite e peso | Cafeína baixa (≤ 200 mg/dia) e só pela manhã; nada de pré-treino em blend; triptofano/5-HTP **contraindicados** (risco serotoninérgico) |
+| **Antidepressivos e peso** (evidência) | Uso de antidepressivo: +21% de risco de ganhar ≥5% do peso em 10 anos (coorte, associação; Gafoor 2018). Entre 8 antidepressivos de 1ª linha, as diferenças de peso em 6 meses foram pequenas (<0,5 kg). Sertralina ficou no meio, bupropiona teve o menor ganho (Petimar 2024) | O efeito é pequeno perto da dieta. Não cortar calorias "para compensar o remédio". Se o peso sobe sem mudança de ingestão, falar com o psiquiatra; trocar remédio é decisão dele |
+| **Trazodona** (dose baixa para dormir) | Sedativa. Não achamos estudo bom de peso na dose baixa para sono | Última refeição 2–3 h antes da dose, para não somar fome noturna com sonolência. Sem melatonina ou outros sedativos por conta própria. Com ISRS: nada de triptofano/5-HTP |
 | **Fluvoxamina** | Inibe CYP1A2 → cafeína fica muitas vezes mais tempo no sangue | Cafeína mínima ou zero |
 | **Bupropiona** | Reduz limiar convulsivo; estimulantes somam | Sem pré-treino/termogênico; cafeína moderada; evitar jejum prolongado e hipoglicemia |
 | **Clozapina / olanzapina** | Ganho de peso e resistência à insulina; cafeína eleva o nível da clozapina (CYP1A2) | Priorizar fibra, proteína e controle de carbo simples; cafeína estável; não usar "corte agressivo" para compensar ganho do remédio |
@@ -36,3 +38,7 @@ Se houver qualquer item, `auditoria.py` emite um INFO apontando para este arquiv
 4. Usa fitoterápico, chá "natural" ou suplemento por conta própria?
 
 > Nome do remédio desconhecido ou classe não listada: registrar como texto livre e tratar como "conferir com o prescritor" antes de cafeína, termogênico ou déficit > 15%.
+
+## Referências (antidepressivos e peso)
+- Gafoor R, Booth HP, Gulliford MC. Antidepressant utilisation and incidence of weight gain during 10 years' follow-up: population based cohort study. *BMJ*. 2018;361:k1951. [DOI:10.1136/bmj.k1951](https://doi.org/10.1136/bmj.k1951). Coorte; associação, não causalidade.
+- Petimar J et al. Medication-Induced Weight Change Across Common Antidepressant Treatments: A Target Trial Emulation Study. *Ann Intern Med*. 2024;177(8):993-1003. [DOI:10.7326/M23-2742](https://doi.org/10.7326/M23-2742). n=183.118; adesão baixa (28–41%).

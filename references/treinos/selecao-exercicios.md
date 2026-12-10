@@ -50,7 +50,7 @@ Posições próximas no ranking quase empatam. O que manda é volume e progress�
 
 **Por que o ranking prioriza alongar o músculo, mas sem exagero.** A meta-análise de Varovic et al. 2025 (12 estudos) mostra que treinar em comprimento longo dá vantagem regional **trivial**: SMD ≈ 0,05–0,09, com todos os intervalos cruzando zero. A posição alongada desempata a escolha, mas não substitui volume e progressão.
 
-## Maximizar volume por região (peito, glúteo, deltoides, costas, abdômen)
+## Maximizar volume por região (peito, glúteo, deltoides, costas, pernas, braços, abdômen)
 
 Regra geral: o volume visual vem de **séries duras suficientes + progressão de carga + ROM completa + gordura baixa o bastante para aparecer**. A escolha do exercício ajusta *onde* cresce; raramente muda *quanto*.
 
@@ -89,17 +89,75 @@ O que isso significa na prática:
 
 ### Deltoides (ombro "largo")
 
-- A largura vem do **deltoide lateral**: a elevação lateral é a ferramenta principal (cabo ≈ halter, Larsen 2025). Jones 2025 (preprint): o deltoide lateral cresceu ~18–20%, sem diferença entre viés alongado e encurtado.
-- O desenvolvimento trabalha mais o **anterior** (EMG), que já recebe muito estímulo de supinos. Coratella 2020 (EMG): variações da elevação lateral mudam pouco o lateral.
-- O posterior dá profundidade lateral e "3D": crucifixo invertido (Jones 2025).
-- Não há ensaio de hipertrofia desenvolvimento vs elevação lateral (grau C).
-- **Receita prática:** elevação lateral 2–3×/semana (dá para fazer muitas séries, baixo custo de recuperação) + crucifixo invertido; o desenvolvimento é opcional se já há supino.
+O que existe de estudo (dez/2026):
+
+| Estudo | Desenho | Achado | Grau |
+|---|---|---|---|
+| Larsen 2025 | 10 sem, um braço com cabo e outro com halter, ultrassom | Elevação lateral no cabo ≈ com halter para o deltoide lateral | A |
+| Jones 2025 (preprint) | Ressonância, crucifixo invertido e elevação lateral, viés alongado × encurtado | Deltoide lateral ~18–20% e posterior cresceram, sem diferença entre os vieses | B (não revisado) |
+| Ghionna 2025 | ECR, 22 adultos, elevação, rotação e desenvolvimento, oclusão (BFR) × carga alta | Ganhos parecidos; mede circunferência do braço, não o deltoide | C |
+| Coratella 2020 | EMG | Variações da elevação lateral mudam pouco o deltoide lateral; o desenvolvimento ativa mais o anterior | C |
+
+- A largura vem do **deltoide lateral**, e a elevação lateral é a ferramenta principal.
+- O **anterior** já recebe muito estímulo dos supinos; o desenvolvimento é opcional para ele.
+- O **posterior** dá a profundidade "3D" ao ombro; use crucifixo invertido.
+- Lacunas: não há ensaio de hipertrofia de desenvolvimento × elevação lateral, nem de trapézio (encolhimento), em adultos saudáveis (grau C).
+- **Receita prática:** elevação lateral 2–3×/semana (aguenta muitas séries e cansa pouco) + crucifixo invertido. Desenvolvimento só se não houver supino.
 
 ### Costas (largura e espessura)
 
-- Sem ensaio de hipertrofia puxada vs remada nem de crescimento regional do latíssimo (NCT07360236 ainda não começou). Paoli 2016 mostrou hipertrofia de fibras do latíssimo com programa de puxada + remada (sem grupo controle).
-- EMG (Di Fonza 2026): a largura da pegada muda pouco a ativação do latíssimo.
+O que existe de estudo (dez/2026), e é pouco:
+
+| Estudo | Desenho | Achado | Grau |
+|---|---|---|---|
+| Paoli 2016 | 8 sem, programa com puxada + remada, biópsia | Fibras do latíssimo cresceram (sem grupo controle) | B |
+| Gonçalves Dias 2026 | ECR, 22 treinados, puxar+puxar × empurrar+puxar | Força na puxada subiu igual; não mediu o latíssimo | C (para costas) |
+| Wolf 2025 | 30 treinados, um braço com parcial alongada e outro com ROM completa, inclui puxada | Bíceps e tríceps cresceram igual; força na puxada parecida | C (para costas) |
+| Di Fonza 2026 / Lu 2026 | Revisão de EMG / EMG da puxada com pegadores diferentes | Largura e tipo de pegada mudam pouco o latíssimo | C |
+
+- **Não há ensaio de hipertrofia do latíssimo, trapézio ou romboides comparando exercícios** (PubMed, dez/2026). O ensaio de puxada × remada com ressonância (NCT07360236) ainda não começou.
 - **Receita prática:** 1 puxada vertical (barra fixa/puxada) + 1 remada, ROM completa com alongamento no topo, 10–20 séries/semana. Pegada é preferência e conforto.
+
+### Pernas (quadríceps, posteriores, adutores, panturrilha)
+
+É a região com mais estudo direto (ressonância e ultrassom):
+
+| Estudo | Desenho | Achado | Grau |
+|---|---|---|---|
+| Kinoshita 2026 | Ressonância, 12 sem, uma perna na extensora e a outra no leg press | Quadríceps total igual (+7,1% vs +4,9%). O leg press **não cresceu o reto femoral**, mas cresceu glúteo máximo (+15,4%) e adutor magno (+6,2%) | A |
+| Kassiano 2026 | ECR, 63 mulheres, 8 sem, agachamento no Smith × extensora | Extensora: reto femoral muito mais (+11 a +17% vs +2 a +8%). Agachamento: mais vasto lateral distal | A |
+| Burke 2024 | Leg press × extensora | Leg press ~3× mais vasto lateral; extensora ~2× mais reto femoral | A |
+| Kubo 2019 | Ressonância, agachamento completo × meio | Completo cresceu mais glúteo e adutores; vastos iguais | A |
+| Plotkin 2026 | Ressonância, 16 treinados, 8 sem, parcial alongada × ROM completa (leg press, extensora, flexora) | Vasto lateral cresceu igual | A |
+| Maeo 2021 | Ressonância, flexora sentada × deitada | Sentada (posterior alongado): +14% vs +9% | A |
+| Bourne 2017 | Ressonância, 10 sem, nórdico × extensão de quadril | Nórdico cresce mais o semitendinoso; extensão de quadril pega mais bíceps femoral longo e semimembranoso | A |
+| Morin 2026 | Ressonância + modelo, nórdico × stiff | Nórdico concentra no semitendinoso; stiff um pouco mais no semimembranoso | B |
+| Kinoshita 2023 | Ressonância, panturrilha em pé × sentada | Em pé cresceu mais o gastrocnêmio; sóleo parecido | A |
+| Kassiano 2023 | 8 sem, panturrilha parcial alongada × completa × parcial encurtada | Gastrocnêmio medial: alongada +15% vs completa +7% vs encurtada +3% | A |
+| Kassiano 2024 | 61 mulheres, 6 sem, 6 × 9 × 12 séries/semana de panturrilha | 12 séries cresceram mais que 6 (soma do tríceps sural +12% vs +7%) | A |
+
+- **Quadríceps:** um composto (leg press, hack ou agachamento fundo) faz os vastos; o **reto femoral precisa da extensora** (Kinoshita 2026, Kassiano 2026, Burke 2024).
+- **Posteriores:** a flexora sentada é a base. Combine com um exercício de quadril (stiff/RDL ou extensão de quadril) para cobrir as cabeças que a flexora pega menos. O nórdico protege contra lesão, mas foca o semitendinoso.
+- **Adutores:** agachamento fundo e leg press já crescem o adutor magno (Kubo 2019, Kinoshita 2026); a cadeira adutora é complemento.
+- **Panturrilha:** em pé, com a parte de baixo (calcanhar descendo) bem alongada, 10–12+ séries/semana.
+- **Receita prática:** leg press/agachamento + extensora + flexora sentada + stiff, e panturrilha em pé. Cerca de 10–20 séries/semana por músculo.
+
+### Braços (bíceps, braquial, tríceps)
+
+| Estudo | Desenho | Achado | Grau |
+|---|---|---|---|
+| Maeo 2023 | Ressonância, 12 sem, tríceps acima da cabeça × braço ao lado do corpo | Acima da cabeça cresceu ~1,4× mais o tríceps total (cabeça longa principalmente) | A |
+| Kobayashi 2026 | Ressonância, 12 sem, rosca inclinada × Scott | Total igual (+17,6% vs +19,2%). Inclinada cresceu mais o bíceps; Scott mais o braquial e braquiorradial | A |
+| Kassiano 2025 | 63 mulheres, 8 sem, Scott × inclinada | Inclinada cresceu mais o bíceps proximal, Scott o distal | A |
+| Attarieh 2025 | 15 homens, 10 sem, Scott × rosca bayesiana (braço atrás) | Crescimento parecido no bíceps e braquial | A |
+| Larsen 2026 | 24 homens, 10 sem, rosca no cabo com ombro estendido × neutro | Sem diferença | A |
+| Pedrosa 2023 | 19 mulheres, rosca só na parte inicial (alongada) × final | Parte alongada cresceu mais o bíceps distal | A |
+| Kassiano 2026 | Mulheres, 8 sem, rosca unilateral × bilateral | Crescimento igual | A |
+
+- **Tríceps:** tenha uma extensão acima da cabeça (cabo/halter). O supino sozinho cresce pouco a cabeça longa.
+- **Bíceps/braquial:** o tipo de rosca muda **onde** cresce, não o total. Faça 2 tipos (Scott + inclinada, ou outra combinação) e desça bem, sem cortar a parte alongada.
+- Unilateral ou bilateral, cabo ou halter: tanto faz. Escolha pelo conforto.
+- **Receita prática:** 2 roscas + 2 de tríceps (1 acima da cabeça), cerca de 6–12 séries/semana diretas além das puxadas e supinos.
 
 ### Abdômen
 
@@ -178,3 +236,19 @@ O que existe de estudo, do mais forte ao mais fraco (dez/2026):
 - Paoli A et al. 2016, *Nutrients* — hipertrofia de fibras do latíssimo ([10.3390/nu8060331](https://doi.org/10.3390/nu8060331)).
 - Di Fonza et al. 2026, *J Funct Morphol Kinesiol* — revisão de EMG do latíssimo ([10.3390/jfmk11030315](https://doi.org/10.3390/jfmk11030315)).
 - Ensaio registrado NCT07360236 — puxada vs remada, ressonância; em dez/2026 ainda não recrutava ([ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT07360236)).
+- Ghionna L et al. 2025, *Muscles* — oclusão (BFR) × carga alta nos músculos do ombro ([10.3390/muscles4030034](https://doi.org/10.3390/muscles4030034)).
+- Gonçalves Dias W et al. 2026, *JSCR* 40(4) — divisões sinergista × não sinergista ([10.1519/JSC.0000000000005336](https://doi.org/10.1519/JSC.0000000000005336)).
+- Wolf M et al. 2025, *PeerJ* — parcial alongada × ROM completa em treinados, membros superiores ([10.7717/peerj.18904](https://doi.org/10.7717/peerj.18904)).
+- Lu D et al. 2026, *J Sports Sci Med* — EMG da puxada com pegadores diferentes ([10.52082/jssm.2026.934](https://doi.org/10.52082/jssm.2026.934)).
+- Kinoshita M et al. 2026, *MSSE* 58(7) — extensora × leg press, volume de 17 músculos por ressonância ([10.1249/MSS.0000000000003957](https://doi.org/10.1249/MSS.0000000000003957)).
+- Kassiano W et al. 2026, *JSCR* 40(4) — agachamento × extensora em mulheres ([10.1519/JSC.0000000000005338](https://doi.org/10.1519/JSC.0000000000005338)).
+- Plotkin DL et al. 2026, *MSSE* — parcial alongada × ROM completa, vasto lateral em treinados ([10.1249/MSS.0000000000004183](https://doi.org/10.1249/MSS.0000000000004183)).
+- Bourne MN et al. 2017, *Br J Sports Med* — nórdico × extensão de quadril, ressonância dos posteriores ([10.1136/bjsports-2016-096130](https://doi.org/10.1136/bjsports-2016-096130)).
+- Morin T et al. 2026, *MSSE* — dano e hipertrofia por cabeça dos posteriores, nórdico × stiff ([10.1249/MSS.0000000000004142](https://doi.org/10.1249/MSS.0000000000004142)).
+- Kassiano W et al. 2023, *JSCR* 37(9) — panturrilha parcial alongada × completa ([10.1519/JSC.0000000000004460](https://doi.org/10.1519/JSC.0000000000004460)).
+- Kassiano W et al. 2024, *Int J Sports Med* — 6 × 9 × 12 séries de panturrilha ([10.1055/a-2316-7885](https://doi.org/10.1055/a-2316-7885)).
+- Kobayashi Y et al. 2026, *J Sports Sci* — rosca inclinada × Scott, ressonância por músculo ([10.1080/02640414.2026.2741751](https://doi.org/10.1080/02640414.2026.2741751)).
+- Attarieh P et al. 2025, *Eur J Sport Sci* — Scott × rosca com ombro estendido ([10.1002/ejsc.12279](https://doi.org/10.1002/ejsc.12279)).
+- Larsen S et al. 2026, *Front Physiol* — ângulo do ombro na rosca no cabo ([10.3389/fphys.2026.1750722](https://doi.org/10.3389/fphys.2026.1750722)).
+- Pedrosa GF et al. 2023, *Sports* — rosca na parte inicial × final da amplitude ([10.3390/sports11020039](https://doi.org/10.3390/sports11020039)).
+- Kassiano W et al. 2026, *Eur J Appl Physiol* — rosca unilateral × bilateral ([10.1007/s00421-025-06033-4](https://doi.org/10.1007/s00421-025-06033-4)).

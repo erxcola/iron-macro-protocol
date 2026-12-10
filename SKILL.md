@@ -163,6 +163,7 @@ Essa SKILL.md é a orquestração. Os conteúdos abaixo são preenchidos conform
 - `scripts/api_config.py` — gerencia credenciais e APIs por perfil (`hevy`, `intervals_icu`, `strava`, `custom`).
 - `scripts/sync.py` — sync unificado multi-perfil e multi-API (força + cardio + sono, e `--from-app` do web app: peso, sono e aderência às refeições) para o SQLite local.
 - `scripts/macros.py` — TMB (Mifflin-St Jeor) + TDEE + split de macros por objetivo.
+- `scripts/treino_calc.py gasto|recuperacao` — kcal do treino resistido (MET do Compendium 2024 × TMB/24 × horas) e horas de recuperação por músculo (RIR, séries na sessão, excêntrico/novo). Fontes em `treinos/evidencia.md` §10–11.
 - `scripts/db.py` — read/write no SQLite por perfil (`--perfil <nome>`): `medicoes`, `treinos_executados`, `cardio_executado`, `sono_bemestar`, `fotos`, `planos`.
 - `scripts/analise_progresso.py` — analisa média móvel de peso, *double progression* de cargas, sinais de deload, sono e FC de repouso. Sugere **ajuste semanal de kcal** pela taxa real de peso × objetivo (emagrecimento 0,5–1 %/sem; platô ≥ 14 dias → −100 a −150 kcal; perda > 1 %/sem → +150; hipertrofia 0–0,5 %/sem) e pede alinhamento com o médico se houver medicação. Antes de cortar confere a **aderência** dos últimos 14 dias (refeições marcadas no IronMacro, importadas por `sync.py --from-app`): abaixo de 80 % não sugere corte — resolve a aderência primeiro.
 - `scripts/busca_estudos.py` — busca estudos científicos comprovados no PubMed (Meta-análises, Revisões Sistemáticas e ECRs) e na base local `references/`.

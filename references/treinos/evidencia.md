@@ -55,6 +55,17 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Uso na skill:** reforça que o retorno de volume alto em treinados é incerto e pequeno. Não muda o piso de ~10 séries (§1.1), mas justifica **não empurrar acima de ~20** quando recuperação, tempo ou adesão estão apertados.
 - **Ref:** Steele J, Gschneidner N, Carlson L, Fisher JP. A test of higher and lower fractional volumes of resistance training upon arm and thigh muscle area: A multi-site randomised trial. *SportRxiv*. 2026. [DOI:10.51224/sportrxiv.810](https://doi.org/10.51224/sportrxiv.810)
 
+### 1.7 Remmert et al. (2025) — teto de volume por sessão (preprint)
+
+[SportRxiv 537](https://doi.org/10.51224/srxiv.537), meta-regressões de volume por sessão.
+
+- O ganho cresce com as séries por sessão, mas com retorno decrescente.
+- Ponto em que mais séries deixam de dar vantagem detectável:
+  - **~11 séries fracionárias** por músculo por sessão para hipertrofia;
+  - **~2 séries diretas** para força.
+- Há poucos dados com volumes muito altos por sessão. Não dá para dizer se passar disso **atrapalha**, só que não ajuda de forma detectável.
+- **Uso na skill:** acima de ~10 séries do mesmo músculo numa sessão, divida em mais dias. Isso casa com a frequência ≥2×/sem do §1.2.
+
 ---
 
 ## 2. Proximidade de falha — o quanto empurrar
@@ -332,7 +343,65 @@ Protocolo prático completo: `references/treinos/cardio.md`.
   - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais.
   - 4w92y (2026): mecanismos seletivos e dose-resposta da fadiga aguda (queda de força vs velocidade).
   - r958n (2023) é o protocolo das meta-regressões de volume já usadas em §1.1; j96e7 é o protocolo de Wolf 2023 (§6.1).
+- Ranking de exercícios (`selecao-exercicios.md`): faltam ensaios de hipertrofia para peito (crucifixo vs supino), costas (puxada vs remada), deltoide posterior e abdômen. Nesses músculos o ranking é grau C.
+- Remmert 2025 (teto por sessão, §1.7) ainda é preprint.
+- Recuperação (§10.2) e gasto (§11.2) são regras práticas derivadas, não fórmulas validadas. Calibrar pelo desempenho e pelo peso.
 - Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
+
+---
+
+## 10. Recuperação entre sessões do mesmo músculo
+
+### 10.1 O que a evidência diz
+- **Falha atrasa a recuperação.** Morán-Navarro et al. 2017 ([10.1007/s00421-017-3725-7](https://doi.org/10.1007/s00421-017-3725-7)): com o volume igualado, ir à falha atrasou a volta do desempenho em **24–48 h** a mais que parar com reps de sobra.
+- **Síntese proteica** fica elevada por ~24–36 h em treinados, talvez até ~48 h ([MacDougall 1995](https://pubmed.ncbi.nlm.nih.gov/8563679/)). Por isso treinar o músculo a cada ~48–72 h aproveita melhor a semana.
+- **Dano muscular cai com as semanas.** Damas et al. 2016 ([J Physiol](https://pubmed.ncbi.nlm.nih.gov/27219125/)): o dano é máximo nas primeiras sessões e mínimo na 10ª semana (efeito da carga repetida). Exercício novo ou volta de pausa pede mais folga.
+- **Sexo:** não há evidência de que mulheres se recuperem mais rápido. A revisão de escopo de Amdi et al. 2025 ([10.1055/a-2563-9449](https://doi.org/10.1055/a-2563-9449)) achou diferenças pequenas ou nulas na fadiga entre os sexos.
+
+### 10.2 Cálculo (regra prática, `scripts/treino_calc.py recuperacao`)
+
+Horas até treinar o mesmo músculo de novo com desempenho cheio:
+
+| Fator | Horas |
+|---|---|
+| RIR ≥ 2 | 24 (base) |
+| RIR 1 | 36 (base) |
+| Falha (RIR 0) | 48 (base) |
+| > 10 séries do músculo na sessão | +24 |
+| Ênfase excêntrica/alongada forte, ou exercício novo / volta de pausa | +24 |
+| Teto | 96 |
+
+Não é fórmula validada: são os achados acima somados. **Confirme pelo desempenho.** Se as reps com a mesma carga caírem na sessão seguinte do músculo, dê mais 24 h ou corte séries.
+
+## 11. Gasto calórico do treino resistido
+
+### 11.1 O que a evidência diz
+- **Compendium 2024** (Herrmann et al., [10.1016/j.jshs.2023.10.010](https://doi.org/10.1016/j.jshs.2023.10.010); valores conferidos em [pacompendium.com](https://pacompendium.com/conditioning-exercise/)):
+
+  | Código | Atividade | MET |
+  |---|---|---|
+  | 02050 | musculação vigorosa | 6,0 |
+  | 02052 | agachamento/terra | 5,0 |
+  | 02054 | vários exercícios, 8–15 reps | 3,5 |
+  | 02055 | circuito/supersets | 5,8 |
+  | 02056 | peso corporal, geral | 3,0 |
+  | 02057 | peso corporal, alta intensidade | 6,5 |
+
+- **A medida é imprecisa.** Mitchell et al. 2024 ([10.1007/s40279-024-02047-8](https://doi.org/10.1007/s40279-024-02047-8), revisão de escopo, 166 estudos): a calorimetria indireta subestima o gasto do treino resistido, porque a parte anaeróbia pode passar de 40%.
+- **EPOC é pequeno.** O gasto extra depois da sessão é de dezenas de kcal, não de centenas. Não conte com ele.
+
+### 11.2 Cálculo (`scripts/treino_calc.py gasto`)
+
+- `kcal da sessão = MET × (TMB ÷ 24) × horas`.
+  - Usar a TMB da própria pessoa (Mifflin) corrige o MET para mulheres e pessoas menores.
+  - As horas são da sessão inteira, descansos incluídos.
+- `kcal líquida = (MET − 1) × (TMB ÷ 24) × horas`. É o que somar a um TDEE calculado **sem** o treino.
+- `TDEE = TMB × fator sem treino + média diária da kcal líquida`.
+  - Fator sem treino: 1,2 para quem trabalha sentado; 1,3–1,4 para quem tem rotina ativa.
+- Padrão do script: **3,5 MET**, conservador. Use 5–6 só em sessão densa, com descanso curto e compostos pesados.
+- Exemplo: TMB 1.550, 4 sessões de 60 min a 3,5 MET dão ~161 kcal líquidas por sessão, ~92 kcal/dia de média.
+
+A estimativa erra para os dois lados. A calibração pelo peso real (`nutricao/calculo-macros.md` §5) é quem decide.
 
 ---
 

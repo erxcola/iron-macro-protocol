@@ -18,6 +18,8 @@ Implementação: `scripts/macros.py`. Este arquivo explica as escolhas; números
 
 Na dúvida entre dois, escolha o **menor**: fatores costumam superestimar, e a calibração (§5) corrige.
 
+**Alternativa com o treino separado:** `TDEE = TMB × fator sem treino (1,2–1,4) + kcal líquida média do treino`. A kcal líquida sai de `scripts/treino_calc.py gasto` (`treinos/evidencia.md` §11). Use um caminho ou o outro, nunca os dois, senão o treino é contado duas vezes.
+
 ## 3. Ajuste por objetivo (padrão do script)
 | Objetivo | kcal | Proteína |
 |---|---|---|

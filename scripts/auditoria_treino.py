@@ -47,7 +47,7 @@ SELECAO = {
     "Posterior": (("seated leg curl",),
                   "falta flexora sentada (quadril flexionado alonga o posterior): Maeo 2021, sentada > deitada", ()),
     "Panturrilha": (("standing calf",),
-                    "falta panturrilha em pé (gastrocnêmio); a sentada pega mais o sóleo: Kassiano 2023",
+                    "falta panturrilha em pé (gastrocnêmio); a em pé cresce o sóleo igual à sentada: Kinoshita 2023",
                     ("tornozelo", "aquiles", "aquileu")),
     "Quadriceps": (("leg extension",),
                    "falta cadeira extensora (o reto femoral cresce pouco no leg press/agachamento): Burke 2024", ()),

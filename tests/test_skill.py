@@ -476,3 +476,20 @@ def test_auditoria_treino_aquecimento():
     assert any("Squat" in m and "re-aquecimento" in m for m in msgs)
     ok = [{"title": "Full", "exercises": [ex("Bench Press (Barbell)", 2), ex("Squat (Barbell)", 2)]}]
     assert at.auditar_aquecimento(ok) == []
+
+
+def test_treino_calc_gasto_e_recuperacao():
+    import treino_calc
+
+    g = treino_calc.gasto_treino(1600, 60, "musculacao_vigorosa", sessoes_semana=4, fator_base=1.2)
+    assert g["kcal_sessao_bruto"] == 400
+    assert g["kcal_sessao_liquido"] == 333
+    assert g["tdee_kcal"] == round(1600 * 1.2 + 333.33 * 4 / 7)
+    with pytest.raises(ValueError):
+        treino_calc.gasto_treino(1600, 60, "zumba")
+
+    assert treino_calc.recuperacao_horas(2, 6)["horas"] == 24
+    assert treino_calc.recuperacao_horas(0, 6)["horas"] == 48
+    falha_volume_novo = treino_calc.recuperacao_horas(0, 12, novo=True)
+    assert falha_volume_novo["horas"] == 96
+    assert falha_volume_novo["max_sessoes_semana_musculo"] == 1

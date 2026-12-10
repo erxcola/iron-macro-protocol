@@ -24,21 +24,31 @@ Como escolher **qual** exercício entra no treino. Volume, RIR e descanso ficam 
 
 > Limite da evidência: os estudos mais fortes são com homens treinados de <30 anos. Para mulheres, iniciantes e >50 anos há pouca comparação direta entre exercícios. Nesses casos, aplique as regras como **preferência**, não como obrigação.
 
-## Por músculo
+## Ranking por músculo (melhor → pior para hipertrofia)
 
-| Músculo | Prioridade (posição alongada / melhor dado) | Complementa | Evitar como **único** exercício | Base |
-|---|---|---|---|---|
-| Peito | supino/chest press com descida completa; crucifixo/peck-deck com alongamento controlado | supino inclinado (porção clavicular) | flexão/supino com meia descida | ângulo do banco muda a região |
-| Costas (dorsal) | puxada/barra com alongamento total no topo; remada com escápula indo à frente | remada apoiada no peito | puxada parcial, sem estender o braço | Wolf 2023 |
-| Deltoide lateral | elevação lateral no cabo (tensão embaixo) ou com halter inclinado | elevação com halter | só desenvolvimento | perfil de resistência |
-| Deltoide posterior | crucifixo invertido na máquina, face pull | remadas | — | — |
-| Bíceps | **rosca Scott** com braço esticado, **rosca no cabo com braço atrás do corpo** | rosca inclinada com halter (pico de carga no meio do movimento), rosca martelo (braquial/braquiorradial) | só rosca martelo ou "rosca 21 de cima" | Sato 2021: 0–50° > 80–130°; Pinto 2012; Zabaleta-Korta 2023 (evidencia §6.2) |
-| Tríceps | **extensão acima da cabeça** (cabo/halter) | tríceps testa, pushdown | **só pushdown** | Maeo 2023: overhead > pushdown, mesmo com menos carga |
-| Quadríceps | **agachamento profundo** / hack / leg press com joelho bem flexionado | **cadeira extensora** (reto femoral) | só meio agachamento | Kubo 2019, Bloomquist 2013; Burke 2024: a extensora cresceu ~2× mais o reto femoral, o leg press ~3× mais o vasto lateral |
-| Posteriores de coxa | **flexora sentada** (quadril flexionado) + **stiff/RDL** | flexora deitada | só flexora deitada | Maeo 2021: sentada > deitada |
-| Glúteo máximo | agachamento profundo, búlgaro, RDL, hip thrust | abdução (glúteo médio) | só hip thrust curto ou só abdução | Kubo 2019: o agachamento completo cresceu mais o glúteo e os adutores |
-| Panturrilha | **em pé** com pausa no alongamento (gastrocnêmio) | sentada (sóleo) | só sentada | Kassiano 2023; ~99% de chance de vantagem da em pé no gastrocnêmio |
-| Abdômen | abdominal com carga no cabo, com flexão completa da coluna | prancha só como estabilidade | só prancha | — |
+Grau da evidência:
+- **A**: ensaio de hipertrofia medida (ressonância ou ultrassom) comparando os exercícios.
+- **B**: ensaio de hipertrofia indireto ou só regional.
+- **C**: só EMG, biomecânica ou perfil de resistência. É um palpite bem fundamentado, não prova.
+
+Posições próximas no ranking quase empatam. O que manda é volume e progressão. O ranking diz o que escolher **primeiro** e o que combinar.
+
+| Músculo | 1º | 2º | 3º / complemento | Pior como **único** | Grau | Base |
+|---|---|---|---|---|---|---|
+| Peito | supino **inclinado** 30–45° com descida completa | supino reto / chest press | crucifixo ou peck-deck com alongamento controlado | supino/flexão com meia descida | B | Chaves 2020: o inclinado cresceu mais a porção superior e empatou nas outras regiões. Crucifixo vs supino sem ensaio confiável |
+| Costas (dorsal) | puxada/barra com braço todo esticado no topo | remada com a escápula indo à frente (apoiada no peito ou unilateral) | pullover no cabo | puxada parcial, sem estender o braço | C | Sem ensaio de hipertrofia puxada vs remada. A largura da pegada quase não muda a EMG |
+| Deltoide lateral | **elevação lateral** (cabo ≈ halter) | elevação lateral inclinada / máquina | desenvolvimento | só desenvolvimento | A (cabo × halter); C (vs desenvolvimento) | Larsen 2025: cabo e halter cresceram igual em treinados |
+| Deltoide posterior | crucifixo invertido (máquina/cabo) | face pull | remadas com cotovelo aberto | — | C | — |
+| Bíceps | **rosca Scott** com braço esticado / cabo com braço atrás do corpo | rosca inclinada com halter | rosca direta | só rosca martelo ou "21 de cima" | B | Sato 2021: 0–50° > 80–130°; Pinto 2012; Zabaleta-Korta 2023 (evidencia §6.2) |
+| Tríceps | **extensão acima da cabeça** (cabo/halter) | tríceps testa | pushdown | só pushdown | A | Maeo 2023: overhead cresceu ~1,4× mais o tríceps total (cabeça longa principalmente), mesmo com menos carga |
+| Quadríceps (vastos) | **leg press / hack / agachamento profundo** | búlgaro | — | meio agachamento | A | Burke 2024: o leg press cresceu ~3× mais o vasto lateral que a extensora; Kubo 2019: agachamento completo > meio |
+| Quadríceps (reto femoral) | **cadeira extensora** | — | — | só composto | A | Burke 2024: a extensora cresceu ~2× mais o reto femoral que o leg press |
+| Posteriores de coxa | **flexora sentada** (quadril flexionado) | stiff / RDL | flexora deitada | só flexora deitada | A | Maeo 2021: sentada +14% vs deitada +9% no volume total. Frouin 2024: o crescimento entre as cabeças varia de pessoa para pessoa, então combine flexão de joelho e extensão de quadril |
+| Glúteo máximo | **hip thrust ≈ agachamento profundo** (empate) | búlgaro, RDL | abdução (glúteo médio) | só abdução ou hip thrust curto | A | Plotkin 2023 e Krause Neto 2025 (meta-análise): os dois crescem o glúteo igual; o agachamento ainda cresce quadríceps e adutores, ou seja, rende mais por série |
+| Panturrilha | **em pé** com pausa no alongamento | leg press "toe press" com joelho esticado | sentada | só sentada | A | Kinoshita 2023: gastrocnêmio +9–12% em pé vs ~1–2% sentada; sóleo cresceu **igual** nas duas |
+| Abdômen | abdominal com carga no cabo, flexão completa da coluna | elevação de pernas | prancha (estabilidade) | só prancha | C | — |
+
+**Por que o ranking prioriza alongar o músculo, mas sem exagero.** A meta-análise de Varovic et al. 2025 (12 estudos) mostra que treinar em comprimento longo dá vantagem regional **trivial**: SMD ≈ 0,05–0,09, com todos os intervalos cruzando zero. A posição alongada desempata a escolha, mas não substitui volume e progressão.
 
 ## Trocas rápidas (quando a auditoria acusar)
 
@@ -59,3 +69,16 @@ Como escolher **qual** exercício entra no treino. Volume, RIR e descanso ficam 
   - nada de impacto.
 
   A auditoria só avisa ("INFO"). Ela não força a troca quando o perfil registra uma lesão relacionada.
+
+## Fontes do ranking
+
+- Chaves SFN et al. 2020, *Int J Exerc Sci* 13(6) — supino reto vs inclinado ([PMC7449336](https://pmc.ncbi.nlm.nih.gov/articles/PMC7449336/)).
+- Larsen S et al. 2025, *Front Physiol* — elevação lateral cabo vs halter ([10.3389/fphys.2025.1611468](https://doi.org/10.3389/fphys.2025.1611468)).
+- Maeo S et al. 2023, *Eur J Sport Sci* 23(7) — tríceps overhead vs braço neutro ([10.1080/17461391.2022.2100279](https://doi.org/10.1080/17461391.2022.2100279)).
+- Burke R et al. 2024, *J Sci Sport Exerc* — leg press vs extensora ([10.1007/s42978-024-00299-4](https://doi.org/10.1007/s42978-024-00299-4)).
+- Maeo S et al. 2021, *MSSE* 53(4) — flexora sentada vs deitada ([10.1249/MSS.0000000000002523](https://doi.org/10.1249/MSS.0000000000002523)).
+- Frouin A et al. 2024, *Scand J Med Sci Sports* — distribuição individual entre as cabeças dos posteriores ([10.1111/sms.14608](https://doi.org/10.1111/sms.14608)).
+- Plotkin DL et al. 2023, *Front Physiol* — hip thrust vs agachamento ([10.3389/fphys.2023.1279170](https://doi.org/10.3389/fphys.2023.1279170)).
+- Krause Neto W et al. 2025, *Front Physiol* — meta-análise de hipertrofia do glúteo máximo ([10.3389/fphys.2025.1542334](https://doi.org/10.3389/fphys.2025.1542334)).
+- Kinoshita M et al. 2023, *Front Physiol* — panturrilha em pé vs sentada ([10.3389/fphys.2023.1272106](https://doi.org/10.3389/fphys.2023.1272106)).
+- Varovic D et al. 2025, *Int J Sports Med* — comprimento muscular e hipertrofia regional ([10.1055/a-2615-4935](https://doi.org/10.1055/a-2615-4935)).

@@ -4,7 +4,7 @@ Regras em references/treinos/selecao-exercicios.md. Cada achado é (nível, mens
 "AVISO" = volume abaixo de 10 séries/sem (ACSM 2026) ou acima de 25; "INFO" = troca sugerida
 ou volume baixo justificado por lesão registrada em perfil.saude.lesoes, e aquecimento
 específico ausente (1º exercício da sessão e composto de perna depois de membro superior).
-Séries contam 1 no músculo-alvo e 0,5 no auxiliar (contagem fracionária, Pelland 2025).
+Séries contam 1 no músculo-alvo e 0,5 no auxiliar (contagem fracionária, Pelland 2026).
 
 Uso: auditoria_treino.py --perfil <nome> [--dir pasta-com-rotinas]
 """

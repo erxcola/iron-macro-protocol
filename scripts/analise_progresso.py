@@ -206,7 +206,7 @@ MUSCLE_CONTRIBUTIONS: list[tuple[tuple[str, ...], dict[str, float]]] = [
 
 
 def _classify_exercise_muscles(exercise_name: str) -> dict[str, float]:
-    """Mapeia exercício para grupos musculares com contagem fracionária (Pelland 2025)."""
+    """Mapeia exercício para grupos musculares com contagem fracionária (Pelland 2026)."""
     low = exercise_name.lower()
     if "close grip" in low and "bench" in low:
         return {"Triceps": 1.0, "Peito": 0.5, "Ombro": 0.5}

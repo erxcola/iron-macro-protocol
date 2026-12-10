@@ -18,15 +18,20 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - **Alvo intermediário:** 12–20 séries/músculo/semana, com séries indiretas contando como meia.
   - **Teto prático:** 25 séries/músculo/semana; acima disso, evidência fraca e custo de recuperação alto.
   - Volume é a alavanca #1; frequência e intensidade modulam.
-- **Ref:** Pelland JC et al. The Resistance Training Dose-Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gain. *Sports Medicine*. 2025 Dec. Buscar no PubMed pelo título; preprint acessível em medRxiv antes da publicação final.
+- **Ref:** Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC. The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains. *Sports Med*. 2026;56(2):481-505. PMID 41343037. [DOI:10.1007/s40279-025-02344-w](https://doi.org/10.1007/s40279-025-02344-w)
+- **Cautela:** ~79 % homens, idade média ~25 anos, volume médio dos estudos ~8 séries/músculo/semana. Acima disso a curva é cada vez mais extrapolada; aplicar a mulheres e mais velhos é suposição.
 
 ### 1.2 Frequência semanal
-- **Força:** moderada. Dentro do Pelland 2025 + preprint medRxiv 2026 citando frequência como lever secundária.
-- **Achado:** quando o volume total semanal é igualado, **frequência de 2× vs 1× por músculo não muda hipertrofia significativamente**. A exceção é em volumes altos (≥18 séries/semana), onde dividir em 2–3 sessões reduz fadiga acumulada e melhora qualidade de execução.
+- **Força:** moderada para "não importa com volume igual"; certeza GRADE baixa a muito baixa para distinguir 1, 2 ou 3×.
+- **Achado:**
+  - Boutagy & McKean 2026 (meta-análise, 16 ECRs com volume semanal igualado, 380 pessoas, ≥6 semanas): efeito da frequência **trivial e não significativo** (g = −0,06; IC95 −0,24 a 0,13; I² = 0 %). 1× vs 3×: pequeno e não significativo a favor de 3× (g = −0,23; IC95 −0,57 a 0,10). Nenhum moderador significativo (só detectaria efeitos grandes). A maioria mediu espessura muscular. **Preprint, sem revisão por pares.**
+  - Pelland 2026 e ACSM 2026 (§6b) vão no mesmo sentido: frequência é forma de distribuir o volume, não alavanca própria.
+  - Lopez 2021 (§4.2): em quem já treina, mais sessões se associaram a mais hipertrofia, mas sem igualar volume.
 - **Uso na skill:**
+  - Primeiro fixar as séries semanais por músculo, depois dividir.
   - Até 12 séries/semana por músculo: 1× ou 2× tanto faz.
-  - 12–20 séries/semana: 2× é mais confortável.
-  - >20 séries/semana: 2–3× obrigatório.
+  - Acima de ~10 séries por músculo numa só sessão, dividir em 2–3× por **prática** (qualidade das últimas séries, duração do treino), não porque a frequência em si faça crescer mais.
+- **Ref:** Boutagy AG, McKean M. Resistance Training Frequency and Muscle Hypertrophy: A Systematic Review and Meta-Analysis of Volume-Equated Trials. *medRxiv* preprint v4, nov 2026. [DOI:10.64898/2026.10.07.26365015](https://doi.org/10.64898/2026.10.07.26365015)
 
 ### 1.3 Schoenfeld, Ogborn & Krieger (2017) — meta-análise clássica de volume
 - **Força:** forte. Revisão sistemática e meta-análise de 15 estudos (*Journal of Sports Sciences*).
@@ -59,9 +64,13 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 
 ### 2.2 Refalo 2023 — failure vs. não-failure direto
 - **Força:** moderada. Meta-análise de 15 estudos.
-- **Achado:** vantagem **trivial** para falha em hipertrofia (ES=0.19); nula ou negativa em força. Custo de recuperação maior.
-- **Uso na skill:** falha não é obrigatória para crescer. É ferramenta ocasional, não protocolo.
-- **Ref:** Refalo MC et al. Influence of Resistance Training Proximity-to-Failure on Muscle Hypertrophy. *Sports Medicine*. 2023.
+- **Achado:**
+  - Qualquer definição de falha vs não-falha: vantagem **trivial** para falha (ES = 0,19; IC95 0,00–0,37), sem efeito de volume-carga nem de carga relativa.
+  - Só falha muscular momentânea vs não-falha: **sem diferença** (ES = 0,12; IC95 −0,13 a 0,37).
+  - Perda de velocidade >25 % vs 20–25 %: **sem diferença** (ES = 0,08). Sugere relação não linear: chegar perto da falha basta, ir até ela acrescenta pouco.
+  - Poucos estudos em treinados; custo de fadiga maior com falha.
+- **Uso na skill:** falha não é obrigatória para crescer. É ferramenta ocasional (última série de isolador), não protocolo.
+- **Ref:** Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ. Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis. *Sports Med*. 2023;53:649-665. [DOI:10.1007/s40279-022-01784-y](https://doi.org/10.1007/s40279-022-01784-y)
 
 ### 2.3 Estudo 2025 — 4-6 RIR vs 1-3 RIR vs 0-3 RIR vs 0 RIR em treinados
 - **Força:** moderada. ECR 2025 em homens treinados, publicação arbitrada em journal de S&C.
@@ -94,6 +103,18 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
   - Isoladores para hipertrofia: **8–15 reps** @ 60–75% 1RM.
   - Reps altas (15–30) ocasionais em isoladores para variedade de estímulo metabólico.
 - **Ref:** Schoenfeld BJ et al. Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis. *J Strength Cond Res*. 2017;31(12):3508-3523. [DOI:10.1519/JSC.0000000000002200](https://doi.org/10.1519/JSC.0000000000002200)
+
+### 4.2 Lopez et al., 2021 — carga baixa vs moderada vs alta até a falha (network MA)
+- **Força:** moderada–forte. Network meta-análise de 28 estudos, 747 adultos saudáveis, todas as séries até a falha voluntária.
+- **Achado:**
+  - **Hipertrofia igual** com carga baixa (>15 RM), moderada (9–15 RM) e alta (≤8 RM).
+  - **Força maior com carga alta e moderada** do que baixa (SMD 0,60–0,63 e 0,34–0,35); alta vs moderada a favor da alta, não significativo (SMD 0,26–0,28; p = 0,068).
+  - Iniciantes crescem mais; em quem já treina, mais sessões se associaram a mais ganho.
+- **Uso na skill:**
+  - Carga é escolha de conforto, articulação e objetivo de força, não de hipertrofia. Com lesão ou dor articular (ex.: tendinite), reps altas perto da falha são substituto válido.
+  - Para manter ou ganhar força, os compostos principais ficam em ≤8–12 RM.
+  - Carga baixa só funciona perto da falha: com >15 reps, segurar 0–2 RIR.
+- **Ref:** Lopez P, Radaelli R, Taaffe DR, et al. Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis. *Med Sci Sports Exerc*. 2021;53(6):1206-1216. [DOI:10.1249/MSS.0000000000002585](https://doi.org/10.1249/MSS.0000000000002585)
 
 ---
 
@@ -228,7 +249,7 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 
 ## 9. Lacunas conhecidas / pendências
 
-- Confirmar DOI final do Pelland 2025 quando sair do preprint para publicação indexada.
+- Boutagy & McKean 2026 (frequência) ainda é preprint; conferir a versão revisada em *Communications in Kinesiology* quando sair.
 - Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada) — literatura 2024–2025 explodiu, com benefícios mais consistentes em músculo biarticular/alongado.
 - Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
 
@@ -236,8 +257,8 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 
 ## Como usar este arquivo
 
-1. Volume semanal por grupo: **Pelland 2025 §1.1 manda.** Nunca prescrever abaixo de 10 ou acima de 25 sem motivo.
+1. Volume semanal por grupo: **Pelland 2026 §1.1 manda.** Nunca prescrever abaixo de 10 ou acima de 25 sem motivo.
 2. RIR / proximidade: **1–3 RIR default**, Robinson §2.1.
 3. Descanso: **3 min em composto pesado**, Schoenfeld §3.1.
 4. Rep range: **livre de 6–30 reps**, Schoenfeld §4.1 — escolher pela ferramenta mecânica, não por mito.
-5. Se o usuário perguntar "por que 12 séries?", resposta é "Pelland 2025 situa o retorno marginal já em declive aqui, e 12 séries deixa margem para subir sem sair da zona bem-estudada". Referência citada.
+5. Se o usuário perguntar "por que 12 séries?", resposta é "Pelland 2026 situa o retorno marginal já em declive aqui, e 12 séries deixa margem para subir sem sair da zona bem-estudada". Referência citada.

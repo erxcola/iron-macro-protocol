@@ -464,6 +464,20 @@ def test_auditoria_treino_volume_selecao_e_lesao():
     assert pant and all(n == "INFO" and "lesão" in m for n, m in pant)
 
 
+
+def test_auditoria_treino_gluteo_extensao_e_abducao():
+    import auditoria_treino as at
+
+    def ex(nome):
+        return {"name": nome, "sets": [{"type": "normal"}] * 4}
+
+    def gluteo(nomes):
+        return [m for _, m in at.auditar_treino([{"exercises": [ex(n) for n in nomes]}])[1] if m.startswith("Gluteo:")]
+
+    assert any("falta abdução" in m for m in gluteo(["Hip Thrust (Barbell)"]))
+    assert any("só abdução" in m for m in gluteo(["Hip Abduction (Machine)"]))
+    assert not any("falta" in m or "só" in m for m in gluteo(["Hip Thrust (Barbell)", "Hip Abduction (Machine)"]))
+
 def test_auditoria_treino_aquecimento():
     import auditoria_treino as at
 

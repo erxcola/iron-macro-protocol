@@ -65,7 +65,7 @@ def recuperacao_horas(rir: int, series_sessao: int, excentrico: bool = False,
     else:
         horas = 24
     if series_sessao > 10:
-        horas += 24  # acima de ~11 séries/sessão: mais fadiga, ganho indetectável (Remmert 2025)
+        horas += 24  # acima de ~11 séries/sessão: mais fadiga, ganho indetectável (Remmert 2026)
     if excentrico or novo:
         horas += 24  # dano maior; efeito de carga repetida ainda não instalado (Damas 2016)
     horas = min(horas, 96)

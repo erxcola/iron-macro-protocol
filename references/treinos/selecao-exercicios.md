@@ -84,7 +84,7 @@ Regra geral: o volume visual vem de **séries duras suficientes + progressão de
 
 ### Costas (largura e espessura)
 
-- Sem ensaio de hipertrofia puxada vs remada nem de crescimento regional do latíssimo (NCT07360236 em andamento). Paoli 2016 mostrou hipertrofia de fibras do latíssimo com programa de puxada + remada (sem grupo controle).
+- Sem ensaio de hipertrofia puxada vs remada nem de crescimento regional do latíssimo (NCT07360236 ainda não começou). Paoli 2016 mostrou hipertrofia de fibras do latíssimo com programa de puxada + remada (sem grupo controle).
 - EMG (Di Fonza 2026): a largura da pegada muda pouco a ativação do latíssimo.
 - **Receita prática:** 1 puxada vertical (barra fixa/puxada) + 1 remada, ROM completa com alongamento no topo, 10–20 séries/semana. Pegada é preferência e conforto.
 
@@ -141,4 +141,4 @@ Regra geral: o volume visual vem de **séries duras suficientes + progressão de
 - Coratella G et al. 2020, *IJERPH* — EMG de variações da elevação lateral ([10.3390/ijerph17176015](https://doi.org/10.3390/ijerph17176015)).
 - Paoli A et al. 2016, *Nutrients* — hipertrofia de fibras do latíssimo ([10.3390/nu8060331](https://doi.org/10.3390/nu8060331)).
 - Di Fonza et al. 2026, *J Funct Morphol Kinesiol* — revisão de EMG do latíssimo ([10.3390/jfmk11030315](https://doi.org/10.3390/jfmk11030315)).
-- Ensaio registrado NCT07360236 — puxada vs remada, ressonância, em andamento ([ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT07360236)).
+- Ensaio registrado NCT07360236 — puxada vs remada, ressonância; em dez/2026 ainda não recrutava ([ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT07360236)).

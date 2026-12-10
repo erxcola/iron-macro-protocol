@@ -32,6 +32,7 @@ REGRAS = [
     (("deadlift",), {"Posterior": 1.0, "Gluteo": 0.5, "Costas": 0.5}),
     (("hip thrust", "glute bridge"), {"Gluteo": 1.0}),
     (("abduction",), {"Gluteo": 1.0}),
+    (("hip extension", "kickback"), {"Gluteo": 1.0}),
     (("split squat", "lunge", "squat", "leg press"), {"Quadriceps": 1.0, "Gluteo": 0.5}),
     (("leg extension",), {"Quadriceps": 1.0}),
     (("calf",), {"Panturrilha": 1.0}),
@@ -49,6 +50,8 @@ SELECAO = {
     "Panturrilha": (("standing calf",),
                     "falta panturrilha em pé (gastrocnêmio); a em pé cresce o sóleo igual à sentada: Kinoshita 2023",
                     ("tornozelo", "aquiles", "aquileu")),
+    "Gluteo": (("abduction",),
+               "falta abdução de quadril (cresce a parte de cima do glúteo máximo e o médio; a extensão cresce mais a de baixo): Attarieh 2026", ()),
     "Quadriceps": (("leg extension",),
                    "falta cadeira extensora (o reto femoral cresce pouco no leg press/agachamento): Burke 2024", ()),
 }
@@ -137,6 +140,8 @@ def auditar_treino(rotinas: list[dict], perfil_cfg: dict | None = None) -> tuple
         if any(l in lesoes for l in liberam):
             msg += f" (mantido por lesão registrada: {lesoes})"
         achados.append(("INFO", f"{m}: {msg}"))
+    if nomes.get("Gluteo") and all("abduction" in n for n in nomes["Gluteo"]):
+        achados.append(("INFO", "Gluteo: só abdução; acrescente hip thrust, agachamento profundo ou extensão de quadril (crescem mais o glúteo máximo): Attarieh 2026, Plotkin 2023"))
     return volume, achados + auditar_aquecimento(rotinas)
 
 

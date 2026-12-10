@@ -55,9 +55,9 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Uso na skill:** reforça que o retorno de volume alto em treinados é incerto e pequeno. Não muda o piso de ~10 séries (§1.1), mas justifica **não empurrar acima de ~20** quando recuperação, tempo ou adesão estão apertados.
 - **Ref:** Steele J, Gschneidner N, Carlson L, Fisher JP. A test of higher and lower fractional volumes of resistance training upon arm and thigh muscle area: A multi-site randomised trial. *SportRxiv*. 2026. [DOI:10.51224/sportrxiv.810](https://doi.org/10.51224/sportrxiv.810)
 
-### 1.7 Remmert et al. (2025) — teto de volume por sessão (preprint)
+### 1.7 Remmert et al. (2026) — teto de volume por sessão
 
-[SportRxiv 537](https://doi.org/10.51224/srxiv.537), meta-regressões de volume por sessão.
+Publicado em *Sports Medicine* (dez 2026; [DOI:10.1007/s40279-026-02590-6](https://doi.org/10.1007/s40279-026-02590-6)), com os mesmos achados do preprint ([SportRxiv 537](https://doi.org/10.51224/srxiv.537)).
 
 - O ganho cresce com as séries por sessão, mas com retorno decrescente.
 - Ponto em que mais séries deixam de dar vantagem detectável:
@@ -210,6 +210,9 @@ Fonte dos números que a skill usa para montar volume semanal, frequência, prox
 - **Achado:**
   - **Iversen et al. (2021):** supersets antagonistas, *drop sets* e *rest-pause* / *myo-reps* podem reduzir o tempo total da sessão pela metade mantendo hipertrofia equivalente quando a proximidade da falha/volume efetivo é igualada, porém com custo metabólico e fadiga local maiores ([DOI:10.1007/s40279-021-01490-1](https://doi.org/10.1007/s40279-021-01490-1)).
   - **Prestes et al. (2019):** 6 semanas de *rest-pause* em indivíduos treinados produziram hipertrofia e resistência muscular comparáveis ou superiores ao tradicional em menor tempo ([DOI:10.1519/JSC.0000000000001923](https://doi.org/10.1519/JSC.0000000000001923)).
+  - **Tsartsapakis et al. (2026)**, meta-análise de 23 estudos em treinados recreacionais: os sistemas avançados dão vantagem **moderada em força** (g = 0,35), mas **nenhuma vantagem relevante em hipertrofia** (g = 0,05, não significativo). Rest-pause teve uma pequena vantagem na hipertrofia ([DOI:10.3390/jfmk11010080](https://doi.org/10.3390/jfmk11010080)).
+  - **Vargas-Molina et al. (2026)**, ECR em 23 treinados, 8 semanas, DXA: rest-pause e drop set com sobrecarga progressiva deram ganhos iguais de massa magra (cerca de +1,2 a 1,4 kg) e de supino ([DOI:10.1111/sms.70327](https://doi.org/10.1111/sms.70327)).
+  - **Conclusão:** são ferramentas para **economizar tempo**, não para crescer mais.
 - **Uso na skill (Myo-Reps seguros):**
   - Aplicar **somente** em isoladores estáveis de final de treino (ex.: elevação lateral, extensora, flexora, panturrilha, rosca/tríceps na polia) quando o tempo estiver curto ou na **S3–S4** de acúmulo.
   - **Execução:** 1 série ativadora `12–15 reps @ 1–2 RIR` → pausa de `15–20 s` (3–5 respirações fundas) → mini-séries de `3–5 reps` com `15–20 s` de descanso entre elas (máx. 3–5 mini-séries ou até perder ≥1 rep da meta).
@@ -335,16 +338,15 @@ Protocolo prático completo: `references/treinos/cardio.md`.
 
 ## 9. Lacunas conhecidas / pendências
 
-- Boutagy & McKean 2026 (frequência, meta-análise e reanálise) e Steele 2026 (9 vs 36 séries) ainda são preprints; conferir as versões revisadas quando saírem.
+- Boutagy & McKean 2026 (frequência, meta-análise e reanálise) e Steele 2026 (9 vs 36 séries) ainda são preprints (conferido em dez/2026); conferir as versões revisadas quando saírem. Remmert (§1.7) **já foi publicado** em *Sports Medicine*.
 - Revisão contínua da evidência sobre lengthened partials (parciais em amplitude alongada): até aqui ≈ ROM completa, não superior (§6.1).
 - Protocolos pré-registrados no OSF ainda **sem resultado incorporado** (conferir publicação antes de citar):
   - ~~86v2h (2024)~~ **publicado** como Wolf 2025 *PeerJ* (§6.1): parcial alongada ≈ ROM completa.
   - mwzc4 (2021): série de 3 estudos sobre ROM, hipertrofia e força.
-  - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais.
+  - 4f62b (2025): sistemas avançados (rest-pause, drop set, cluster, sobrecarga excêntrica, VBT) vs séries tradicionais em treinados recreacionais. Sem resultado próprio ainda, mas o tema já tem a meta-análise Tsartsapakis 2026 (§5.7).
   - 4w92y (2026): mecanismos seletivos e dose-resposta da fadiga aguda (queda de força vs velocidade).
   - r958n (2023) é o protocolo das meta-regressões de volume já usadas em §1.1; j96e7 é o protocolo de Wolf 2023 (§6.1).
-- Ranking de exercícios (`selecao-exercicios.md`): peito (supino ≈ crucifixo, Dell'Avanzi 2026) e bíceps (Scott distal × inclinada proximal, Kassiano 2025) já têm ensaio. Ainda faltam: costas (puxada vs remada; conferir o resultado do NCT07360236), deltoide posterior (crucifixo invertido vs remada; Jones 2025 é preprint) e abdômen (só dados agudos).
-- Remmert 2025 (teto por sessão, §1.7) ainda é preprint.
+- Ranking de exercícios (`selecao-exercicios.md`): peito (supino ≈ crucifixo, Dell'Avanzi 2026) e bíceps (Scott distal × inclinada proximal, Kassiano 2025) já têm ensaio. Ainda faltam: costas (puxada vs remada; o NCT07360236 ainda nem começou a recrutar em dez/2026), deltoide posterior (crucifixo invertido vs remada; Jones 2025 é preprint) e abdômen (só dados agudos).
 - Recuperação (§10.2) e gasto (§11.2) são regras práticas derivadas, não fórmulas validadas. Calibrar pelo desempenho e pelo peso.
 - Ensaios longitudinais com mulheres altamente treinadas ainda são minoria nas meta-regressões de volume (>20 séries/sem), exigindo acompanhamento individualizado por fadiga e recuperação.
 
@@ -402,6 +404,19 @@ Não é fórmula validada: são os achados acima somados. **Confirme pelo desemp
 - Exemplo: TMB 1.550, 4 sessões de 60 min a 3,5 MET dão ~161 kcal líquidas por sessão, ~92 kcal/dia de média.
 
 A estimativa erra para os dois lados. A calibração pelo peso real (`nutricao/calculo-macros.md` §5) é quem decide.
+
+---
+
+## 12. Outras variáveis (ordem, cadência, livre vs máquina, unilateral, pausa no treino)
+
+| Variável | O que a evidência mostra | Uso na skill |
+|---|---|---|
+| **Ordem dos exercícios** | Hipertrofia igual seja qual for a ordem (ES = 0,03). A força cresce mais no exercício feito **primeiro** (Nunes 2021, meta-análise; [DOI:10.1080/17461391.2020.1733672](https://doi.org/10.1080/17461391.2020.1733672)) | Pôr no início da sessão o que é **prioridade**: o músculo atrasado ou o levantamento que se quer forte |
+| **Cadência / tempo da repetição** | De ~0,5 a 8 s por repetição a hipertrofia é parecida; **muito lento (>10 s) é pior** (Schoenfeld 2015, meta-análise; [DOI:10.1007/s40279-015-0304-0](https://doi.org/10.1007/s40279-015-0304-0)) | Subida rápida e controlada, descida de ~2–3 s. Não usar "superlento" para crescer |
+| **Peso livre vs máquina** | Hipertrofia igual (SMD −0,06; 13 estudos, 1.016 pessoas). A força é **específica**: cresce mais no tipo de equipamento treinado (Haugen 2023; [DOI:10.1186/s13102-023-00713-4](https://doi.org/10.1186/s13102-023-00713-4)) | Escolher pelo conforto, pela segurança e pelo equipamento disponível. Máquina vale igual para crescer |
+| **Unilateral vs bilateral** | Sem diferença de hipertrofia (9 estudos, IC amplo). A força segue a especificidade (Sports Med 2025; [DOI:10.1007/s40279-024-02169-z](https://doi.org/10.1007/s40279-024-02169-z)) | Unilateral para corrigir assimetria, para lesão ou quando falta carga; bilateral para progredir carga |
+| **Sistemas avançados** | Ver §5.7: hipertrofia igual, economizam tempo | Usar quando o tempo for curto |
+| **Pausa no treino (férias, doença)** | Os mionúcleos ganhos ficam após o destreino, mas no ECR de Cumming 2024 isso **não acelerou** o reganho ([DOI:10.1113/JP285675](https://doi.org/10.1113/JP285675)). Na prática, o ganho não some todo em semanas de pausa | Ao voltar, retomar com ~50–70% do volume e 3–4 RIR na 1ª semana, depois voltar ao plano. Pausa de 1–2 semanas dispensa deload extra |
 
 ---
 
